@@ -22,3 +22,14 @@ source-text-markup-markdown-punctuation-list-marker
           source-text-markup-markdown-whitespace
            ^^^^
            source-text-markup-markdown-markup-text
+  - [ ] Nested task
+^^
+source-text-markup-markdown-whitespace
+  ^^^^^^
+  source-text-markup-markdown-punctuation-task-list
+        ^^^^^^
+        source-text-markup-markdown-markup-text
+              ^
+              source-text-markup-markdown-whitespace
+               ^^^^
+               source-text-markup-markdown-markup-text

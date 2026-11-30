@@ -3,3 +3,7 @@ major-version: 3
 stable: true
 type: "programming language"
 tags: ["object-oriented", 'functional']
+platforms:
+  - android
+  - ios:
+      - arm64

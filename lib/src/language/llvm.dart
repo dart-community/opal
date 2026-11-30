@@ -18,7 +18,6 @@ final class LlvmGrammar extends MatcherGrammar {
 
   @override
   List<Matcher> get matchers => [
-    Matcher.regex(r'\s+', tag: Tags.whitespace),
     // LLVM prints a basic-block label alone on its line
     // apart from a trailing comment,
     // while a metadata, summary, or attribute field's value
@@ -224,11 +223,6 @@ final class LlvmGrammar extends MatcherGrammar {
     // is consumed once, rather than repeatedly scanning its suffix.
     Matcher.regex('$_namePart+', tag: Tags.identifier),
   ];
-
-  // Whitespace is matched first, so skip retrying
-  // the default whitespace rule at the end of every options matcher.
-  @override
-  List<Matcher> get postAppliedMatchers => const [];
 
   static final Matcher _blockComment = Matcher.wrapped(
     begin: Matcher.verbatim(

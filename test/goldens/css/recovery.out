@@ -515,6 +515,96 @@ source-code-css-punctuation
         ^^^^^^^^^^
         source-code-css-identifier
 
+.custom-property { --gap: 1rem }
+^
+source-code-css-punctuation
+ ^^^^^^^^^^^^^^^
+ source-code-css-identifier-selector-class
+                ^
+                source-code-css-whitespace
+                 ^
+                 source-code-css-punctuation-begin
+                  ^
+                  source-code-css-whitespace
+                   ^^^^^
+                   source-code-css-identifier-property-custom
+                        ^
+                        source-code-css-punctuation-separator
+                         ^
+                         source-code-css-whitespace
+                          ^
+                          source-code-css-literal-number
+                           ^^^
+                           source-code-css-keyword-unit
+                              ^
+                              source-code-css-whitespace
+                               ^
+                               source-code-css-punctuation-end
+.unclosed-function { transform: translate(10px }
+^
+source-code-css-punctuation
+ ^^^^^^^^^^^^^^^^^
+ source-code-css-identifier-selector-class
+                  ^
+                  source-code-css-whitespace
+                   ^
+                   source-code-css-punctuation-begin
+                    ^
+                    source-code-css-whitespace
+                     ^^^^^^^^^
+                     source-code-css-identifier-property
+                              ^
+                              source-code-css-punctuation-separator
+                               ^
+                               source-code-css-whitespace
+                                ^^^^^^^^^
+                                source-code-css-identifier-function
+                                         ^
+                                         source-code-css-punctuation
+                                          ^^
+                                          source-code-css-literal-number
+                                            ^^
+                                            source-code-css-keyword-unit
+                                              ^
+                                              source-code-css-whitespace
+                                               ^
+                                               source-code-css-punctuation-end
+.unclosed-selector { &:is(.a, .b }
+^
+source-code-css-punctuation
+ ^^^^^^^^^^^^^^^^^
+ source-code-css-identifier-selector-class
+                  ^
+                  source-code-css-whitespace
+                   ^
+                   source-code-css-punctuation-begin
+                    ^
+                    source-code-css-whitespace
+                     ^
+                     source-code-css-identifier-selector-nesting
+                      ^
+                      source-code-css-punctuation
+                       ^^
+                       source-code-css-identifier-selector-pseudo-class
+                         ^
+                         source-code-css-punctuation
+                          ^
+                          source-code-css-punctuation
+                           ^
+                           source-code-css-identifier-selector-class
+                            ^
+                            source-code-css-punctuation-separator
+                             ^
+                             source-code-css-whitespace
+                              ^
+                              source-code-css-punctuation
+                               ^
+                               source-code-css-identifier-selector-class
+                                ^
+                                source-code-css-whitespace
+                                 ^
+                                 source-code-css-punctuation-end
+
 .unclosed {
 ^
 source-code-css-punctuation

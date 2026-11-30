@@ -65,3 +65,37 @@ source-text-data-yaml-identifier-property
                                      source-text-data-yaml-literal-collection-array-literal-string-quoted-single-literal-string-quoted-single-end
                                       ^
                                       source-text-data-yaml-literal-collection-array-literal-collection-array-end
+platforms:
+^^^^^^^^^
+source-text-data-yaml-identifier-property
+         ^
+         source-text-data-yaml-punctuation-separator
+  - android
+^^
+source-text-data-yaml-whitespace
+  ^
+  source-text-data-yaml-punctuation-list
+   ^
+   source-text-data-yaml-whitespace
+    ^^^^^^^
+    source-text-data-yaml-literal-string-unquoted
+  - ios:
+^^
+source-text-data-yaml-whitespace
+  ^
+  source-text-data-yaml-punctuation-list
+   ^
+   source-text-data-yaml-whitespace
+    ^^^
+    source-text-data-yaml-identifier-property
+       ^
+       source-text-data-yaml-punctuation-separator
+      - arm64
+^^^^^^
+source-text-data-yaml-whitespace
+      ^
+      source-text-data-yaml-punctuation-list
+       ^
+       source-text-data-yaml-whitespace
+        ^^^^^
+        source-text-data-yaml-literal-string-unquoted

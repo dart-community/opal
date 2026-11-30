@@ -125,10 +125,8 @@ source-code-go-keyword-declaration-var
                          source-code-go-punctuation
                           ^
                           source-code-go-literal-string-quoted-double-literal-string-quoted-double-begin
-                           ^
-                           source-code-go-literal-string-quoted-double-literal-string-unquoted-whitespace
-                            ^^^^^
-                            source-code-go-literal-string-quoted-double-literal-string-unquoted-literal-string-unquoted
+                           ^^^^^^
+                           source-code-go-literal-string-quoted-double-literal-string-unquoted-literal-string-unquoted
                                  ^
                                  source-code-go-literal-string-quoted-double-literal-string-quoted-double-end
                                   ^
@@ -141,10 +139,8 @@ source-code-go-keyword-declaration-var
                                      source-code-go-literal-string-quoted-double-literal-string-unquoted-literal-string-unquoted
                                       ^^
                                       source-code-go-literal-string-quoted-double-literal-string-unquoted-literal-string-escape
-                                        ^
-                                        source-code-go-literal-string-quoted-double-literal-string-unquoted-whitespace
-                                         ^
-                                         source-code-go-literal-string-quoted-double-literal-string-unquoted-literal-string-unquoted
+                                        ^^
+                                        source-code-go-literal-string-quoted-double-literal-string-unquoted-literal-string-unquoted
                                           ^
                                           source-code-go-literal-string-quoted-double-literal-string-quoted-double-end
                                            ^
@@ -154,7 +150,7 @@ source-code-go-keyword-declaration-var
                                              ^
                                              source-code-go-literal-string-quoted-double-literal-string-quoted-double-begin
                                               ^
-                                              source-code-go-literal-string-quoted-double-literal-string-unquoted-whitespace
+                                              source-code-go-literal-string-quoted-double-literal-string-unquoted-literal-string-unquoted
                                                ^
                                                source-code-go-literal-string-quoted-double-literal-string-quoted-double-end
                                                 ^
@@ -193,7 +189,7 @@ source-code-go-keyword-declaration-var
                          ^
                          source-code-go-literal-string-character-literal-string-character-begin
                           ^
-                          source-code-go-literal-string-character-literal-string-unquoted-whitespace
+                          source-code-go-literal-string-character-literal-string-unquoted-literal-string-unquoted
                            ^
                            source-code-go-literal-string-character-literal-string-character-end
                             ^

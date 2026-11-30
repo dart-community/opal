@@ -59,11 +59,6 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
     parent: Tags.stringInterpolation,
   );
 
-  // Whitespace is matched explicitly in token-level option lists,
-  // so disable the default trailing whitespace matcher.
-  @override
-  List<Matcher> get postAppliedMatchers => const [];
-
   /// Ends a statement, `;` in SCSS and the line end in indented Sass.
   @protected
   String get statementEnd;
@@ -92,13 +87,6 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
       r'\)|(?=\})|(?=;)(?!'
       '(?:${StylesheetTokens.escapePattern}|$inlineInterpolationPattern|'
       r"""#(?!\{)|[^"'()}\\\s#])*[ \t\f]*(?:\)|$))|$""";
-
-  /// Explicit whitespace token matcher.
-  @protected
-  static final Matcher whitespace = Matcher.regex(
-    r'\s+',
-    tag: Tags.whitespace,
-  );
 
   /// Comments: `///` SassDoc, `//` silent line comments, and
   /// `/* ... */` / `/*! ... */` loud block comments with `#{...}` support.
@@ -188,6 +176,7 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
     begin: begin,
     end: Matcher.regex(_atRuleEnd, tag: Tags.separator),
     content: content ?? Matcher.include(_componentValues),
+    literal: false,
   );
 
   static Matcher _atKeyword(String names) => Matcher.capture(
@@ -349,7 +338,6 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
       begin: name,
       end: Matcher.verbatim(':', tag: Tags.separator),
       content: Matcher.options([
-        whitespace,
         Matcher.include(comments),
         Matcher.include(_interpolation),
         Matcher.regex(
@@ -360,11 +348,11 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
     ),
     end: Matcher.regex(_declarationEnd, tag: Tags.separator),
     content: Matcher.include(_componentValues),
+    literal: false,
   );
 
   /// SassScript expressions and CSS component values.
   Matcher _componentValues() => Matcher.options([
-    whitespace,
     Matcher.include(comments),
     Matcher.include(_strings),
     Matcher.include(_url),
@@ -406,7 +394,6 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
   /// `&` with BEM suffixes, and `#{...}` interpolation.
   @protected
   Matcher selectorContent() => Matcher.options([
-    whitespace,
     Matcher.include(comments),
     _interpolatedSelectorPrefix,
     Matcher.include(_selectorInterpolation),
@@ -475,6 +462,8 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
   /// such as `url($path)`, as an ordinary function call,
   /// so those fall through to [_function].
   Matcher _url() => Matcher.wrapped(
+    // Skip to the value first, so it can start on a later line
+    // before the line end is tried as the end of the URL.
     begin: Matcher.wrapped(
       begin: Matcher.capture(
         r'(url)(\()(?![ \t]*[-\w.]*[$(])',
@@ -482,11 +471,9 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
         caseSensitive: false,
       ),
       end: Matcher.regex(r'(?=\S)'),
-      content: whitespace,
     ),
     end: Matcher.regex(_urlEnd, tag: Tags.punctuation),
     content: Matcher.options([
-      whitespace,
       Matcher.include(_strings),
       Matcher.include(_interpolation),
       StylesheetTokens.stringEscape,
@@ -519,10 +506,7 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
       // surrounding grammar so a lone `!` recovers immediately.
       Matcher.regex(r'(?=[^\s/]|/(?![/*]))|$'),
     ]),
-    content: Matcher.options([
-      whitespace,
-      Matcher.include(comments),
-    ]),
+    content: Matcher.include(comments),
   );
 
   Matcher _moduleFunction() => _parenthesized(
@@ -555,6 +539,7 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
     begin: begin,
     end: Matcher.regex(_groupEnd(')'), tag: Tags.punctuation),
     content: content,
+    literal: false,
   );
 
   Matcher _bracketedComponent() => Matcher.wrapped(
@@ -586,7 +571,6 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
       tag: const Tag('end', parent: Tags.punctuation),
     ),
     content: Matcher.options([
-      whitespace,
       Matcher.include(comments),
       Matcher.include(_strings),
       Matcher.include(_interpolation),
@@ -606,7 +590,6 @@ abstract base class SassBaseGrammar extends MatcherGrammar {
     begin: Matcher.regex(r'[~|^$*]?=', tag: Tags.operator),
     end: Matcher.regex(r'(?=[\]{;}])|$'),
     content: Matcher.options([
-      whitespace,
       Matcher.include(comments),
       Matcher.include(_strings),
       Matcher.include(_interpolation),

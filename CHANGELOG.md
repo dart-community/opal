@@ -4,6 +4,12 @@
 - Improve the accuracy, recovery, and performance of `objective-c`
   highlighting (`objective-c`, `objectivec`, `obj-c`, `objc`).
 - Fix the documented `objectivec` name not resolving to `objective-c`.
+- Improve highlighting performance for most languages,
+  such as `dart`, `typescript`, and `python`.
+- Fix leading whitespace in `go` strings and runes
+  being split from the rest of their content.
+- Fix indented `markdown` list markers and
+  indented `yaml` sequence entries not being recognized.
 
 ## 0.3.1
 

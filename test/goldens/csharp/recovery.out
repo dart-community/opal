@@ -139,6 +139,125 @@ source-code-csharp-comment-block-doc-comment-block-doc-begin
 source-code-csharp-comment-block-doc-comment-block-doc-content
                          ^^
                          source-code-csharp-comment-block-doc-comment-block-doc-end
+var index = $"{items[0}";
+^^^
+source-code-csharp-keyword-declaration-var
+   ^
+   source-code-csharp-whitespace
+    ^^^^^
+    source-code-csharp-identifier
+         ^
+         source-code-csharp-whitespace
+          ^
+          source-code-csharp-keyword-operator
+           ^
+           source-code-csharp-whitespace
+            ^^
+            source-code-csharp-literal-string-quoted-double-literal-string-quoted-double-begin
+              ^
+              source-code-csharp-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+               ^^^^^
+               source-code-csharp-literal-string-quoted-double-literal-string-interpolation-identifier
+                    ^
+                    source-code-csharp-literal-string-quoted-double-literal-string-interpolation-punctuation
+                     ^
+                     source-code-csharp-literal-string-quoted-double-literal-string-interpolation-literal-number-integer
+                      ^
+                      source-code-csharp-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                       ^
+                       source-code-csharp-literal-string-quoted-double-literal-string-quoted-double-end
+                        ^
+                        source-code-csharp-punctuation
+class Attributes {
+^^^^^
+source-code-csharp-keyword-declaration-class
+     ^
+     source-code-csharp-whitespace
+      ^^^^^^^^^^
+      source-code-csharp-identifier-type
+                ^
+                source-code-csharp-whitespace
+                 ^
+                 source-code-csharp-punctuation
+  [Obsolete, Serializable
+^^
+source-code-csharp-whitespace
+  ^
+  source-code-csharp-punctuation
+   ^^^^^^^^
+   source-code-csharp-metadata-annotation
+           ^
+           source-code-csharp-punctuation-separator
+            ^
+            source-code-csharp-whitespace
+             ^^^^^^^^^^^^
+             source-code-csharp-identifier
+}
+^
+source-code-csharp-punctuation
+union Result(Ok, Error
+^^^^^
+source-code-csharp-keyword-declaration-union
+     ^
+     source-code-csharp-whitespace
+      ^^^^^^
+      source-code-csharp-identifier-type
+            ^
+            source-code-csharp-punctuation
+             ^^
+             source-code-csharp-identifier-type
+               ^
+               source-code-csharp-punctuation-separator
+                ^
+                source-code-csharp-whitespace
+                 ^^^^^
+                 source-code-csharp-identifier-type
+}
+^
+source-code-csharp-punctuation
+class Accessor { int X { get => x } }
+^^^^^
+source-code-csharp-keyword-declaration-class
+     ^
+     source-code-csharp-whitespace
+      ^^^^^^^^
+      source-code-csharp-identifier-type
+              ^
+              source-code-csharp-whitespace
+               ^
+               source-code-csharp-punctuation
+                ^
+                source-code-csharp-whitespace
+                 ^^^
+                 source-code-csharp-identifier-type-built-in
+                    ^
+                    source-code-csharp-whitespace
+                     ^
+                     source-code-csharp-identifier-property
+                      ^
+                      source-code-csharp-whitespace
+                       ^
+                       source-code-csharp-punctuation
+                        ^
+                        source-code-csharp-whitespace
+                         ^^^
+                         source-code-csharp-keyword-declaration-get
+                            ^
+                            source-code-csharp-whitespace
+                             ^^
+                             source-code-csharp-keyword-operator
+                               ^
+                               source-code-csharp-whitespace
+                                ^
+                                source-code-csharp-identifier
+                                 ^
+                                 source-code-csharp-whitespace
+                                  ^
+                                  source-code-csharp-punctuation
+                                   ^
+                                   source-code-csharp-whitespace
+                                    ^
+                                    source-code-csharp-punctuation
 /* Open until EOF.
 ^^
 source-code-csharp-comment-block-comment-block-begin

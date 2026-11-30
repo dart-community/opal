@@ -14,7 +14,6 @@ final class ObjectiveCGrammar extends MatcherGrammar {
   List<Matcher> get matchers => _matchers;
 
   static final List<Matcher> _matchers = [
-    Matcher.regex(r'\s+', tag: Tags.whitespace),
     // Match the most common tokens first.
     // Besides the `/` that [_operators] leaves to [_comments],
     // none can begin a later token.
@@ -30,11 +29,6 @@ final class ObjectiveCGrammar extends MatcherGrammar {
     // After [_numbers], so literals like `.5` stay whole.
     Matcher.verbatim('.', tag: Tags.accessor),
   ];
-
-  /// Whitespace is matched explicitly by [matchers],
-  /// so disable the default trailing whitespace rule on [Matcher.options].
-  @override
-  List<Matcher> get postAppliedMatchers => const [];
 
   static final Matcher _preprocessor = Matcher.wrapped(
     begin: Matcher.regex(
@@ -163,6 +157,7 @@ final class ObjectiveCGrammar extends MatcherGrammar {
       ),
       ..._matchers,
     ]),
+    literal: false,
   );
 
   static final Map<String, Matcher> _propertyAttributes = _keywords([

@@ -56,7 +56,6 @@ final class ScssGrammar extends SassBaseGrammar {
       '(?!:)(?=[ \\t\\f{]|\$|$_declarationValueGuard)';
 
   Matcher _stylesheet() => Matcher.options([
-    SassBaseGrammar.whitespace,
     Matcher.include(comments),
     Matcher.include(atRules),
     Matcher.include(variableDeclarations),
@@ -65,7 +64,6 @@ final class ScssGrammar extends SassBaseGrammar {
   ]);
 
   Matcher _blockContent() => Matcher.options([
-    SassBaseGrammar.whitespace,
     Matcher.include(comments),
     Matcher.include(atRules),
     Matcher.include(variableDeclarations),
@@ -86,5 +84,6 @@ final class ScssGrammar extends SassBaseGrammar {
       tag: const Tag('end', parent: Tags.punctuation),
     ),
     content: Matcher.include(_blockContent),
+    literal: false,
   );
 }

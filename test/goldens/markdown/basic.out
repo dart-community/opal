@@ -110,6 +110,28 @@ source-text-markup-markdown-punctuation-list-marker
 source-text-markup-markdown-punctuation-list-marker
    ^^^^^^
    source-text-markup-markdown-markup-text
+   - Nested item
+^^^
+source-text-markup-markdown-whitespace
+   ^^
+   source-text-markup-markdown-punctuation-list-marker
+     ^^^^^^
+     source-text-markup-markdown-markup-text
+           ^
+           source-text-markup-markdown-whitespace
+            ^^^^
+            source-text-markup-markdown-markup-text
+     1. Nested step
+^^^^^
+source-text-markup-markdown-whitespace
+     ^^^
+     source-text-markup-markdown-punctuation-list-marker
+        ^^^^^^
+        source-text-markup-markdown-markup-text
+              ^
+              source-text-markup-markdown-whitespace
+               ^^^^
+               source-text-markup-markdown-markup-text
 3. Third
 ^^^
 source-text-markup-markdown-punctuation-list-marker

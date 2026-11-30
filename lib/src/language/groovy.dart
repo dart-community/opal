@@ -24,7 +24,6 @@ final class GroovyGrammar extends MatcherGrammar {
   List<Matcher> get matchers => _matchers;
 
   static final List<Matcher> _matchers = [
-    Matcher.regex(r'\s+', tag: Tags.whitespace),
     // Match strings before names, since the `$` of `$/` can start a name.
     _strings,
     _names,
@@ -33,11 +32,6 @@ final class GroovyGrammar extends MatcherGrammar {
     _numbers,
     _annotations,
   ];
-
-  /// Whitespace is matched explicitly by [matchers],
-  /// so disable the default trailing whitespace rule on [Matcher.options].
-  @override
-  List<Matcher> get postAppliedMatchers => const [];
 
   static final Matcher _comments = Matcher.options([
     Matcher.regex(r'^#!.*', tag: Tags.lineComment),

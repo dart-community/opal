@@ -63,7 +63,6 @@ final class HtmlGrammar extends MatcherGrammar {
 
   @override
   List<Matcher> get matchers => [
-    Matcher.include(_whitespace),
     Matcher.include(_text),
     Matcher.include(_reference),
     Matcher.include(_rawElements),
@@ -74,14 +73,6 @@ final class HtmlGrammar extends MatcherGrammar {
     Matcher.include(_cdata),
     Matcher.include(_doctype),
   ];
-
-  // Whitespace is matched explicitly,
-  // since the default rule is appended to every options matcher,
-  // including the one that begins a tag.
-  @override
-  List<Matcher> get postAppliedMatchers => const [];
-
-  static Matcher _whitespace() => Matcher.regex(r'\s+', tag: Tags.whitespace);
 
   static Matcher _text() =>
       Matcher.regex(_textRun('<&', _textAmpersand), tag: MarkupTags.text);
@@ -152,7 +143,6 @@ final class HtmlGrammar extends MatcherGrammar {
     ),
     end: Matcher.regex('>|$_beforeTag', tag: _end),
     content: Matcher.options([
-      Matcher.include(_whitespace),
       Matcher.regex(
         '(?:PUBLIC|SYSTEM)$_nameEnd',
         tag: Tags.keyword,
@@ -203,7 +193,6 @@ final class HtmlGrammar extends MatcherGrammar {
         ),
       ),
       content: Matcher.options([
-        Matcher.include(_whitespace),
         if (escapable) Matcher.include(_reference),
         Matcher.regex(
           escapable
@@ -228,12 +217,11 @@ final class HtmlGrammar extends MatcherGrammar {
         content: Matcher.include(_attributes),
         tag: Tags.tag,
       ),
+      // There's no content, since `end` matches wherever `begin` stops.
       end: Matcher.options([
         body,
         Matcher.options([_tagEnd], tag: Tags.tag),
       ]),
-      // Never reached, since `end` matches wherever `begin` stops.
-      content: Matcher.options(const []),
     );
   }
 
@@ -257,11 +245,11 @@ final class HtmlGrammar extends MatcherGrammar {
     begin: begin,
     end: _tagEnd,
     content: Matcher.include(_attributes),
+    literal: false,
     tag: Tags.tag,
   );
 
   static Matcher _attributes() => Matcher.options([
-    Matcher.include(_whitespace),
     Matcher.capture(
       _prefixedAttrName,
       captures: [_namespace, Tags.separator, Tags.property],
@@ -275,10 +263,11 @@ final class HtmlGrammar extends MatcherGrammar {
   /// such as `charset=utf-8` or `href=/search?q=1&amp;page=2`,
   /// yielding to quoted literals or a following attribute when appropriate.
   static Matcher _attributeAssignment() => Matcher.wrapped(
+    // Skip the whitespace after `=` first,
+    // since whitespace otherwise ends the value.
     begin: Matcher.wrapped(
       begin: Matcher.verbatim('=', tag: Tags.separator),
       end: Matcher.regex('$_lineStartsTag|(?=\\S)'),
-      content: Matcher.include(_whitespace),
     ),
     end: Matcher.regex(
       r'''(?=[\s<>]|/>|$)|(?<=^|\s|=)(?=["'`=])|(?<=^|\s)(?='''

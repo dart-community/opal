@@ -10,9 +10,14 @@ import 'tag.dart';
 ///
 /// Subclasses should override [matchers] to provide the core matching rules.
 ///
-/// [preAppliedMatchers] and [postAppliedMatchers] can also be specified
-/// for rules that should be processed before or after the top-level matchers
-/// and the matchers from an [Matcher.options] matcher.
+/// At each position, the matchers are tried in order until one matches.
+/// Whitespace separates tokens,
+/// so it's matched and tagged with [Tags.whitespace] before trying them,
+/// and grammars don't need whitespace rules.
+/// The exception is inside a [Matcher.wrapped] span,
+/// whose content is tried first unless it opts out,
+/// so whitespace stays part of text such as a string or comment.
+/// Text that nothing matches is tagged with [Tags.unknown].
 abstract base class MatcherGrammar {
   /// Creates a new matcher grammar.
   const MatcherGrammar();
@@ -20,26 +25,6 @@ abstract base class MatcherGrammar {
   /// The top-level collection of matchers that define the grammar rules.
   @useResult
   List<Matcher> get matchers;
-
-  /// Matchers that are applied before the top-level [matchers]
-  /// as well as before the matchers from an [Matcher.options] matcher.
-  ///
-  /// These are useful for preprocessing or handling special cases
-  /// that should take precedence over normal grammar rules.
-  ///
-  /// Defaults to no pre-applied matchers.
-  List<Matcher> get preAppliedMatchers => [];
-
-  /// Matchers that are applied after the top-level [matchers]
-  /// as well as after the matchers from an [Matcher.options] matcher.
-  ///
-  /// These typically handle common elements like whitespace that
-  /// should be processed last.
-  ///
-  /// Defaults to handling whitespace matching.
-  List<Matcher> get postAppliedMatchers => [
-    Matcher.regex(r'[\s\t]+', tag: Tags.whitespace),
-  ];
 }
 
 /// A pattern matcher that can identify and tag specific text patterns.
@@ -191,6 +176,7 @@ sealed class Matcher {
   ///
   /// The [content] matcher defines how to
   /// match the text between the delimiters.
+  /// If it's omitted, only whitespace is expected between them.
   ///
   /// If [end] is `null`, the construct has no closing delimiter and
   /// [content] is matched through to the end of the input. This suits
@@ -199,6 +185,14 @@ sealed class Matcher {
   ///
   /// If [nestable] is true, additional [begin] delimiters within the
   /// content must each be closed by [end] before the region ends.
+  ///
+  /// By default, the construct is [literal] and [content] is tried
+  /// before whitespace, so whitespace stays part of literal text,
+  /// such as a string or comment.
+  /// For a span of tokens, such as a block or an argument list,
+  /// pass false to match the whitespace between them before [content],
+  /// which saves trying [content] against it.
+  /// Either way, [end] is tried before whitespace.
   ///
   /// The optional [tag] applies to the entire wrapped construct.
   ///
@@ -216,14 +210,16 @@ sealed class Matcher {
   factory Matcher.wrapped({
     required Matcher begin,
     required Matcher? end,
-    required Matcher content,
+    Matcher? content,
     bool nestable = false,
+    bool literal = true,
     Tag? tag,
   }) => WrappedMatcher._(
     begin: begin,
     end: end,
-    content: content,
+    content: content ?? _nothing,
     nestable: nestable,
+    literal: literal,
     tag: tag,
   );
 
@@ -361,31 +357,33 @@ final class WrappedMatcher extends Matcher {
   final Matcher content;
   final bool nestable;
 
+  /// Whether [content] is tried before whitespace,
+  /// so whitespace inside stays part of the content.
+  final bool literal;
+
   WrappedMatcher._({
     required this.begin,
     required this.end,
     required this.content,
     required this.nestable,
+    required this.literal,
     super.tag,
   });
 }
 
+/// The content of a [Matcher.wrapped] without any, which never matches.
+final Matcher _nothing = Matcher.options(const []);
+
 @internal
 final class OptionsMatcher extends Matcher {
   final List<Matcher> matchers;
-  final bool includeDefaultRules;
 
-  OptionsMatcher._({
-    required this.matchers,
-    super.tag,
-    // ignore: unused_element_parameter
-    this.includeDefaultRules = true,
-  });
+  OptionsMatcher._({required this.matchers, super.tag});
 }
 
 @internal
 final class IncludeMatcher extends Matcher {
   final Matcher Function() matchGenerator;
 
-  IncludeMatcher._({required this.matchGenerator, super.tag = Tags.unknown});
+  IncludeMatcher._({required this.matchGenerator, super.tag});
 }

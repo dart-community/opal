@@ -48,14 +48,9 @@ final class TomlGrammar extends MatcherGrammar {
     _assignment(0),
   ]);
 
-  // TOML whitespace is deliberately narrower than RegExp's \s.
-  @override
-  List<Matcher> get postAppliedMatchers => const [];
-
-  // Every context allows whitespace and comments around [inner],
+  // Every context allows comments around [inner],
   // and falls back to consuming malformed bare text.
   List<Matcher> _context(List<Matcher> inner) => [
-    Matcher.include(_whitespace),
     Matcher.include(_comment),
     ...inner,
     Matcher.include(_unknown),
@@ -68,8 +63,6 @@ final class TomlGrammar extends MatcherGrammar {
     ...inner,
     Matcher.include(_unknownKey),
   ]);
-
-  Matcher _whitespace() => Matcher.regex(r'[ \t\r]+', tag: Tags.whitespace);
 
   Matcher _comment() => Matcher.regex(r'#[\s\S]*', tag: Tags.lineComment);
 
@@ -99,6 +92,7 @@ final class TomlGrammar extends MatcherGrammar {
       inline ? '(?=[,}\\]])|$_lineEnd|$_lineStart' : '$_lineEnd|$_lineStart',
     ),
     content: Matcher.include(_valueAtDepth[depth]),
+    literal: false,
   );
 
   Matcher _value(int depth) => Matcher.options(
@@ -129,6 +123,7 @@ final class TomlGrammar extends MatcherGrammar {
       tag: const Tag('end', parent: Tags.arrayLiteral),
     ),
     content: Matcher.include(_valueAtDepth[depth]),
+    literal: false,
     tag: Tags.arrayLiteral,
   );
 
@@ -149,6 +144,7 @@ final class TomlGrammar extends MatcherGrammar {
         Matcher.verbatim(',', tag: Tags.separator),
       ]),
     ),
+    literal: false,
     tag: Tags.mapLiteral,
   );
 

@@ -201,8 +201,6 @@ final class DartGrammar extends MatcherGrammar {
       end: multiline
           ? Matcher.verbatim(quote, tag: Tag('end', parent: tag))
           : Matcher.regex('$quote|\$', tag: Tag('end', parent: tag)),
-      // Match plain content first, so the default whitespace rule of
-      // the nested interpolation options doesn't split it.
       content: Matcher.options([
         Matcher.regex(
           multiline
@@ -245,6 +243,7 @@ final class DartGrammar extends MatcherGrammar {
         tag: const Tag('end', parent: Tags.stringInterpolation),
       ),
       content: Matcher.include(_interpolatedExpression),
+      literal: false,
       tag: Tags.stringInterpolation,
     ),
   ]);
@@ -257,6 +256,7 @@ final class DartGrammar extends MatcherGrammar {
       begin: Matcher.verbatim('{', tag: Tags.punctuation),
       end: Matcher.verbatim('}', tag: Tags.punctuation),
       content: Matcher.include(_interpolatedExpression),
+      literal: false,
     ),
     ...matchers,
   ]);

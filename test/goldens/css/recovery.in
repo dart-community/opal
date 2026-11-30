@@ -43,6 +43,10 @@ nav:hover { color: green; }
 
 @future unfinished
 
+.custom-property { --gap: 1rem }
+.unclosed-function { transform: translate(10px }
+.unclosed-selector { &:is(.a, .b }
+
 .unclosed {
   padding: 1rem;
   /* Unterminated comments remain comments through the end.

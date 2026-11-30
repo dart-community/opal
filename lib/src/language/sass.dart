@@ -38,7 +38,6 @@ final class SassGrammar extends SassBaseGrammar {
   String get propertyAfterColon => r'(?=[ \t\f]|$)';
 
   Matcher _stylesheet() => Matcher.options([
-    SassBaseGrammar.whitespace,
     // Standalone comments also cover the lines indented beneath them,
     // so they end when a nonblank line returns to the opening indentation.
     // Comments inside expressions keep their usual extent.

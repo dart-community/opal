@@ -24,7 +24,6 @@ final class XmlGrammar extends MatcherGrammar {
 
   @override
   List<Matcher> get matchers => [
-    Matcher.include(_whitespace),
     Matcher.include(_text),
     Matcher.include(_reference),
     // Tags are by far the most common markup, so try them first.
@@ -37,14 +36,6 @@ final class XmlGrammar extends MatcherGrammar {
     Matcher.include(_xmlDeclaration),
     Matcher.include(_processingInstruction),
   ];
-
-  // Whitespace is matched explicitly,
-  // since the default rule is appended to every options matcher,
-  // including the one that begins a tag.
-  @override
-  List<Matcher> get postAppliedMatchers => const [];
-
-  Matcher _whitespace() => Matcher.regex(r'\s+', tag: Tags.whitespace);
 
   Matcher _text() => Matcher.regex(r'[^<&]*[^<&\s]', tag: MarkupTags.text);
 
@@ -99,7 +90,6 @@ final class XmlGrammar extends MatcherGrammar {
     // are part of the content, so only give way to an element tag.
     end: Matcher.regex('>|(?=<[^!?])', tag: _end),
     content: Matcher.options([
-      Matcher.include(_whitespace),
       Matcher.include(_comments),
       Matcher.include(_dtdDeclaration),
       Matcher.include(_processingInstruction),
@@ -110,6 +100,7 @@ final class XmlGrammar extends MatcherGrammar {
       Matcher.verbatim('[', tag: _begin),
       Matcher.verbatim(']', tag: _end),
     ]),
+    literal: false,
     tag: const Tag('doctype', parent: Tags.metadata),
   );
 
@@ -120,7 +111,6 @@ final class XmlGrammar extends MatcherGrammar {
     ),
     end: Matcher.regex('>|(?=<)', tag: _end),
     content: Matcher.options([
-      Matcher.include(_whitespace),
       Matcher.include(_peReference),
       _strings(inDtd: true),
       Matcher.regex(
@@ -138,6 +128,7 @@ final class XmlGrammar extends MatcherGrammar {
       Matcher.regex('[?*+%]', tag: Tags.operator),
       Matcher.regex('[()]', tag: Tags.punctuation),
     ]),
+    literal: false,
     tag: const Tag('declaration', parent: Tags.metadata),
   );
 
@@ -182,7 +173,6 @@ final class XmlGrammar extends MatcherGrammar {
   );
 
   Matcher _attributes() => Matcher.options([
-    Matcher.include(_whitespace),
     Matcher.capture(
       _prefixedName,
       captures: [_namespace, Tags.separator, Tags.property],

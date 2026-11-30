@@ -17,8 +17,8 @@ final class MermaidGrammar extends MatcherGrammar {
   static final String _identifier = _name();
   static final String _sequenceIdentifier = _name(arrowStarts: r'.\->=x');
   static const String _nameBoundary = r'[\p{L}\p{N}_.-]';
-  // Nested options can consume indentation through their
-  // default whitespace rule before a line-specific matcher is reached.
+  // Indentation is matched as whitespace
+  // before a line-specific matcher is reached.
   static const String _lineStart = r'(?<=^[ \t]*)';
 
   /// A run of prose that keeps interior spaces but
@@ -78,6 +78,7 @@ final class MermaidGrammar extends MatcherGrammar {
       Matcher.include(body),
       Matcher.include(_common),
     ]),
+    literal: false,
   );
 
   Matcher _comments() => Matcher.options([
@@ -146,10 +147,9 @@ final class MermaidGrammar extends MatcherGrammar {
   );
 
   /// Line-based prose treats quotes, keywords, and comment markers as text.
-  /// Surrounding whitespace is left to the default whitespace rule.
-  Matcher _lineProse() => Matcher.options([
-    Matcher.regex(_prose(r'\r\n'), tag: Tags.unquotedString),
-  ]);
+  /// Surrounding whitespace is left to the engine.
+  Matcher _lineProse() =>
+      Matcher.regex(_prose(r'\r\n'), tag: Tags.unquotedString);
 
   /// Labels with quotation syntax can span lines inside quotes.
   /// Unquoted content stops at the end of the line.

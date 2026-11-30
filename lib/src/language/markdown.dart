@@ -29,6 +29,7 @@ final class MarkdownGrammar extends MatcherGrammar {
       begin: Matcher.regex(r'^#{1,6}\s+'),
       end: Matcher.regex(r'$'),
       content: Matcher.include(_paragraph),
+      literal: false,
       tag: const Tag('heading', parent: Tags.tag),
     ),
   ]);
@@ -37,50 +38,47 @@ final class MarkdownGrammar extends MatcherGrammar {
     begin: Matcher.regex(r'^>\s?'),
     end: Matcher.regex(r'$'),
     content: Matcher.include(_paragraph),
+    literal: false,
     tag: const Tag('block-quote', parent: Tags.punctuation),
   );
 
   Matcher _list() => Matcher.options([
     // Tasks lists in GitHub flavored Markdown.
     Matcher.regex(
-      r'^(\s*)[-*+]\s+\[[xX\s]\]\s+',
+      r'(?<=^\s*)[-*+]\s+\[[xX\s]\]\s+',
       tag: const Tag('task-list', parent: Tags.punctuation),
     ),
     // Unordered lists, usually with items beginning with `-` or `*`.
     Matcher.regex(
-      r'^(\s*)[-*+]\s+',
+      r'(?<=^\s*)[-*+]\s+',
       tag: const Tag('list-marker', parent: Tags.punctuation),
     ),
     // Ordered lists, usually with items beginning with a number and a dot.
     Matcher.regex(
-      r'^(\s*)\d+\.\s+',
+      r'(?<=^\s*)\d+\.\s+',
       tag: const Tag('list-marker', parent: Tags.punctuation),
     ),
   ]);
 
-  Matcher _codeBlock() => Matcher.options([
-    // Fenced code block, wrapped by three or more backticks.
-    Matcher.wrapped(
-      begin: Matcher.regex(
-        r'^```[\w\-]*\s*$',
-        tag: const Tag('fence', parent: Tags.source),
-      ),
-      end: Matcher.regex(
-        r'^```\s*$',
-        tag: const Tag('fence', parent: Tags.source),
-      ),
-      content: Matcher.regex(
-        r'.*',
-        tag: const Tag('content', parent: Tags.source),
-      ),
-      tag: Tags.source,
+  /// A fenced code block, wrapped by three backticks.
+  ///
+  /// Indented code blocks aren't matched, since text indented
+  /// under a list item looks the same and keeps its inline markup.
+  Matcher _codeBlock() => Matcher.wrapped(
+    begin: Matcher.regex(
+      r'^```[\w\-]*\s*$',
+      tag: const Tag('fence', parent: Tags.source),
     ),
-    // Discouraged indented code block syntax, indented by 4 spaces or a tab.
-    Matcher.regex(
-      r'^(    |\t).*$',
-      tag: const Tag('indented-code', parent: Tags.source),
+    end: Matcher.regex(
+      r'^```\s*$',
+      tag: const Tag('fence', parent: Tags.source),
     ),
-  ]);
+    content: Matcher.regex(
+      r'.*',
+      tag: const Tag('content', parent: Tags.source),
+    ),
+    tag: Tags.source,
+  );
 
   Matcher _horizontalRule() => Matcher.regex(
     r'^(\*{3,}|-{3,}|_{3,})\s*$',
@@ -105,6 +103,7 @@ final class MarkdownGrammar extends MatcherGrammar {
       ),
       Matcher.include(_paragraph),
     ]),
+    literal: false,
     tag: const Tag('table-row', parent: Tags.tag),
   );
 
@@ -280,7 +279,7 @@ final class MarkdownGrammar extends MatcherGrammar {
   );
 
   Matcher _lineBreak() => Matcher.regex(
-    r'  $|\\$',
+    r'\\$',
     tag: const Tag('line-break', parent: Tags.whitespace),
   );
 

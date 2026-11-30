@@ -41,6 +41,7 @@ final class JsonGrammar extends MatcherGrammar {
       Matcher.include(_value),
       Matcher.verbatim(',', tag: Tags.separator),
     ]),
+    literal: false,
     tag: Tags.mapLiteral,
   );
 

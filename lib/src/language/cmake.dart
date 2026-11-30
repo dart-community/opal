@@ -51,7 +51,7 @@ final class CMakeGrammar extends MatcherGrammar {
 
   @override
   List<Matcher> get matchers => [
-    ..._spaceAndComments,
+    ..._comments,
     _argumentList,
     Matcher.regex(
       '(?:if|elseif|else|endif|foreach|endforeach|while|endwhile|'
@@ -68,12 +68,7 @@ final class CMakeGrammar extends MatcherGrammar {
     Matcher.regex(_commandName, tag: Tags.identifier),
   ];
 
-  // Whitespace separates arguments and is literal inside quotes and brackets.
-  @override
-  List<Matcher> get postAppliedMatchers => const [];
-
-  static final List<Matcher> _spaceAndComments = [
-    Matcher.regex(r'[ \t\r]+', tag: Tags.whitespace),
+  static final List<Matcher> _comments = [
     _bracket('#', Tags.blockComment),
     Matcher.regex(r'#[\s\S]*', tag: Tags.lineComment),
   ];
@@ -95,7 +90,7 @@ final class CMakeGrammar extends MatcherGrammar {
     end: Matcher.verbatim(')', tag: Tags.punctuation),
     nestable: true,
     content: Matcher.options([
-      ..._spaceAndComments,
+      ..._comments,
       _bracket('', _bracketString),
       Matcher.wrapped(
         begin: Matcher.verbatim('"'),
@@ -128,6 +123,7 @@ final class CMakeGrammar extends MatcherGrammar {
         content: _unquotedParts,
       ),
     ]),
+    literal: false,
   );
 
   static Matcher _argumentParts({required bool quoted}) {

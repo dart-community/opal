@@ -86,6 +86,7 @@ final class YamlGrammar extends MatcherGrammar {
       tag: const Tag('end', parent: Tags.arrayLiteral),
     ),
     content: Matcher.include(_flowContent),
+    literal: false,
     tag: Tags.arrayLiteral,
   );
 
@@ -99,6 +100,7 @@ final class YamlGrammar extends MatcherGrammar {
       tag: const Tag('end', parent: Tags.mapLiteral),
     ),
     content: Matcher.include(_flowContent),
+    literal: false,
     tag: Tags.mapLiteral,
   );
 
@@ -263,7 +265,7 @@ final class YamlGrammar extends MatcherGrammar {
 
   Matcher _punctuation() => Matcher.options([
     Matcher.regex(
-      r'^\s*-(?=\s)',
+      r'(?<=^\s*)-(?=\s)',
       tag: const Tag('list', parent: Tags.punctuation),
     ),
     Matcher.regex(r':', tag: Tags.separator),

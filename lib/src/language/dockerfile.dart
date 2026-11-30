@@ -39,7 +39,7 @@ final class DockerfileGrammar extends MatcherGrammar {
   /// An instruction and its [arguments] through to the end of the line.
   static Matcher _instruction(String names, List<Matcher> arguments) =>
       Matcher.wrapped(
-        // The default whitespace rule can consume indentation
+        // Indentation is matched as whitespace
         // before this is reached, so `^` alone isn't enough.
         begin: Matcher.regex(
           '(?<=^[ \\t]*)(?:$names)(?!\\S)',
@@ -48,6 +48,7 @@ final class DockerfileGrammar extends MatcherGrammar {
         ),
         end: Matcher.regex(r'$'),
         content: Matcher.options([_heredoc, ...arguments]),
+        literal: false,
       );
 
   /// A trailing `\` joins the next line to this one,
@@ -55,7 +56,7 @@ final class DockerfileGrammar extends MatcherGrammar {
   static final Matcher _continuation = Matcher.wrapped(
     begin: Matcher.regex(r'\\(?=[ \t]*$)', tag: Tags.stringEscape),
     end: Matcher.regex(r'^(?![ \t]*#)'),
-    content: Matcher.options([Matcher.regex('#.*', tag: Tags.lineComment)]),
+    content: Matcher.regex('#.*', tag: Tags.lineComment),
   );
 
   /// A quoted string, which gives way to the end of the line if unclosed.

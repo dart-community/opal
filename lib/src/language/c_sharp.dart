@@ -29,7 +29,6 @@ final class CSharpGrammar extends MatcherGrammar {
 
   @override
   List<Matcher> get matchers => [
-    Matcher.regex(r'\s+', tag: Tags.whitespace),
     // Match identifiers and keywords early, since they are common
     // and can't begin any of the tokens below.
     Matcher.include(_names),
@@ -43,11 +42,6 @@ final class CSharpGrammar extends MatcherGrammar {
     Matcher.include(_typeList),
     Matcher.include(_operators),
   ];
-
-  /// Whitespace is matched explicitly by [matchers] and wrapped constructs,
-  /// so disable the default trailing whitespace rule on [Matcher.options].
-  @override
-  List<Matcher> get postAppliedMatchers => const [];
 
   Matcher _comments() => Matcher.options([
     // Four or more slashes, such as `////`, form a regular line comment.
@@ -416,7 +410,7 @@ final class CSharpGrammar extends MatcherGrammar {
   /// Matchers for property and event accessors, such as `get;`,
   /// `set => field = value;`, or a `set` with a block on the next line.
   ///
-  /// The wrapper's `content` skips whitespace and comments across lines
+  /// The wrapper skips whitespace and comments across lines
   /// until `end` ([_accessorBody]) consumes the body,
   /// or exits at another token such as `;` in `get;`.
   Map<String, Matcher> _accessors() => {
@@ -431,10 +425,7 @@ final class CSharpGrammar extends MatcherGrammar {
             tag: Tag(word, parent: Tags.declarationKeyword),
           ),
           end: _accessorBody(names),
-          content: Matcher.options([
-            Matcher.regex(r'\s+', tag: Tags.whitespace),
-            Matcher.include(_comments),
-          ]),
+          content: Matcher.include(_comments),
         ),
         _ordinaryName,
       ]),
@@ -450,6 +441,7 @@ final class CSharpGrammar extends MatcherGrammar {
       end: Matcher.verbatim('}', tag: Tags.punctuation),
       content: content,
       nestable: true,
+      literal: false,
     );
     return Matcher.options([
       block,
@@ -458,6 +450,7 @@ final class CSharpGrammar extends MatcherGrammar {
         // Recover before the enclosing `}` if `;` is missing.
         end: Matcher.regex(r';|(?=\})', tag: Tags.punctuation),
         content: Matcher.options([block, content]),
+        literal: false,
       ),
       // Keep skipping whitespace, line breaks, and comments; any other token,
       // such as `;` in `get;`, ends the accessor without consuming a body.

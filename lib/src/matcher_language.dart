@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'language.dart';
 import 'matcher.dart';
 import 'tag.dart';
@@ -10,16 +8,8 @@ final class MatcherLanguage extends Language {
   /// The root tag used for tokenizing the content.
   final Tag _baseTag;
 
-  /// The list of matchers used to tokenize the content at the top level.
-  final List<Matcher> _topLevelMatchers;
-
-  /// The list of matchers checked before the other matchers
-  /// at the top-level and by an [OptionsMatcher].
-  final List<Matcher> _defaultPreMatchers;
-
-  /// The list of matchers checked after the other matchers
-  /// at the top-level and by an [OptionsMatcher].
-  final List<Matcher> _defaultPostMatchers;
+  /// The matcher used to tokenize the content at the top level.
+  final Matcher _topLevel;
 
   /// Creates a new [MatcherLanguage] instance for a language with
   /// the specified [name], [grammar], and [baseTag].
@@ -35,195 +25,166 @@ final class MatcherLanguage extends Language {
     required String name,
     required MatcherGrammar grammar,
     required Tag baseTag,
-  }) : _topLevelMatchers = grammar.matchers,
-       _defaultPreMatchers = grammar.preAppliedMatchers,
-       _defaultPostMatchers = grammar.postAppliedMatchers,
+  }) : _topLevel = Matcher.options(grammar.matchers),
        _baseTag = baseTag,
        super(name);
 
   @override
-  List<List<TaggedToken>> tokenize(List<String> content) {
-    final lines = <List<TaggedToken>>[];
-    var lineTokens = <TaggedToken>[];
-    final scanner = _LineScanner(content);
-    final cachedMatchers = <Matcher Function(), Matcher>{};
-    final tags = ListQueue<Tag>();
-    tags.add(_baseTag);
+  List<List<TaggedToken>> tokenize(List<String> content) =>
+      _Tokenizer(content, _baseTag).tokenize(_topLevel);
+}
 
-    void handleUnknownToken() {
-      final char = scanner.readChar();
-      if (char == _newLineCodeUnit) {
-        lines.add(lineTokens);
-        lineTokens = [];
-      } else {
-        tags.addLast(Tags.unknown);
-        lineTokens.add(TaggedToken(String.fromCharCode(char), tags));
-        tags.removeLast();
-      }
-    }
+final Matcher _whitespace = Matcher.regex(r'\s+', tag: Tags.whitespace);
 
-    while (!scanner.isDone) {
-      bool tryMatcher(Matcher matcher, {bool allowZeroLength = false}) {
-        switch (matcher) {
-          case PatternMatcher(:final pattern, :final tag):
-            if (scanner.match(pattern) case final match?) {
-              if (match.isZeroLength) {
-                // Wrapped matchers can use a zero-width end sentinel
-                // because accepting it exits the wrapping loop without
-                // needing to advance the scanner.
-                // Other zero-width matches would stall.
-                return allowZeroLength;
-              }
-              if (tag != null) {
-                tags.addLast(tag);
-              }
-              lineTokens.add(TaggedToken(match.group(0)!, tags));
-              if (tag != null) {
-                tags.removeLast();
-              }
-              return true;
-            }
-          case CaptureMatcher(:final pattern, :final captures, :final tag):
-            if (scanner.match(pattern) case final match?) {
-              if (match.isZeroLength) {
-                return false;
-              }
-              if (tag != null) {
-                tags.addLast(tag);
-              }
-              if (captures.length != match.groupCount) {
-                throw StateError(
-                  'The amount of captures specified (${captures.length}) '
-                  'doesn\'t match the amount of non-full groups matched '
-                  '(${match.groupCount}).',
-                );
-              }
+/// Tokenizes one input with the matchers of a grammar.
+final class _Tokenizer {
+  _Tokenizer(List<String> lines, Tag baseTag)
+    : _scanner = _LineScanner(lines),
+      _tags = [baseTag];
 
-              for (
-                var captureIndex = 0;
-                captureIndex < captures.length;
-                captureIndex += 1
-              ) {
-                tags.addLast(captures[captureIndex]);
-                lineTokens.add(
-                  TaggedToken(match.group(captureIndex + 1)!, tags),
-                );
-                tags.removeLast();
-              }
+  final _LineScanner _scanner;
 
-              if (tag != null) {
-                tags.removeLast();
-              }
-              return true;
-            }
-          case SelectMatcher(:final pattern, :final select):
-            if (scanner.peek(pattern) case final match?) {
-              return tryMatcher(
-                select(match),
-                allowZeroLength: allowZeroLength,
-              );
-            }
-          case WrappedMatcher(
-            :final begin,
-            :final end,
-            :final content,
-            :final nestable,
-            :final tag,
-          ):
-            if (tag != null) {
-              tags.addLast(tag);
-            }
+  /// The tags of the matchers being tried, from least to most specific.
+  final List<Tag> _tags;
+  final List<List<TaggedToken>> _lines = [];
+  List<TaggedToken> _lineTokens = [];
+  final Map<Matcher Function(), Matcher> _included = {};
 
-            if (tryMatcher(begin)) {
-              var depth = 1;
-              while (depth > 0 && !scanner.isDone) {
-                if (end != null && tryMatcher(end, allowZeroLength: true)) {
-                  depth--;
-                } else if (nestable && tryMatcher(begin)) {
-                  depth++;
-                } else if (!tryMatcher(content)) {
-                  handleUnknownToken();
-                }
-              }
-
-              if (tag != null) {
-                tags.removeLast();
-              }
-
-              return true;
-            }
-
-            if (tag != null) {
-              tags.removeLast();
-            }
-          case OptionsMatcher(
-            :final matchers,
-            :final includeDefaultRules,
-            :final tag,
-          ):
-            for (final child in [
-              if (includeDefaultRules) ..._defaultPreMatchers,
-              ...matchers,
-              if (includeDefaultRules) ..._defaultPostMatchers,
-            ]) {
-              if (tag != null) {
-                tags.addLast(tag);
-              }
-              final result = tryMatcher(
-                child,
-                allowZeroLength: allowZeroLength,
-              );
-              if (tag != null) {
-                tags.removeLast();
-              }
-
-              if (result) {
-                return true;
-              }
-            }
-          case IncludeMatcher(
-            matchGenerator: final repositoryGetter,
-            :final tag,
-          ):
-            final matcher = cachedMatchers.putIfAbsent(
-              repositoryGetter,
-              repositoryGetter.call,
-            );
-
-            if (tag != null) {
-              tags.addLast(tag);
-            }
-
-            final result = tryMatcher(
-              matcher,
-              allowZeroLength: allowZeroLength,
-            );
-
-            if (tag != null) {
-              tags.removeLast();
-            }
-
-            return result;
-        }
-
-        return false;
-      }
-
-      final topLevelMatcher = Matcher.options(_topLevelMatchers);
-
-      while (!scanner.isDone) {
-        if (!tryMatcher(topLevelMatcher)) {
-          handleUnknownToken();
-        }
-      }
+  List<List<TaggedToken>> tokenize(Matcher topLevel) {
+    while (!_scanner.isDone) {
+      _step(topLevel, literal: false);
     }
 
     // Add the last line if it has any tokens.
-    if (lineTokens.isNotEmpty) {
-      lines.add(lineTokens);
+    if (_lineTokens.isNotEmpty) {
+      _lines.add(_lineTokens);
     }
 
-    return lines;
+    return _lines;
+  }
+
+  /// Consumes the next token, trying whitespace before [content],
+  /// or after it in a [literal] span.
+  /// If neither matches, the next character is unknown.
+  void _step(Matcher content, {required bool literal}) {
+    // Only a zero-length match is possible at the end of a line,
+    // and none is accepted here, so move straight to the next line.
+    if (_scanner.isAtLineEnd) {
+      _skipUnknown();
+      return;
+    }
+
+    final matched = literal
+        ? _try(content) || _try(_whitespace)
+        : _try(_whitespace) || _try(content);
+    if (!matched) {
+      _skipUnknown();
+    }
+  }
+
+  void _skipUnknown() {
+    final char = _scanner.readChar();
+    if (char == _newLineCodeUnit) {
+      _lines.add(_lineTokens);
+      _lineTokens = [];
+    } else {
+      _addToken(String.fromCharCode(char), Tags.unknown);
+    }
+  }
+
+  /// Adds a token with the current tags and, if specified, [tag].
+  void _addToken(String content, [Tag? tag]) {
+    if (tag != null) {
+      _tags.add(tag);
+    }
+    _lineTokens.add(TaggedToken(content, _tags));
+    if (tag != null) {
+      _tags.removeLast();
+    }
+  }
+
+  /// Tries [matcher] at the current position,
+  /// adding its tag to the tokens it matches.
+  bool _try(Matcher matcher, {bool allowZeroLength = false}) {
+    final tag = matcher.tag;
+    if (tag != null) {
+      _tags.add(tag);
+    }
+    final matched = _match(matcher, allowZeroLength: allowZeroLength);
+    if (tag != null) {
+      _tags.removeLast();
+    }
+    return matched;
+  }
+
+  bool _match(Matcher matcher, {required bool allowZeroLength}) {
+    switch (matcher) {
+      case PatternMatcher(:final pattern):
+        if (_scanner.match(pattern) case final match?) {
+          if (match.isZeroLength) {
+            // Wrapped matchers can use a zero-width end sentinel
+            // because accepting it exits the wrapping loop without
+            // needing to advance the scanner.
+            // Other zero-width matches would stall.
+            return allowZeroLength;
+          }
+          _addToken(match[0]!);
+          return true;
+        }
+      case CaptureMatcher(:final pattern, :final captures):
+        if (_scanner.match(pattern) case final match?) {
+          if (match.isZeroLength) {
+            return false;
+          }
+          if (captures.length != match.groupCount) {
+            throw StateError(
+              'The amount of captures specified (${captures.length}) '
+              'doesn\'t match the amount of non-full groups matched '
+              '(${match.groupCount}).',
+            );
+          }
+          for (var index = 0; index < captures.length; index += 1) {
+            _addToken(match[index + 1]!, captures[index]);
+          }
+          return true;
+        }
+      case SelectMatcher(:final pattern, :final select):
+        if (_scanner.peek(pattern) case final match?) {
+          return _try(select(match), allowZeroLength: allowZeroLength);
+        }
+      case WrappedMatcher(:final begin):
+        if (_try(begin)) {
+          _matchUntilEnd(matcher);
+          return true;
+        }
+      case OptionsMatcher(:final matchers):
+        return matchers.any(
+          (child) => _try(child, allowZeroLength: allowZeroLength),
+        );
+      case IncludeMatcher(:final matchGenerator):
+        return _try(
+          _included.putIfAbsent(matchGenerator, matchGenerator),
+          allowZeroLength: allowZeroLength,
+        );
+    }
+
+    return false;
+  }
+
+  /// Matches the content of [wrapped] after its begin matched,
+  /// until its end matches.
+  void _matchUntilEnd(WrappedMatcher wrapped) {
+    final WrappedMatcher(:begin, :end, :content, :nestable, :literal) = wrapped;
+    var depth = 1;
+    while (depth > 0 && !_scanner.isDone) {
+      if (end != null && _try(end, allowZeroLength: true)) {
+        depth -= 1;
+      } else if (nestable && _try(begin)) {
+        depth += 1;
+      } else {
+        _step(content, literal: literal);
+      }
+    }
   }
 }
 
@@ -244,11 +205,8 @@ final class _LineScanner {
   String get _currentLineText =>
       _currentLine < lines.length ? lines[_currentLine] : '';
 
-  /// The index of the current line within [lines] being scanned.
-  int get lineIndex => _currentLine;
-
-  /// The index of the current column within the current line being scanned.
-  int get columnIndex => _positionInLine;
+  /// Whether the position is past the last character of the current line.
+  bool get isAtLineEnd => _positionInLine >= _currentLineText.length;
 
   /// Attempts to match the given pattern at the current position
   /// without advancing the position.
@@ -276,8 +234,7 @@ final class _LineScanner {
       throw StateError('No more characters to read.');
     }
 
-    // Check if we're at the end of the current line.
-    if (_positionInLine >= _currentLineText.length) {
+    if (isAtLineEnd) {
       // If not the last line, return a newline and move to next line.
       if (_currentLine < lines.length - 1) {
         _currentLine++;

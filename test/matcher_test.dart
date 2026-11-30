@@ -75,6 +75,18 @@ void main() {
         expect(wrappedMatcher.end, equals(endMatcher));
         expect(wrappedMatcher.content, equals(contentMatcher));
         expect(wrappedMatcher.nestable, isFalse);
+        expect(wrappedMatcher.literal, isTrue);
+      });
+
+      test('wrapped can be marked as not literal', () {
+        final matcher = Matcher.wrapped(
+          begin: Matcher.verbatim('('),
+          end: Matcher.verbatim(')'),
+          content: Matcher.regex(r'\w+'),
+          literal: false,
+        );
+
+        expect((matcher as WrappedMatcher).literal, isFalse);
       });
 
       test('select creates SelectMatcher with RegExp', () {
@@ -105,7 +117,6 @@ void main() {
 
         final optionsMatcher = matcher as OptionsMatcher;
         expect(optionsMatcher.matchers, equals(matchers));
-        expect(optionsMatcher.includeDefaultRules, isTrue);
       });
 
       test('include creates IncludeMatcher', () {
@@ -222,51 +233,6 @@ void main() {
       final grammar = TestMatcherGrammar();
       expect(grammar.matchers, isA<List<Matcher>>());
     });
-
-    test('preAppliedMatchers defaults to empty list', () {
-      final grammar = TestMatcherGrammar();
-      expect(grammar.preAppliedMatchers, isEmpty);
-    });
-
-    test('postAppliedMatchers includes default whitespace matchers', () {
-      final grammar = TestMatcherGrammar();
-      final postMatchers = grammar.postAppliedMatchers;
-
-      expect(postMatchers.length, equals(1));
-
-      // Verify default whitespace matcher is included as expected.
-      final whitespaceMatcher = postMatchers[0] as PatternMatcher;
-      expect(whitespaceMatcher.pattern, isA<RegExp>());
-      expect((whitespaceMatcher.pattern as RegExp).pattern, equals(r'[\s\t]+'));
-      expect(whitespaceMatcher.tag, equals(Tags.whitespace));
-    });
-
-    test('can override preAppliedMatchers', () {
-      final grammar = TestMatcherGrammarWithPreMatchers();
-      expect(grammar.preAppliedMatchers.length, equals(1));
-
-      final preMatcher = grammar.preAppliedMatchers[0] as PatternMatcher;
-      expect(preMatcher.pattern, equals('pre'));
-    });
-
-    test('can override postAppliedMatchers', () {
-      final grammar = TestMatcherGrammarWithCustomPostMatchers();
-      expect(grammar.postAppliedMatchers.length, equals(1));
-
-      final postMatcher = grammar.postAppliedMatchers[0] as PatternMatcher;
-      expect(postMatcher.pattern, equals('post'));
-    });
-
-    test('multiple grammars can coexist', () {
-      final grammar1 = TestMatcherGrammar();
-      final grammar2 = TestMatcherGrammarWithPreMatchers();
-
-      expect(grammar1.matchers.length, equals(2));
-      expect(grammar2.matchers.length, equals(1));
-
-      expect(grammar1.preAppliedMatchers, isEmpty);
-      expect(grammar2.preAppliedMatchers.length, equals(1));
-    });
   });
 }
 
@@ -275,29 +241,5 @@ final class TestMatcherGrammar extends MatcherGrammar {
   List<Matcher> get matchers => [
     Matcher.verbatim('test'),
     Matcher.regex(r'\d+'),
-  ];
-}
-
-final class TestMatcherGrammarWithPreMatchers extends MatcherGrammar {
-  @override
-  List<Matcher> get matchers => [
-    Matcher.verbatim('main'),
-  ];
-
-  @override
-  List<Matcher> get preAppliedMatchers => [
-    Matcher.verbatim('pre'),
-  ];
-}
-
-final class TestMatcherGrammarWithCustomPostMatchers extends MatcherGrammar {
-  @override
-  List<Matcher> get matchers => [
-    Matcher.verbatim('custom'),
-  ];
-
-  @override
-  List<Matcher> get postAppliedMatchers => [
-    Matcher.verbatim('post'),
   ];
 }

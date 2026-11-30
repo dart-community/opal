@@ -60,6 +60,7 @@ final class CssGrammar extends MatcherGrammar {
       tag: const Tag('end', parent: Tags.punctuation),
     ),
     content: Matcher.include(_blockContent),
+    literal: false,
   );
 
   Matcher _comment() => Matcher.wrapped(
@@ -94,6 +95,7 @@ final class CssGrammar extends MatcherGrammar {
     // or the name of the at-rule that follows it.
     end: Matcher.regex(r'(?=[;{}@])'),
     content: Matcher.include(_componentValues),
+    literal: false,
   );
 
   Matcher _declarations() => Matcher.options([
@@ -131,15 +133,14 @@ final class CssGrammar extends MatcherGrammar {
         tag: nameTag,
       ),
       end: Matcher.verbatim(':', tag: Tags.separator),
-      content: Matcher.options([
-        Matcher.include(_comment),
-      ]),
+      content: Matcher.include(_comment),
     ),
     end: Matcher.regex(
       endPattern,
       tag: Tags.separator,
     ),
     content: Matcher.include(_componentValues),
+    literal: false,
   );
 
   Matcher _componentValues() => Matcher.options([
@@ -246,7 +247,6 @@ final class CssGrammar extends MatcherGrammar {
         caseSensitive: false,
       ),
       end: Matcher.regex(r'(?=\S)'),
-      content: Matcher.regex(r'\s+', tag: Tags.whitespace),
     ),
     // Recover at `;` only when the remaining unquoted URL
     // can't reach `)` or the line ending.
@@ -281,9 +281,7 @@ final class CssGrammar extends MatcherGrammar {
       tag: StylesheetTokens.importantTag,
       caseSensitive: false,
     ),
-    content: Matcher.options([
-      Matcher.include(_comment),
-    ]),
+    content: Matcher.include(_comment),
   );
 
   Matcher _selectorFunction() => _parenthesized(
@@ -319,6 +317,7 @@ final class CssGrammar extends MatcherGrammar {
       tag: Tags.punctuation,
     ),
     content: content,
+    literal: false,
   );
 
   Matcher _bracketedComponent() => Matcher.wrapped(

@@ -1,0 +1,976 @@
+if [[ -f /etc/hosts && "$ENV" =~ ^(prod|staging)-[0-9]+$ ]]; then
+^^
+source-code-bash-keyword-control-if
+  ^
+  source-code-bash-whitespace
+   ^^
+   source-code-bash-punctuation
+     ^
+     source-code-bash-whitespace
+      ^^
+      source-code-bash-keyword-modifier
+        ^
+        source-code-bash-whitespace
+         ^^^^^^^^^^
+         source-code-bash-literal-string-unquoted
+                   ^
+                   source-code-bash-whitespace
+                    ^^
+                    source-code-bash-keyword-operator
+                      ^
+                      source-code-bash-whitespace
+                       ^
+                       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                        ^^^^
+                        source-code-bash-literal-string-quoted-double-identifier-variable
+                            ^
+                            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                             ^
+                             source-code-bash-whitespace
+                              ^^
+                              source-code-bash-keyword-operator
+                                ^
+                                source-code-bash-whitespace
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+                                 source-code-bash-literal-string-unquoted
+                                                       ^
+                                                       source-code-bash-literal-string-unquoted
+                                                        ^
+                                                        source-code-bash-whitespace
+                                                         ^^
+                                                         source-code-bash-punctuation
+                                                           ^
+                                                           source-code-bash-punctuation
+                                                            ^
+                                                            source-code-bash-whitespace
+                                                             ^^^^
+                                                             source-code-bash-keyword-control-then
+  echo "ready"
+^^
+source-code-bash-whitespace
+  ^^^^
+  source-code-bash-identifier-function-built-in
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^
+        source-code-bash-literal-string-quoted-double-literal-string-unquoted
+             ^
+             source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+elif [ "$COUNT" -ge 10 ] || \
+^^^^
+source-code-bash-keyword-control-elif
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-punctuation
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^
+        source-code-bash-literal-string-quoted-double-identifier-variable
+              ^
+              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+               ^
+               source-code-bash-whitespace
+                ^^^
+                source-code-bash-keyword-modifier
+                   ^
+                   source-code-bash-whitespace
+                    ^^
+                    source-code-bash-literal-number-integer
+                      ^
+                      source-code-bash-whitespace
+                       ^
+                       source-code-bash-punctuation
+                        ^
+                        source-code-bash-whitespace
+                         ^^
+                         source-code-bash-keyword-operator
+                           ^
+                           source-code-bash-whitespace
+                            ^
+                            source-code-bash-literal-string-escape
+[ \
+^
+source-code-bash-punctuation
+ ^
+ source-code-bash-whitespace
+  ^
+  source-code-bash-literal-string-escape
+  -n "$FORCE" \
+^^
+source-code-bash-whitespace
+  ^^
+  source-code-bash-keyword-modifier
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^
+      source-code-bash-literal-string-quoted-double-identifier-variable
+            ^
+            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+             ^
+             source-code-bash-whitespace
+              ^
+              source-code-bash-literal-string-escape
+]; then
+^
+source-code-bash-punctuation
+ ^
+ source-code-bash-punctuation
+  ^
+  source-code-bash-whitespace
+   ^^^^
+   source-code-bash-keyword-control-then
+  echo "forced"
+^^
+source-code-bash-whitespace
+  ^^^^
+  source-code-bash-identifier-function-built-in
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^
+        source-code-bash-literal-string-quoted-double-literal-string-unquoted
+              ^
+              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+else
+^^^^
+source-code-bash-keyword-control-else
+  exit 1
+^^
+source-code-bash-whitespace
+  ^^^^
+  source-code-bash-keyword-control-exit
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-literal-number-integer
+fi
+^^
+source-code-bash-keyword-control-fi
+
+for f in *.sh; do
+^^^
+source-code-bash-keyword-control-for
+   ^
+   source-code-bash-whitespace
+    ^
+    source-code-bash-identifier-variable
+     ^
+     source-code-bash-whitespace
+      ^^
+      source-code-bash-keyword-in
+        ^
+        source-code-bash-whitespace
+         ^^^^
+         source-code-bash-literal-string-unquoted
+             ^
+             source-code-bash-punctuation
+              ^
+              source-code-bash-whitespace
+               ^^
+               source-code-bash-keyword-control-do
+  echo "$f"
+^^
+source-code-bash-whitespace
+  ^^^^
+  source-code-bash-identifier-function-built-in
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^
+        source-code-bash-literal-string-quoted-double-identifier-variable
+          ^
+          source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+done
+^^^^
+source-code-bash-keyword-control-done
+
+for (( i = 0; i < 10; i++ )); do
+^^^
+source-code-bash-keyword-control-for
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-punctuation
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-identifier-variable
+        ^
+        source-code-bash-whitespace
+         ^
+         source-code-bash-keyword-operator
+          ^
+          source-code-bash-whitespace
+           ^
+           source-code-bash-literal-number-integer
+            ^
+            source-code-bash-punctuation
+             ^
+             source-code-bash-whitespace
+              ^
+              source-code-bash-identifier-variable
+               ^
+               source-code-bash-whitespace
+                ^
+                source-code-bash-keyword-operator
+                 ^
+                 source-code-bash-whitespace
+                  ^^
+                  source-code-bash-literal-number-integer
+                    ^
+                    source-code-bash-punctuation
+                     ^
+                     source-code-bash-whitespace
+                      ^
+                      source-code-bash-identifier-variable
+                       ^^
+                       source-code-bash-keyword-operator
+                         ^
+                         source-code-bash-whitespace
+                          ^^
+                          source-code-bash-punctuation
+                            ^
+                            source-code-bash-punctuation
+                             ^
+                             source-code-bash-whitespace
+                              ^^
+                              source-code-bash-keyword-control-do
+  (( i == 5 )) && continue
+^^
+source-code-bash-whitespace
+  ^^
+  source-code-bash-punctuation
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-identifier-variable
+      ^
+      source-code-bash-whitespace
+       ^^
+       source-code-bash-keyword-operator
+         ^
+         source-code-bash-whitespace
+          ^
+          source-code-bash-literal-number-integer
+           ^
+           source-code-bash-whitespace
+            ^^
+            source-code-bash-punctuation
+              ^
+              source-code-bash-whitespace
+               ^^
+               source-code-bash-keyword-operator
+                 ^
+                 source-code-bash-whitespace
+                  ^^^^^^^^
+                  source-code-bash-keyword-control-continue
+  echo "$i"
+^^
+source-code-bash-whitespace
+  ^^^^
+  source-code-bash-identifier-function-built-in
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^
+        source-code-bash-literal-string-quoted-double-identifier-variable
+          ^
+          source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+done
+^^^^
+source-code-bash-keyword-control-done
+
+for arg; do
+^^^
+source-code-bash-keyword-control-for
+   ^
+   source-code-bash-whitespace
+    ^^^
+    source-code-bash-identifier-variable
+       ^
+       source-code-bash-punctuation
+        ^
+        source-code-bash-whitespace
+         ^^
+         source-code-bash-keyword-control-do
+  printf '%s\n' "$arg"
+^^
+source-code-bash-whitespace
+  ^^^^^^
+  source-code-bash-identifier-function-built-in
+        ^
+        source-code-bash-whitespace
+         ^
+         source-code-bash-literal-string-quoted-single-literal-string-quoted-single-begin
+          ^^^^
+          source-code-bash-literal-string-quoted-single-literal-string-unquoted
+              ^
+              source-code-bash-literal-string-quoted-single-literal-string-quoted-single-end
+               ^
+               source-code-bash-whitespace
+                ^
+                source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                 ^^^^
+                 source-code-bash-literal-string-quoted-double-identifier-variable
+                     ^
+                     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+done
+^^^^
+source-code-bash-keyword-control-done
+
+while IFS= read -r line; do
+^^^^^
+source-code-bash-keyword-control-while
+     ^
+     source-code-bash-whitespace
+      ^^^
+      source-code-bash-identifier-variable
+         ^
+         source-code-bash-keyword-operator
+          ^
+          source-code-bash-whitespace
+           ^^^^
+           source-code-bash-identifier-function-built-in
+               ^
+               source-code-bash-whitespace
+                ^^
+                source-code-bash-keyword-modifier
+                  ^
+                  source-code-bash-whitespace
+                   ^^^^
+                   source-code-bash-literal-string-unquoted
+                       ^
+                       source-code-bash-punctuation
+                        ^
+                        source-code-bash-whitespace
+                         ^^
+                         source-code-bash-keyword-control-do
+  echo "$line"
+^^
+source-code-bash-whitespace
+  ^^^^
+  source-code-bash-identifier-function-built-in
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^
+        source-code-bash-literal-string-quoted-double-identifier-variable
+             ^
+             source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+done < input.txt
+^^^^
+source-code-bash-keyword-control-done
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-keyword-operator
+      ^
+      source-code-bash-whitespace
+       ^^^^^^^^^
+       source-code-bash-literal-string-unquoted
+
+until false; do
+^^^^^
+source-code-bash-keyword-control-until
+     ^
+     source-code-bash-whitespace
+      ^^^^^
+      source-code-bash-literal-boolean-false
+           ^
+           source-code-bash-punctuation
+            ^
+            source-code-bash-whitespace
+             ^^
+             source-code-bash-keyword-control-do
+  echo "once"
+^^
+source-code-bash-whitespace
+  ^^^^
+  source-code-bash-identifier-function-built-in
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^
+        source-code-bash-literal-string-quoted-double-literal-string-unquoted
+            ^
+            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+  break
+^^
+source-code-bash-whitespace
+  ^^^^^
+  source-code-bash-keyword-control-break
+done <<< "$payload"
+^^^^
+source-code-bash-keyword-control-done
+    ^
+    source-code-bash-whitespace
+     ^^^
+     source-code-bash-keyword-operator
+        ^
+        source-code-bash-whitespace
+         ^
+         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^^^^
+          source-code-bash-literal-string-quoted-double-identifier-variable
+                  ^
+                  source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+
+case "$1" in
+^^^^
+source-code-bash-keyword-control-case
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^
+      source-code-bash-literal-string-quoted-double-identifier-variable
+        ^
+        source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+         ^
+         source-code-bash-whitespace
+          ^^
+          source-code-bash-keyword-in
+  -h | --help)
+^^
+source-code-bash-whitespace
+  ^^^^^^^^^^^
+  source-code-bash-literal-string-unquoted
+             ^
+             source-code-bash-punctuation
+    echo "usage"
+^^^^
+source-code-bash-whitespace
+    ^^^^
+    source-code-bash-identifier-function-built-in
+        ^
+        source-code-bash-whitespace
+         ^
+         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^
+          source-code-bash-literal-string-quoted-double-literal-string-unquoted
+               ^
+               source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+    ;;
+^^^^
+source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+  start|restart)
+^^
+source-code-bash-whitespace
+  ^^^^^^^^^^^^^
+  source-code-bash-literal-string-unquoted
+               ^
+               source-code-bash-punctuation
+    echo "starting"
+^^^^
+source-code-bash-whitespace
+    ^^^^
+    source-code-bash-identifier-function-built-in
+        ^
+        source-code-bash-whitespace
+         ^
+         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^^^^
+          source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                  ^
+                  source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+    ;&
+^^^^
+source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+  status | info)
+^^
+source-code-bash-whitespace
+  ^^^^^^^^^^^^^
+  source-code-bash-literal-string-unquoted
+               ^
+               source-code-bash-punctuation
+    echo "ok"
+^^^^
+source-code-bash-whitespace
+    ^^^^
+    source-code-bash-identifier-function-built-in
+        ^
+        source-code-bash-whitespace
+         ^
+         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^
+          source-code-bash-literal-string-quoted-double-literal-string-unquoted
+            ^
+            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+    ;;&
+^^^^
+source-code-bash-whitespace
+    ^^^
+    source-code-bash-keyword-operator
+  $'it\'s')
+^^
+source-code-bash-whitespace
+  ^^
+  source-code-bash-literal-string-quoted-single-literal-string-quoted-single-begin
+    ^^
+    source-code-bash-literal-string-quoted-single-literal-string-unquoted
+      ^^
+      source-code-bash-literal-string-quoted-single-literal-string-escape
+        ^
+        source-code-bash-literal-string-quoted-single-literal-string-unquoted
+         ^
+         source-code-bash-literal-string-quoted-single-literal-string-quoted-single-end
+          ^
+          source-code-bash-punctuation
+    echo "special"
+^^^^
+source-code-bash-whitespace
+    ^^^^
+    source-code-bash-identifier-function-built-in
+        ^
+        source-code-bash-whitespace
+         ^
+         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^^^
+          source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                 ^
+                 source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+    ;;
+^^^^
+source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+  *)
+^^
+source-code-bash-whitespace
+  ^
+  source-code-bash-literal-string-unquoted
+   ^
+   source-code-bash-punctuation
+    echo "default: $1"
+^^^^
+source-code-bash-whitespace
+    ^^^^
+    source-code-bash-identifier-function-built-in
+        ^
+        source-code-bash-whitespace
+         ^
+         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^^^^^
+          source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                   ^^
+                   source-code-bash-literal-string-quoted-double-identifier-variable
+                     ^
+                     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+esac
+^^^^
+source-code-bash-keyword-control-esac
+
+case "$1"
+^^^^
+source-code-bash-keyword-control-case
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^
+      source-code-bash-literal-string-quoted-double-identifier-variable
+        ^
+        source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+in
+^^
+source-code-bash-keyword-in
+  a) echo a ;;
+^^
+source-code-bash-whitespace
+  ^
+  source-code-bash-literal-string-unquoted
+   ^
+   source-code-bash-punctuation
+    ^
+    source-code-bash-whitespace
+     ^^^^
+     source-code-bash-identifier-function-built-in
+         ^
+         source-code-bash-whitespace
+          ^
+          source-code-bash-literal-string-unquoted
+           ^
+           source-code-bash-whitespace
+            ^^
+            source-code-bash-keyword-operator
+esac
+^^^^
+source-code-bash-keyword-control-esac
+
+greet() {
+^^^^^
+source-code-bash-identifier-function
+     ^
+     source-code-bash-punctuation
+      ^
+      source-code-bash-punctuation
+       ^
+       source-code-bash-whitespace
+        ^
+        source-code-bash-punctuation
+  local -r name="$1"
+^^
+source-code-bash-whitespace
+  ^^^^^
+  source-code-bash-keyword-declaration-local
+       ^
+       source-code-bash-whitespace
+        ^^
+        source-code-bash-keyword-modifier
+          ^
+          source-code-bash-whitespace
+           ^^^^
+           source-code-bash-identifier-variable
+               ^
+               source-code-bash-keyword-operator
+                ^
+                source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                 ^^
+                 source-code-bash-literal-string-quoted-double-identifier-variable
+                   ^
+                   source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+  local count=0 flag
+^^
+source-code-bash-whitespace
+  ^^^^^
+  source-code-bash-keyword-declaration-local
+       ^
+       source-code-bash-whitespace
+        ^^^^^
+        source-code-bash-identifier-variable
+             ^
+             source-code-bash-keyword-operator
+              ^
+              source-code-bash-literal-number-integer
+               ^
+               source-code-bash-whitespace
+                ^^^^
+                source-code-bash-identifier-variable
+  echo "hi $name"
+^^
+source-code-bash-whitespace
+  ^^^^
+  source-code-bash-identifier-function-built-in
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^
+        source-code-bash-literal-string-quoted-double-literal-string-unquoted
+           ^^^^^
+           source-code-bash-literal-string-quoted-double-identifier-variable
+                ^
+                source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+}
+^
+source-code-bash-punctuation
+
+function deploy {
+^^^^^^^^
+source-code-bash-keyword-declaration-function
+        ^
+        source-code-bash-whitespace
+         ^^^^^^
+         source-code-bash-identifier-function
+               ^
+               source-code-bash-whitespace
+                ^
+                source-code-bash-punctuation
+  export APP_ENV=prod NODE_OPTIONS="--max-old-space-size=4096"
+^^
+source-code-bash-whitespace
+  ^^^^^^
+  source-code-bash-keyword-declaration-export
+        ^
+        source-code-bash-whitespace
+         ^^^^^^^
+         source-code-bash-identifier-variable
+                ^
+                source-code-bash-keyword-operator
+                 ^^^^
+                 source-code-bash-literal-string-unquoted
+                     ^
+                     source-code-bash-whitespace
+                      ^^^^^^^^^^^^
+                      source-code-bash-identifier-variable
+                                  ^
+                                  source-code-bash-keyword-operator
+                                   ^
+                                   source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+                                    source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                                                             ^
+                                                             source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+  readonly VERSION=1.2.3
+^^
+source-code-bash-whitespace
+  ^^^^^^^^
+  source-code-bash-keyword-declaration-readonly
+          ^
+          source-code-bash-whitespace
+           ^^^^^^^
+           source-code-bash-identifier-variable
+                  ^
+                  source-code-bash-keyword-operator
+                   ^^^^^
+                   source-code-bash-literal-string-unquoted
+}
+^
+source-code-bash-punctuation
+
+function build-all() {
+^^^^^^^^
+source-code-bash-keyword-declaration-function
+        ^
+        source-code-bash-whitespace
+         ^^^^^^^^^
+         source-code-bash-identifier-function
+                  ^
+                  source-code-bash-punctuation
+                   ^
+                   source-code-bash-punctuation
+                    ^
+                    source-code-bash-whitespace
+                     ^
+                     source-code-bash-punctuation
+  declare -a items=("one" "two")
+^^
+source-code-bash-whitespace
+  ^^^^^^^
+  source-code-bash-keyword-declaration-declare
+         ^
+         source-code-bash-whitespace
+          ^^
+          source-code-bash-keyword-modifier
+            ^
+            source-code-bash-whitespace
+             ^^^^^
+             source-code-bash-identifier-variable
+                  ^
+                  source-code-bash-keyword-operator
+                   ^
+                   source-code-bash-literal-collection-array-literal-collection-array-begin
+                    ^
+                    source-code-bash-literal-collection-array-literal-string-quoted-double-literal-string-quoted-double-begin
+                     ^^^
+                     source-code-bash-literal-collection-array-literal-string-quoted-double-literal-string-unquoted
+                        ^
+                        source-code-bash-literal-collection-array-literal-string-quoted-double-literal-string-quoted-double-end
+                         ^
+                         source-code-bash-literal-collection-array-whitespace
+                          ^
+                          source-code-bash-literal-collection-array-literal-string-quoted-double-literal-string-quoted-double-begin
+                           ^^^
+                           source-code-bash-literal-collection-array-literal-string-quoted-double-literal-string-unquoted
+                              ^
+                              source-code-bash-literal-collection-array-literal-string-quoted-double-literal-string-quoted-double-end
+                               ^
+                               source-code-bash-literal-collection-array-literal-collection-array-end
+  declare -A map=(
+^^
+source-code-bash-whitespace
+  ^^^^^^^
+  source-code-bash-keyword-declaration-declare
+         ^
+         source-code-bash-whitespace
+          ^^
+          source-code-bash-keyword-modifier
+            ^
+            source-code-bash-whitespace
+             ^^^
+             source-code-bash-identifier-variable
+                ^
+                source-code-bash-keyword-operator
+                 ^
+                 source-code-bash-literal-collection-array-literal-collection-array-begin
+    [host]="localhost" # inline array comment
+^^^^
+source-code-bash-literal-collection-array-whitespace
+    ^^^^^^^
+    source-code-bash-literal-collection-array-literal-string-unquoted
+           ^
+           source-code-bash-literal-collection-array-literal-string-quoted-double-literal-string-quoted-double-begin
+            ^^^^^^^^^
+            source-code-bash-literal-collection-array-literal-string-quoted-double-literal-string-unquoted
+                     ^
+                     source-code-bash-literal-collection-array-literal-string-quoted-double-literal-string-quoted-double-end
+                      ^
+                      source-code-bash-literal-collection-array-whitespace
+                       ^^^^^^^^^^^^^^^^^^^^^^
+                       source-code-bash-literal-collection-array-comment-line
+  )
+^^
+source-code-bash-literal-collection-array-whitespace
+  ^
+  source-code-bash-literal-collection-array-literal-collection-array-end
+  items+=(three 4)
+^^
+source-code-bash-whitespace
+  ^^^^^
+  source-code-bash-identifier-variable
+       ^^
+       source-code-bash-keyword-operator
+         ^
+         source-code-bash-literal-collection-array-literal-collection-array-begin
+          ^^^^^
+          source-code-bash-literal-collection-array-literal-string-unquoted
+               ^
+               source-code-bash-literal-collection-array-whitespace
+                ^
+                source-code-bash-literal-collection-array-literal-number-integer
+                 ^
+                 source-code-bash-literal-collection-array-literal-collection-array-end
+  map["k"]=v
+^^
+source-code-bash-whitespace
+  ^^^^^^^^
+  source-code-bash-identifier-variable
+          ^
+          source-code-bash-keyword-operator
+           ^
+           source-code-bash-literal-string-unquoted
+  typeset +x TEMP
+^^
+source-code-bash-whitespace
+  ^^^^^^^
+  source-code-bash-keyword-declaration-typeset
+         ^
+         source-code-bash-whitespace
+          ^^
+          source-code-bash-literal-string-unquoted
+            ^
+            source-code-bash-whitespace
+             ^^^^
+             source-code-bash-identifier-variable
+  unset TEMP items[0]
+^^
+source-code-bash-whitespace
+  ^^^^^
+  source-code-bash-keyword-declaration-unset
+       ^
+       source-code-bash-whitespace
+        ^^^^
+        source-code-bash-identifier-variable
+            ^
+            source-code-bash-whitespace
+             ^^^^^^^^
+             source-code-bash-literal-string-unquoted
+  alias ll='ls -la'
+^^
+source-code-bash-whitespace
+  ^^^^^
+  source-code-bash-keyword-declaration-alias
+       ^
+       source-code-bash-whitespace
+        ^^
+        source-code-bash-identifier-variable
+          ^
+          source-code-bash-keyword-operator
+           ^
+           source-code-bash-literal-string-quoted-single-literal-string-quoted-single-begin
+            ^^^^^^
+            source-code-bash-literal-string-quoted-single-literal-string-unquoted
+                  ^
+                  source-code-bash-literal-string-quoted-single-literal-string-quoted-single-end
+}
+^
+source-code-bash-punctuation
+
+is_root() [[ $EUID -eq 0 ]]
+^^^^^^^
+source-code-bash-identifier-function
+       ^
+       source-code-bash-punctuation
+        ^
+        source-code-bash-punctuation
+         ^
+         source-code-bash-whitespace
+          ^^
+          source-code-bash-punctuation
+            ^
+            source-code-bash-whitespace
+             ^^^^^
+             source-code-bash-identifier-variable
+                  ^
+                  source-code-bash-whitespace
+                   ^^^
+                   source-code-bash-keyword-modifier
+                      ^
+                      source-code-bash-whitespace
+                       ^
+                       source-code-bash-literal-number-integer
+                        ^
+                        source-code-bash-whitespace
+                         ^^
+                         source-code-bash-punctuation
+spaced( ) { echo hi; }
+^^^^^^
+source-code-bash-identifier-function
+      ^
+      source-code-bash-punctuation
+       ^
+       source-code-bash-whitespace
+        ^
+        source-code-bash-punctuation
+         ^
+         source-code-bash-whitespace
+          ^
+          source-code-bash-punctuation
+           ^
+           source-code-bash-whitespace
+            ^^^^
+            source-code-bash-identifier-function-built-in
+                ^
+                source-code-bash-whitespace
+                 ^^
+                 source-code-bash-literal-string-unquoted
+                   ^
+                   source-code-bash-punctuation
+                    ^
+                    source-code-bash-whitespace
+                     ^
+                     source-code-bash-punctuation
+
+echo if you are done in time
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^^
+     source-code-bash-literal-string-unquoted
+       ^
+       source-code-bash-whitespace
+        ^^^
+        source-code-bash-literal-string-unquoted
+           ^
+           source-code-bash-whitespace
+            ^^^
+            source-code-bash-literal-string-unquoted
+               ^
+               source-code-bash-whitespace
+                ^^^^
+                source-code-bash-literal-string-unquoted
+                    ^
+                    source-code-bash-whitespace
+                     ^^
+                     source-code-bash-literal-string-unquoted
+                       ^
+                       source-code-bash-whitespace
+                        ^^^^
+                        source-code-bash-literal-string-unquoted

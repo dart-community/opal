@@ -1,0 +1,394 @@
+echo ${unterminated
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^^
+     source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+       ^^^^^^^^^^^^
+       source-code-bash-literal-string-interpolation-identifier-variable
+echo ${var:-"unclosed
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^^
+     source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+       ^^^
+       source-code-bash-literal-string-interpolation-identifier-variable
+          ^^
+          source-code-bash-literal-string-interpolation-keyword-operator
+            ^^^^^^^^^
+            source-code-bash-literal-string-interpolation-literal-string-unquoted
+echo "after unclosed expansion"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+      source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                              ^
+                              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+echo `unclosed backtick
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+      ^^^^^^^^
+      source-code-bash-literal-string-interpolation-identifier-function
+              ^^^^^^^^^
+              source-code-bash-literal-string-interpolation-literal-string-unquoted
+echo `echo "unclosed`
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+      ^^^^
+      source-code-bash-literal-string-interpolation-identifier-function
+          ^^^^^^^^^^
+          source-code-bash-literal-string-interpolation-literal-string-unquoted
+                    ^
+                    source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+echo `echo 'unclosed`
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+      ^^^^
+      source-code-bash-literal-string-interpolation-identifier-function
+          ^^^^^^^^^^
+          source-code-bash-literal-string-interpolation-literal-string-unquoted
+                    ^
+                    source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+echo `echo $'unclosed`
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+      ^^^^
+      source-code-bash-literal-string-interpolation-identifier-function
+          ^
+          source-code-bash-literal-string-interpolation-literal-string-unquoted
+           ^
+           source-code-bash-literal-string-interpolation-literal-string-unquoted
+            ^^^^^^^^^
+            source-code-bash-literal-string-interpolation-literal-string-unquoted
+                     ^
+                     source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+x=`echo ${foo` && echo hi
+^
+source-code-bash-identifier-variable
+ ^
+ source-code-bash-keyword-operator
+  ^
+  source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+   ^^^^
+   source-code-bash-literal-string-interpolation-identifier-function
+       ^
+       source-code-bash-literal-string-interpolation-literal-string-unquoted
+        ^
+        source-code-bash-literal-string-interpolation-literal-string-unquoted
+         ^^^^
+         source-code-bash-literal-string-interpolation-literal-string-unquoted
+             ^
+             source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+              ^
+              source-code-bash-whitespace
+               ^^
+               source-code-bash-keyword-operator
+                 ^
+                 source-code-bash-whitespace
+                  ^^^^
+                  source-code-bash-identifier-function-built-in
+                      ^
+                      source-code-bash-whitespace
+                       ^^
+                       source-code-bash-literal-string-unquoted
+echo "after unclosed backtick"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^^^^^^^^^^^^^^^^^^
+      source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                             ^
+                             source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+if [ -f foo
+^^
+source-code-bash-keyword-control-if
+  ^
+  source-code-bash-whitespace
+   ^
+   source-code-bash-punctuation
+    ^
+    source-code-bash-whitespace
+     ^^
+     source-code-bash-keyword-modifier
+       ^
+       source-code-bash-whitespace
+        ^^^
+        source-code-bash-literal-string-unquoted
+if [ -f foo; then echo ok; fi
+^^
+source-code-bash-keyword-control-if
+  ^
+  source-code-bash-whitespace
+   ^
+   source-code-bash-punctuation
+    ^
+    source-code-bash-whitespace
+     ^^
+     source-code-bash-keyword-modifier
+       ^
+       source-code-bash-whitespace
+        ^^^
+        source-code-bash-literal-string-unquoted
+           ^
+           source-code-bash-punctuation
+            ^
+            source-code-bash-whitespace
+             ^^^^
+             source-code-bash-keyword-control-then
+                 ^
+                 source-code-bash-whitespace
+                  ^^^^
+                  source-code-bash-identifier-function-built-in
+                      ^
+                      source-code-bash-whitespace
+                       ^^
+                       source-code-bash-literal-string-unquoted
+                         ^
+                         source-code-bash-punctuation
+                          ^
+                          source-code-bash-whitespace
+                           ^^
+                           source-code-bash-keyword-control-fi
+if [[ -f foo; then echo ok; fi
+^^
+source-code-bash-keyword-control-if
+  ^
+  source-code-bash-whitespace
+   ^^
+   source-code-bash-punctuation
+     ^
+     source-code-bash-whitespace
+      ^^
+      source-code-bash-keyword-modifier
+        ^
+        source-code-bash-whitespace
+         ^^^
+         source-code-bash-literal-string-unquoted
+            ^
+            source-code-bash-punctuation
+             ^
+             source-code-bash-whitespace
+              ^^^^
+              source-code-bash-keyword-control-then
+                  ^
+                  source-code-bash-whitespace
+                   ^^^^
+                   source-code-bash-identifier-function-built-in
+                       ^
+                       source-code-bash-whitespace
+                        ^^
+                        source-code-bash-literal-string-unquoted
+                          ^
+                          source-code-bash-punctuation
+                           ^
+                           source-code-bash-whitespace
+                            ^^
+                            source-code-bash-keyword-control-fi
+echo $(if [[ -f a) $(if (( a < b ) $(echo $((a + b)
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^^
+     source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+       ^^
+       source-code-bash-literal-string-interpolation-keyword-control-if
+         ^
+         source-code-bash-literal-string-interpolation-whitespace
+          ^^
+          source-code-bash-literal-string-interpolation-punctuation
+            ^
+            source-code-bash-literal-string-interpolation-whitespace
+             ^^
+             source-code-bash-literal-string-interpolation-keyword-modifier
+               ^
+               source-code-bash-literal-string-interpolation-whitespace
+                ^
+                source-code-bash-literal-string-interpolation-literal-string-unquoted
+                 ^
+                 source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+                  ^
+                  source-code-bash-whitespace
+                   ^^
+                   source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+                     ^^
+                     source-code-bash-literal-string-interpolation-keyword-control-if
+                       ^
+                       source-code-bash-literal-string-interpolation-whitespace
+                        ^^
+                        source-code-bash-literal-string-interpolation-punctuation
+                          ^
+                          source-code-bash-literal-string-interpolation-whitespace
+                           ^
+                           source-code-bash-literal-string-interpolation-identifier-variable
+                            ^
+                            source-code-bash-literal-string-interpolation-whitespace
+                             ^
+                             source-code-bash-literal-string-interpolation-keyword-operator
+                              ^
+                              source-code-bash-literal-string-interpolation-whitespace
+                               ^
+                               source-code-bash-literal-string-interpolation-identifier-variable
+                                ^
+                                source-code-bash-literal-string-interpolation-whitespace
+                                 ^
+                                 source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+                                  ^
+                                  source-code-bash-whitespace
+                                   ^^
+                                   source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+                                     ^^^^
+                                     source-code-bash-literal-string-interpolation-identifier-function-built-in
+                                         ^
+                                         source-code-bash-literal-string-interpolation-whitespace
+                                          ^^^
+                                          source-code-bash-literal-string-interpolation-literal-string-interpolation-literal-string-interpolation-begin
+                                             ^
+                                             source-code-bash-literal-string-interpolation-literal-string-interpolation-identifier-variable
+                                              ^
+                                              source-code-bash-literal-string-interpolation-literal-string-interpolation-whitespace
+                                               ^
+                                               source-code-bash-literal-string-interpolation-literal-string-interpolation-keyword-operator
+                                                ^
+                                                source-code-bash-literal-string-interpolation-literal-string-interpolation-whitespace
+                                                 ^
+                                                 source-code-bash-literal-string-interpolation-literal-string-interpolation-identifier-variable
+                                                  ^
+                                                  source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+echo "after unclosed cmdsub"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^^^^^^^^^^^^^^^^
+      source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                           ^
+                           source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+for 123 in a b
+^^^
+source-code-bash-keyword-control-for
+   ^
+   source-code-bash-whitespace
+    ^^^
+    source-code-bash-identifier-function
+       ^
+       source-code-bash-whitespace
+        ^^
+        source-code-bash-literal-string-unquoted
+          ^
+          source-code-bash-whitespace
+           ^
+           source-code-bash-literal-string-unquoted
+            ^
+            source-code-bash-whitespace
+             ^
+             source-code-bash-literal-string-unquoted
+
+cat <<EOF
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+      ^^^
+      source-code-bash-identifier-label
+Use `foo and don't worry
+^^^^
+source-code-bash-literal-string-unquoted
+    ^
+    source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+     ^^^
+     source-code-bash-literal-string-interpolation-identifier-function
+        ^^^^^^^^^^^^^^^^
+        source-code-bash-literal-string-interpolation-literal-string-unquoted
+EOF
+^^^
+source-code-bash-identifier-label
+echo "after heredoc"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^^^^^^^^
+      source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                   ^
+                   source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+
+--dangling-flag
+^^^^^^^^^^^^^^^
+source-code-bash-keyword-modifier
+;;
+^^
+source-code-bash-keyword-operator
+<< $EOF
+^^
+source-code-bash-keyword-operator
+  ^
+  source-code-bash-whitespace
+   ^^^^
+   source-code-bash-identifier-variable
+(( a . b ))
+^^
+source-code-bash-punctuation
+  ^
+  source-code-bash-whitespace
+   ^
+   source-code-bash-identifier-variable
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-unquoted
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-identifier-variable
+        ^
+        source-code-bash-whitespace
+         ^^
+         source-code-bash-punctuation
+$
+^
+source-code-bash-literal-string-unquoted
+\
+^
+source-code-bash-literal-string-escape
+echo "unterminated at eof
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^^^^^^^^^^^^^^
+      source-code-bash-literal-string-quoted-double-literal-string-unquoted

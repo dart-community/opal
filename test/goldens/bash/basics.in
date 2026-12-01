@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Standard comment and mid-word hashes stay distinct.
+echo foo#bar https://example.com#section # trailing comment
+
+FOO=bar
+PORT=8080
+DEBUG=true
+FLAG=true#literal
+EMPTY=
+PATH+=:/usr/local/bin
+COLOR=#ff0000
+
+NODE_ENV=production PORT=3000 node server.js --port=3000 --verbose -- -1 5
+FOO=`date +%F` echo "with env"
+
+curl -fsSL --retry 3 --format="%h %s" https://example.com/1.2.3 | sort |& uniq
+! grep -q error app.log && echo "clean" || printf "%s\n" "failed"
+echo $(pwd)#anchor $((1+2))#tag
+
+./scripts/build.sh \
+  --target release \
+  --jobs 4 &
+~/bin/deploy.sh --env prod
+
+(# subshell comment
+  cd /tmp && pwd
+) # trailing comment
+( (echo "nested") | cat )
+{ echo "grouped"; :; }>out.log
+. ./lib/env.sh
+source ~/.bashrc

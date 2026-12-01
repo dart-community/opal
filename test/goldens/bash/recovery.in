@@ -1,0 +1,28 @@
+echo ${unterminated
+echo ${var:-"unclosed
+echo "after unclosed expansion"
+echo `unclosed backtick
+echo `echo "unclosed`
+echo `echo 'unclosed`
+echo `echo $'unclosed`
+x=`echo ${foo` && echo hi
+echo "after unclosed backtick"
+if [ -f foo
+if [ -f foo; then echo ok; fi
+if [[ -f foo; then echo ok; fi
+echo $(if [[ -f a) $(if (( a < b ) $(echo $((a + b)
+echo "after unclosed cmdsub"
+for 123 in a b
+
+cat <<EOF
+Use `foo and don't worry
+EOF
+echo "after heredoc"
+
+--dangling-flag
+;;
+<< $EOF
+(( a . b ))
+$
+\
+echo "unterminated at eof

@@ -1,0 +1,55 @@
+cat <<EOF
+Hello, $USER! It's $(date +%Y).
+Path: "$HOME" and literal \$HOME
+EOF
+
+cat <<'EOF'
+Literal $USER and $(ignored) and 'quotes'
+EOF
+
+cat <<"JSON"
+{"key": "$NOT_EXPANDED"}
+JSON
+
+cat <<\EOF
+Escaped delimiter keeps $VARS literal.
+EOF
+
+if true; then
+	cat <<-EOF
+		Indented body for $USER
+	EOF
+	cat <<-'SCRIPT'
+		echo "$HOME"
+	SCRIPT
+fi
+
+cat <<'EOF' > /tmp/out.txt
+written to file
+EOF
+
+cat <<EOF | grep "$USER"
+alice $USER
+bob
+EOF
+
+cat << 'EOF' # header comment
+first line
+
+third line
+EOF
+
+cat 0<<EOF
+from fd 0
+EOF
+
+grep -i error <<< "$log_line"
+cmd 2>&1 3>&- &>/dev/null &>>app.log >| clobber.txt 3<in.txt
+> /tmp/prefixed.log echo "leading redirection"
+FOO=bar>out.txt
+<in.txt>out.txt
+[ -n "$x" ]>out.log
+[[ -n "$x" ]]>out.log
+case "$x" in a) echo a ;; esac>out.log
+cat << $EOF
+cat <<- $EOF

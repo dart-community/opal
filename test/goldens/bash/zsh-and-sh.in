@@ -1,0 +1,18 @@
+#!/usr/bin/env zsh
+setopt AUTO_CD EXTENDED_GLOB
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+bindkey '^R' history-incremental-search-backward
+
+print -r -- "${name}" "${file:t:r}"
+
+integer n=0
+float pi=3.14
+for k in "${(@k)map}"; do
+  print "$k=$map[$k]"
+done
+
+#!/bin/sh
+. ./common.sh
+: "${CACHE_DIR:=/tmp/cache}"
+[ "$a" = "$b" ] && now=`date +%s`

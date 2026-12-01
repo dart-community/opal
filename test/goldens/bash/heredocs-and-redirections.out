@@ -1,0 +1,455 @@
+cat <<EOF
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+      ^^^
+      source-code-bash-identifier-label
+Hello, $USER! It's $(date +%Y).
+^^^^^^^
+source-code-bash-literal-string-unquoted
+       ^^^^^
+       source-code-bash-identifier-variable
+            ^^^^^^^
+            source-code-bash-literal-string-unquoted
+                   ^^
+                   source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+                     ^^^^
+                     source-code-bash-literal-string-interpolation-identifier-function
+                         ^
+                         source-code-bash-literal-string-interpolation-whitespace
+                          ^^^
+                          source-code-bash-literal-string-interpolation-literal-string-unquoted
+                             ^
+                             source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+                              ^
+                              source-code-bash-literal-string-unquoted
+Path: "$HOME" and literal \$HOME
+^^^^^^^
+source-code-bash-literal-string-unquoted
+       ^^^^^
+       source-code-bash-identifier-variable
+            ^^^^^^^^^^^^^^
+            source-code-bash-literal-string-unquoted
+                          ^^
+                          source-code-bash-literal-string-escape
+                            ^^^^
+                            source-code-bash-literal-string-unquoted
+EOF
+^^^
+source-code-bash-identifier-label
+
+cat <<'EOF'
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+      ^^^^^
+      source-code-bash-identifier-label
+Literal $USER and $(ignored) and 'quotes'
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-bash-literal-string-unquoted
+EOF
+^^^
+source-code-bash-identifier-label
+
+cat <<"JSON"
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+      ^^^^^^
+      source-code-bash-identifier-label
+{"key": "$NOT_EXPANDED"}
+^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-bash-literal-string-unquoted
+JSON
+^^^^
+source-code-bash-identifier-label
+
+cat <<\EOF
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+      ^^^^
+      source-code-bash-identifier-label
+Escaped delimiter keeps $VARS literal.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-bash-literal-string-unquoted
+EOF
+^^^
+source-code-bash-identifier-label
+
+if true; then
+^^
+source-code-bash-keyword-control-if
+  ^
+  source-code-bash-whitespace
+   ^^^^
+   source-code-bash-literal-boolean-true
+       ^
+       source-code-bash-punctuation
+        ^
+        source-code-bash-whitespace
+         ^^^^
+         source-code-bash-keyword-control-then
+	cat <<-EOF
+^
+source-code-bash-whitespace
+ ^^^
+ source-code-bash-identifier-function
+    ^
+    source-code-bash-whitespace
+     ^^^
+     source-code-bash-keyword-operator
+        ^^^
+        source-code-bash-identifier-label
+		Indented body for $USER
+^^^^^^^^^^^^^^^^^^^^
+source-code-bash-literal-string-unquoted
+                    ^^^^^
+                    source-code-bash-identifier-variable
+	EOF
+^^^^
+source-code-bash-identifier-label
+	cat <<-'SCRIPT'
+^
+source-code-bash-whitespace
+ ^^^
+ source-code-bash-identifier-function
+    ^
+    source-code-bash-whitespace
+     ^^^
+     source-code-bash-keyword-operator
+        ^^^^^^^^
+        source-code-bash-identifier-label
+		echo "$HOME"
+^^^^^^^^^^^^^^
+source-code-bash-literal-string-unquoted
+	SCRIPT
+^^^^^^^
+source-code-bash-identifier-label
+fi
+^^
+source-code-bash-keyword-control-fi
+
+cat <<'EOF' > /tmp/out.txt
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+      ^^^^^
+      source-code-bash-identifier-label
+           ^
+           source-code-bash-whitespace
+            ^
+            source-code-bash-keyword-operator
+             ^
+             source-code-bash-whitespace
+              ^^^^^^^^^^^^
+              source-code-bash-literal-string-unquoted
+written to file
+^^^^^^^^^^^^^^^
+source-code-bash-literal-string-unquoted
+EOF
+^^^
+source-code-bash-identifier-label
+
+cat <<EOF | grep "$USER"
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+      ^^^
+      source-code-bash-identifier-label
+         ^
+         source-code-bash-whitespace
+          ^
+          source-code-bash-keyword-operator
+           ^
+           source-code-bash-whitespace
+            ^^^^
+            source-code-bash-identifier-function
+                ^
+                source-code-bash-whitespace
+                 ^
+                 source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                  ^^^^^
+                  source-code-bash-literal-string-quoted-double-identifier-variable
+                       ^
+                       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+alice $USER
+^^^^^^
+source-code-bash-literal-string-unquoted
+      ^^^^^
+      source-code-bash-identifier-variable
+bob
+^^^
+source-code-bash-literal-string-unquoted
+EOF
+^^^
+source-code-bash-identifier-label
+
+cat << 'EOF' # header comment
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+      ^
+      source-code-bash-whitespace
+       ^^^^^
+       source-code-bash-identifier-label
+            ^
+            source-code-bash-whitespace
+             ^^^^^^^^^^^^^^^^
+             source-code-bash-comment-line
+first line
+^^^^^^^^^^
+source-code-bash-literal-string-unquoted
+
+third line
+^^^^^^^^^^
+source-code-bash-literal-string-unquoted
+EOF
+^^^
+source-code-bash-identifier-label
+
+cat 0<<EOF
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^^
+    source-code-bash-keyword-operator
+       ^^^
+       source-code-bash-identifier-label
+from fd 0
+^^^^^^^^^
+source-code-bash-literal-string-unquoted
+EOF
+^^^
+source-code-bash-identifier-label
+
+grep -i error <<< "$log_line"
+^^^^
+source-code-bash-identifier-function
+    ^
+    source-code-bash-whitespace
+     ^^
+     source-code-bash-keyword-modifier
+       ^
+       source-code-bash-whitespace
+        ^^^^^
+        source-code-bash-literal-string-unquoted
+             ^
+             source-code-bash-whitespace
+              ^^^
+              source-code-bash-keyword-operator
+                 ^
+                 source-code-bash-whitespace
+                  ^
+                  source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                   ^^^^^^^^^
+                   source-code-bash-literal-string-quoted-double-identifier-variable
+                            ^
+                            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+cmd 2>&1 3>&- &>/dev/null &>>app.log >| clobber.txt 3<in.txt
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^^^
+    source-code-bash-keyword-operator
+        ^
+        source-code-bash-whitespace
+         ^^^^
+         source-code-bash-keyword-operator
+             ^
+             source-code-bash-whitespace
+              ^^
+              source-code-bash-keyword-operator
+                ^^^^^^^^^
+                source-code-bash-literal-string-unquoted
+                         ^
+                         source-code-bash-whitespace
+                          ^^^
+                          source-code-bash-keyword-operator
+                             ^^^^^^^
+                             source-code-bash-literal-string-unquoted
+                                    ^
+                                    source-code-bash-whitespace
+                                     ^^
+                                     source-code-bash-keyword-operator
+                                       ^
+                                       source-code-bash-whitespace
+                                        ^^^^^^^^^^^
+                                        source-code-bash-literal-string-unquoted
+                                                   ^
+                                                   source-code-bash-whitespace
+                                                    ^^
+                                                    source-code-bash-keyword-operator
+                                                      ^^^^^^
+                                                      source-code-bash-literal-string-unquoted
+> /tmp/prefixed.log echo "leading redirection"
+^
+source-code-bash-keyword-operator
+ ^
+ source-code-bash-whitespace
+  ^^^^^^^^^^^^^^^^^
+  source-code-bash-literal-string-unquoted
+                   ^
+                   source-code-bash-whitespace
+                    ^^^^
+                    source-code-bash-identifier-function-built-in
+                        ^
+                        source-code-bash-whitespace
+                         ^
+                         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                          ^^^^^^^^^^^^^^^^^^^
+                          source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                                             ^
+                                             source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+FOO=bar>out.txt
+^^^
+source-code-bash-identifier-variable
+   ^
+   source-code-bash-keyword-operator
+    ^^^
+    source-code-bash-literal-string-unquoted
+       ^
+       source-code-bash-keyword-operator
+        ^^^^^^^
+        source-code-bash-literal-string-unquoted
+<in.txt>out.txt
+^
+source-code-bash-keyword-operator
+ ^^^^^^
+ source-code-bash-literal-string-unquoted
+       ^
+       source-code-bash-keyword-operator
+        ^^^^^^^
+        source-code-bash-literal-string-unquoted
+[ -n "$x" ]>out.log
+^
+source-code-bash-punctuation
+ ^
+ source-code-bash-whitespace
+  ^^
+  source-code-bash-keyword-modifier
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^
+      source-code-bash-literal-string-quoted-double-identifier-variable
+        ^
+        source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+         ^
+         source-code-bash-whitespace
+          ^
+          source-code-bash-punctuation
+           ^
+           source-code-bash-keyword-operator
+            ^^^^^^^
+            source-code-bash-literal-string-unquoted
+[[ -n "$x" ]]>out.log
+^^
+source-code-bash-punctuation
+  ^
+  source-code-bash-whitespace
+   ^^
+   source-code-bash-keyword-modifier
+     ^
+     source-code-bash-whitespace
+      ^
+      source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+       ^^
+       source-code-bash-literal-string-quoted-double-identifier-variable
+         ^
+         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+          ^
+          source-code-bash-whitespace
+           ^^
+           source-code-bash-punctuation
+             ^
+             source-code-bash-keyword-operator
+              ^^^^^^^
+              source-code-bash-literal-string-unquoted
+case "$x" in a) echo a ;; esac>out.log
+^^^^
+source-code-bash-keyword-control-case
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^
+      source-code-bash-literal-string-quoted-double-identifier-variable
+        ^
+        source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+         ^
+         source-code-bash-whitespace
+          ^^
+          source-code-bash-keyword-in
+            ^
+            source-code-bash-whitespace
+             ^
+             source-code-bash-literal-string-unquoted
+              ^
+              source-code-bash-punctuation
+               ^
+               source-code-bash-whitespace
+                ^^^^
+                source-code-bash-identifier-function-built-in
+                    ^
+                    source-code-bash-whitespace
+                     ^
+                     source-code-bash-literal-string-unquoted
+                      ^
+                      source-code-bash-whitespace
+                       ^^
+                       source-code-bash-keyword-operator
+                         ^
+                         source-code-bash-whitespace
+                          ^^^^
+                          source-code-bash-keyword-control-esac
+                              ^
+                              source-code-bash-keyword-operator
+                               ^^^^^^^
+                               source-code-bash-literal-string-unquoted
+cat << $EOF
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+      ^
+      source-code-bash-whitespace
+       ^^^^
+       source-code-bash-identifier-variable
+cat <<- $EOF
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^^
+    source-code-bash-keyword-operator
+       ^
+       source-code-bash-whitespace
+        ^^^^
+        source-code-bash-identifier-variable

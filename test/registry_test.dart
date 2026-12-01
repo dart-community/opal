@@ -20,6 +20,22 @@ void main() {
         registry = LanguageRegistry.withDefaults();
       });
 
+      test('includes bash language and fallbacks', () {
+        for (final name in [
+          'bash',
+          'shell',
+          'sh',
+          'zsh',
+          'BASH',
+          ' Shell ',
+          ' ZSH ',
+        ]) {
+          expect(registry[name], same(BuiltInLanguages.bash));
+        }
+        expect(BuiltInLanguages.bash.name, 'bash');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.bash));
+      });
+
       test('includes dart language', () {
         final language = registry['dart'];
         expect(language, isNotNull);

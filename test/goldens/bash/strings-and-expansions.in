@@ -1,0 +1,32 @@
+echo 'literal $HOME and backslash\'
+echo $'tab\tnewline\n'
+
+awk '
+  BEGIN { total = 0 }
+  { total += $1 }
+  END { print total }
+' data.txt
+
+echo "Hello, $USER! Cost: \$5, path: \"C:\\tmp\", line: \n"
+echo $"localized: ${GREETING:-hello}"
+echo "continued \
+  double quote"
+
+echo "$0" "$1" "$@" "$*" "$#" "$?" "$$" "$!" "$-" "$_"
+echo "${var}" "${var:-default}" "${var:="hi $USER"}"
+echo "${#}" "${#arr[@]}" "${!prefix@}" "${!prefix*}" "${path##*/}" "${str//a/b}"
+echo "${var^^}" "${var@Q}" "${a:-${b:-$(pwd)}}"
+echo "${name:-don't}" "${var:-can't won't}" "${var:-'hello'}" "${url:-https://example.com:8080/a-b?x=1}"
+echo "${arr[0]}" "${arr[*]}" "${map[key]:-default}" "${arr[$i]:-0}"
+
+files=$(find . -name '*.dart' | sort)
+nested=$(
+  printf '%s\n' "$(basename "$PWD")"
+)
+legacy=`date +%F`
+echo `echo hi | tr a-z A-Z` `ls -la` `sleep 5` `grep a <<< "abc"`
+echo "today is `echo \"hi\"`"
+
+total=$(( (a + (b * 2)) ))
+(( count++, base = 0x10 + 2 ))
+diff <(sort left.txt) <(sort right.txt)

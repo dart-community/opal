@@ -1,0 +1,806 @@
+echo 'literal $HOME and backslash\'
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-single-literal-string-quoted-single-begin
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      source-code-bash-literal-string-quoted-single-literal-string-unquoted
+                                  ^
+                                  source-code-bash-literal-string-quoted-single-literal-string-quoted-single-end
+echo $'tab\tnewline\n'
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^^
+     source-code-bash-literal-string-quoted-single-literal-string-quoted-single-begin
+       ^^^
+       source-code-bash-literal-string-quoted-single-literal-string-unquoted
+          ^^
+          source-code-bash-literal-string-quoted-single-literal-string-escape
+            ^^^^^^^
+            source-code-bash-literal-string-quoted-single-literal-string-unquoted
+                   ^^
+                   source-code-bash-literal-string-quoted-single-literal-string-escape
+                     ^
+                     source-code-bash-literal-string-quoted-single-literal-string-quoted-single-end
+
+awk '
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^
+    source-code-bash-literal-string-quoted-single-literal-string-quoted-single-begin
+  BEGIN { total = 0 }
+^^^^^^^^^^^^^^^^^^^^^
+source-code-bash-literal-string-quoted-single-literal-string-unquoted
+  { total += $1 }
+^^^^^^^^^^^^^^^^^
+source-code-bash-literal-string-quoted-single-literal-string-unquoted
+  END { print total }
+^^^^^^^^^^^^^^^^^^^^^
+source-code-bash-literal-string-quoted-single-literal-string-unquoted
+' data.txt
+^
+source-code-bash-literal-string-quoted-single-literal-string-quoted-single-end
+ ^
+ source-code-bash-whitespace
+  ^^^^^^^^
+  source-code-bash-literal-string-unquoted
+
+echo "Hello, $USER! Cost: \$5, path: \"C:\\tmp\", line: \n"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^^
+      source-code-bash-literal-string-quoted-double-literal-string-unquoted
+             ^^^^^
+             source-code-bash-literal-string-quoted-double-identifier-variable
+                  ^^^^^^^^
+                  source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                          ^^
+                          source-code-bash-literal-string-quoted-double-literal-string-escape
+                            ^^^^^^^^^
+                            source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                                     ^^
+                                     source-code-bash-literal-string-quoted-double-literal-string-escape
+                                       ^^
+                                       source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                                         ^^
+                                         source-code-bash-literal-string-quoted-double-literal-string-escape
+                                           ^^^
+                                           source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                                              ^^
+                                              source-code-bash-literal-string-quoted-double-literal-string-escape
+                                                ^^^^^^^^^^
+                                                source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                                                          ^
+                                                          source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+echo $"localized: ${GREETING:-hello}"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+       ^^^^^^^^^^^
+       source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                  ^^
+                  source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                    ^^^^^^^^
+                    source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                            ^^
+                            source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                              ^^^^^
+                              source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                   ^
+                                   source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                    ^
+                                    source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+echo "continued \
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^^^^^
+      source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                ^
+                source-code-bash-literal-string-quoted-double-literal-string-escape
+  double quote"
+^^^^^^^^^^^^^^
+source-code-bash-literal-string-quoted-double-literal-string-unquoted
+              ^
+              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+
+echo "$0" "$1" "$@" "$*" "$#" "$?" "$$" "$!" "$-" "$_"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^
+      source-code-bash-literal-string-quoted-double-identifier-variable
+        ^
+        source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+         ^
+         source-code-bash-whitespace
+          ^
+          source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^
+           source-code-bash-literal-string-quoted-double-identifier-variable
+             ^
+             source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+              ^
+              source-code-bash-whitespace
+               ^
+               source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                ^^
+                source-code-bash-literal-string-quoted-double-identifier-variable
+                  ^
+                  source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                   ^
+                   source-code-bash-whitespace
+                    ^
+                    source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                     ^^
+                     source-code-bash-literal-string-quoted-double-identifier-variable
+                       ^
+                       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                        ^
+                        source-code-bash-whitespace
+                         ^
+                         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                          ^^
+                          source-code-bash-literal-string-quoted-double-identifier-variable
+                            ^
+                            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                             ^
+                             source-code-bash-whitespace
+                              ^
+                              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                               ^^
+                               source-code-bash-literal-string-quoted-double-identifier-variable
+                                 ^
+                                 source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                  ^
+                                  source-code-bash-whitespace
+                                   ^
+                                   source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                    ^^
+                                    source-code-bash-literal-string-quoted-double-identifier-variable
+                                      ^
+                                      source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                       ^
+                                       source-code-bash-whitespace
+                                        ^
+                                        source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                         ^^
+                                         source-code-bash-literal-string-quoted-double-identifier-variable
+                                           ^
+                                           source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                            ^
+                                            source-code-bash-whitespace
+                                             ^
+                                             source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                              ^^
+                                              source-code-bash-literal-string-quoted-double-identifier-variable
+                                                ^
+                                                source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                                 ^
+                                                 source-code-bash-whitespace
+                                                  ^
+                                                  source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                   ^^
+                                                   source-code-bash-literal-string-quoted-double-identifier-variable
+                                                     ^
+                                                     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+echo "${var}" "${var:-default}" "${var:="hi $USER"}"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^
+      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+        ^^^
+        source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+           ^
+           source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+            ^
+            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+             ^
+             source-code-bash-whitespace
+              ^
+              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+               ^^
+               source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                 ^^^
+                 source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                    ^^
+                    source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                      ^^^^^^^
+                      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                             ^
+                             source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                              ^
+                              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                               ^
+                               source-code-bash-whitespace
+                                ^
+                                source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                 ^^
+                                 source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                                   ^^^
+                                   source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                      ^^
+                                      source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                                        ^^^^
+                                        source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                            ^^^^^
+                                            source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                                 ^
+                                                 source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                                  ^
+                                                  source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                                   ^
+                                                   source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+echo "${#}" "${#arr[@]}" "${!prefix@}" "${!prefix*}" "${path##*/}" "${str//a/b}"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^
+      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+        ^
+        source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+         ^
+         source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+          ^
+          source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+           ^
+           source-code-bash-whitespace
+            ^
+            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+             ^^
+             source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+               ^
+               source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                ^^^
+                source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                   ^^^
+                   source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                      ^
+                      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                       ^
+                       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                        ^
+                        source-code-bash-whitespace
+                         ^
+                         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                          ^^
+                          source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                            ^
+                            source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                             ^^^^^^
+                             source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                   ^
+                                   source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                    ^
+                                    source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                     ^
+                                     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                      ^
+                                      source-code-bash-whitespace
+                                       ^
+                                       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                        ^^
+                                        source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                                          ^
+                                          source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                                           ^^^^^^
+                                           source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                                 ^
+                                                 source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                                  ^
+                                                  source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                                   ^
+                                                   source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                                    ^
+                                                    source-code-bash-whitespace
+                                                     ^
+                                                     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                      ^^
+                                                      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                                                        ^^^^
+                                                        source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                                            ^^
+                                                            source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                                                              ^^
+                                                              source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                                                ^
+                                                                source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                                                 ^
+                                                                 source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                                                  ^
+                                                                  source-code-bash-whitespace
+                                                                   ^
+                                                                   source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                                    ^^
+                                                                    source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                                                                      ^^^
+                                                                      source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                                                         ^^
+                                                                         source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                                                                           ^^^
+                                                                           source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                                                              ^
+                                                                              source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                                                               ^
+                                                                               source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+echo "${var^^}" "${var@Q}" "${a:-${b:-$(pwd)}}"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^
+      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+        ^^^
+        source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+           ^^
+           source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+             ^
+             source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+              ^
+              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+               ^
+               source-code-bash-whitespace
+                ^
+                source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                 ^^
+                 source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                   ^^^
+                   source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                      ^^
+                      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                        ^
+                        source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                         ^
+                         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                          ^
+                          source-code-bash-whitespace
+                           ^
+                           source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                            ^^
+                            source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                              ^
+                              source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                               ^^
+                               source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                                 ^^
+                                 source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-literal-string-interpolation-begin
+                                   ^
+                                   source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-identifier-variable
+                                    ^^
+                                    source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-keyword-operator
+                                      ^^
+                                      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-literal-string-interpolation-literal-string-interpolation-begin
+                                        ^^^
+                                        source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-literal-string-interpolation-identifier-function-built-in
+                                           ^
+                                           source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-literal-string-interpolation-literal-string-interpolation-end
+                                            ^
+                                            source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-literal-string-interpolation-end
+                                             ^
+                                             source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                              ^
+                                              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+echo "${name:-don't}" "${var:-can't won't}" "${var:-'hello'}" "${url:-https://example.com:8080/a-b?x=1}"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^
+      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+        ^^^^
+        source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+            ^^
+            source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+              ^^^^^
+              source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                   ^
+                   source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                    ^
+                    source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                     ^
+                     source-code-bash-whitespace
+                      ^
+                      source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                       ^^
+                       source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                         ^^^
+                         source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                            ^^
+                            source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                              ^^^^^^^^^^^
+                              source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                         ^
+                                         source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                          ^
+                                          source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                           ^
+                                           source-code-bash-whitespace
+                                            ^
+                                            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                             ^^
+                                             source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                                               ^^^
+                                               source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                                  ^^
+                                                  source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                                                    ^^^^^^^
+                                                    source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                                           ^
+                                                           source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                                            ^
+                                                            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                                             ^
+                                                             source-code-bash-whitespace
+                                                              ^
+                                                              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                               ^^
+                                                               source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                                                                 ^^^
+                                                                 source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                                                    ^^
+                                                                    source-code-bash-literal-string-quoted-double-literal-string-interpolation-keyword-operator
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                                      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                                                                                      ^
+                                                                                                      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                                                                                       ^
+                                                                                                       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+echo "${arr[0]}" "${arr[*]}" "${map[key]:-default}" "${arr[$i]:-0}"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^
+      source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+        ^^^
+        source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+           ^^^
+           source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+              ^
+              source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+               ^
+               source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                ^
+                source-code-bash-whitespace
+                 ^
+                 source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                  ^^
+                  source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                    ^^^
+                    source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                       ^^^
+                       source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                          ^
+                          source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                           ^
+                           source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                            ^
+                            source-code-bash-whitespace
+                             ^
+                             source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                              ^^
+                              source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                                ^^^
+                                source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                   ^^^^^^^^^^^^^^
+                                   source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                                 ^
+                                                 source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                                  ^
+                                                  source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                                   ^
+                                                   source-code-bash-whitespace
+                                                    ^
+                                                    source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                     ^^
+                                                     source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                                                       ^^^
+                                                       source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                                          ^
+                                                          source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                                           ^^
+                                                           source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-variable
+                                                             ^^^^
+                                                             source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                                                                 ^
+                                                                 source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                                                  ^
+                                                                  source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+
+files=$(find . -name '*.dart' | sort)
+^^^^^
+source-code-bash-identifier-variable
+     ^
+     source-code-bash-keyword-operator
+      ^^
+      source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+        ^^^^
+        source-code-bash-literal-string-interpolation-identifier-function
+            ^
+            source-code-bash-literal-string-interpolation-whitespace
+             ^
+             source-code-bash-literal-string-interpolation-literal-string-unquoted
+              ^
+              source-code-bash-literal-string-interpolation-whitespace
+               ^^^^^
+               source-code-bash-literal-string-interpolation-keyword-modifier
+                    ^
+                    source-code-bash-literal-string-interpolation-whitespace
+                     ^
+                     source-code-bash-literal-string-interpolation-literal-string-quoted-single-literal-string-quoted-single-begin
+                      ^^^^^^
+                      source-code-bash-literal-string-interpolation-literal-string-quoted-single-literal-string-unquoted
+                            ^
+                            source-code-bash-literal-string-interpolation-literal-string-quoted-single-literal-string-quoted-single-end
+                             ^
+                             source-code-bash-literal-string-interpolation-whitespace
+                              ^
+                              source-code-bash-literal-string-interpolation-keyword-operator
+                               ^
+                               source-code-bash-literal-string-interpolation-whitespace
+                                ^^^^
+                                source-code-bash-literal-string-interpolation-identifier-function
+                                    ^
+                                    source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+nested=$(
+^^^^^^
+source-code-bash-identifier-variable
+      ^
+      source-code-bash-keyword-operator
+       ^^
+       source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+  printf '%s\n' "$(basename "$PWD")"
+^^
+source-code-bash-literal-string-interpolation-whitespace
+  ^^^^^^
+  source-code-bash-literal-string-interpolation-identifier-function-built-in
+        ^
+        source-code-bash-literal-string-interpolation-whitespace
+         ^
+         source-code-bash-literal-string-interpolation-literal-string-quoted-single-literal-string-quoted-single-begin
+          ^^^^
+          source-code-bash-literal-string-interpolation-literal-string-quoted-single-literal-string-unquoted
+              ^
+              source-code-bash-literal-string-interpolation-literal-string-quoted-single-literal-string-quoted-single-end
+               ^
+               source-code-bash-literal-string-interpolation-whitespace
+                ^
+                source-code-bash-literal-string-interpolation-literal-string-quoted-double-literal-string-quoted-double-begin
+                 ^^
+                 source-code-bash-literal-string-interpolation-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                   ^^^^^^^^
+                   source-code-bash-literal-string-interpolation-literal-string-quoted-double-literal-string-interpolation-identifier-function
+                           ^
+                           source-code-bash-literal-string-interpolation-literal-string-quoted-double-literal-string-interpolation-whitespace
+                            ^
+                            source-code-bash-literal-string-interpolation-literal-string-quoted-double-literal-string-interpolation-literal-string-quoted-double-literal-string-quoted-double-begin
+                             ^^^^
+                             source-code-bash-literal-string-interpolation-literal-string-quoted-double-literal-string-interpolation-literal-string-quoted-double-identifier-variable
+                                 ^
+                                 source-code-bash-literal-string-interpolation-literal-string-quoted-double-literal-string-interpolation-literal-string-quoted-double-literal-string-quoted-double-end
+                                  ^
+                                  source-code-bash-literal-string-interpolation-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                   ^
+                                   source-code-bash-literal-string-interpolation-literal-string-quoted-double-literal-string-quoted-double-end
+)
+^
+source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+legacy=`date +%F`
+^^^^^^
+source-code-bash-identifier-variable
+      ^
+      source-code-bash-keyword-operator
+       ^
+       source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+        ^^^^
+        source-code-bash-literal-string-interpolation-identifier-function
+            ^^^^
+            source-code-bash-literal-string-interpolation-literal-string-unquoted
+                ^
+                source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+echo `echo hi | tr a-z A-Z` `ls -la` `sleep 5` `grep a <<< "abc"`
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+      ^^^^
+      source-code-bash-literal-string-interpolation-identifier-function
+          ^^^^^^^^^^^^^^^^
+          source-code-bash-literal-string-interpolation-literal-string-unquoted
+                          ^
+                          source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+                           ^
+                           source-code-bash-whitespace
+                            ^
+                            source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+                             ^^
+                             source-code-bash-literal-string-interpolation-identifier-function
+                               ^^^^
+                               source-code-bash-literal-string-interpolation-literal-string-unquoted
+                                   ^
+                                   source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+                                    ^
+                                    source-code-bash-whitespace
+                                     ^
+                                     source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+                                      ^^^^^
+                                      source-code-bash-literal-string-interpolation-identifier-function
+                                           ^^
+                                           source-code-bash-literal-string-interpolation-literal-string-unquoted
+                                             ^
+                                             source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+                                              ^
+                                              source-code-bash-whitespace
+                                               ^
+                                               source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+                                                ^^^^
+                                                source-code-bash-literal-string-interpolation-identifier-function
+                                                    ^^^^^^^^^^^^
+                                                    source-code-bash-literal-string-interpolation-literal-string-unquoted
+                                                                ^
+                                                                source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+echo "today is `echo \"hi\"`"
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^^^^
+      source-code-bash-literal-string-quoted-double-literal-string-unquoted
+               ^
+               source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                ^^^^
+                source-code-bash-literal-string-quoted-double-literal-string-interpolation-identifier-function
+                    ^
+                    source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                     ^^
+                     source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-escape
+                       ^^
+                       source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-unquoted
+                         ^^
+                         source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-escape
+                           ^
+                           source-code-bash-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                            ^
+                            source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+
+total=$(( (a + (b * 2)) ))
+^^^^^
+source-code-bash-identifier-variable
+     ^
+     source-code-bash-keyword-operator
+      ^^^
+      source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+         ^
+         source-code-bash-literal-string-interpolation-whitespace
+          ^
+          source-code-bash-literal-string-interpolation-punctuation
+           ^
+           source-code-bash-literal-string-interpolation-identifier-variable
+            ^
+            source-code-bash-literal-string-interpolation-whitespace
+             ^
+             source-code-bash-literal-string-interpolation-keyword-operator
+              ^
+              source-code-bash-literal-string-interpolation-whitespace
+               ^
+               source-code-bash-literal-string-interpolation-punctuation
+                ^
+                source-code-bash-literal-string-interpolation-identifier-variable
+                 ^
+                 source-code-bash-literal-string-interpolation-whitespace
+                  ^
+                  source-code-bash-literal-string-interpolation-keyword-operator
+                   ^
+                   source-code-bash-literal-string-interpolation-whitespace
+                    ^
+                    source-code-bash-literal-string-interpolation-literal-number-integer
+                     ^
+                     source-code-bash-literal-string-interpolation-punctuation
+                      ^
+                      source-code-bash-literal-string-interpolation-punctuation
+                       ^
+                       source-code-bash-literal-string-interpolation-whitespace
+                        ^^
+                        source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+(( count++, base = 0x10 + 2 ))
+^^
+source-code-bash-punctuation
+  ^
+  source-code-bash-whitespace
+   ^^^^^
+   source-code-bash-identifier-variable
+        ^^
+        source-code-bash-keyword-operator
+          ^
+          source-code-bash-punctuation-separator
+           ^
+           source-code-bash-whitespace
+            ^^^^
+            source-code-bash-identifier-variable
+                ^
+                source-code-bash-whitespace
+                 ^
+                 source-code-bash-keyword-operator
+                  ^
+                  source-code-bash-whitespace
+                   ^^^^
+                   source-code-bash-literal-number-integer
+                       ^
+                       source-code-bash-whitespace
+                        ^
+                        source-code-bash-keyword-operator
+                         ^
+                         source-code-bash-whitespace
+                          ^
+                          source-code-bash-literal-number-integer
+                           ^
+                           source-code-bash-whitespace
+                            ^^
+                            source-code-bash-punctuation
+diff <(sort left.txt) <(sort right.txt)
+^^^^
+source-code-bash-identifier-function
+    ^
+    source-code-bash-whitespace
+     ^
+     source-code-bash-keyword-operator
+      ^
+      source-code-bash-punctuation
+       ^^^^
+       source-code-bash-identifier-function
+           ^
+           source-code-bash-whitespace
+            ^^^^^^^^
+            source-code-bash-literal-string-unquoted
+                    ^
+                    source-code-bash-punctuation
+                     ^
+                     source-code-bash-whitespace
+                      ^
+                      source-code-bash-keyword-operator
+                       ^
+                       source-code-bash-punctuation
+                        ^^^^
+                        source-code-bash-identifier-function
+                            ^
+                            source-code-bash-whitespace
+                             ^^^^^^^^^
+                             source-code-bash-literal-string-unquoted
+                                      ^
+                                      source-code-bash-punctuation

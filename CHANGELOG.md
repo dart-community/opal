@@ -1,4 +1,4 @@
-## 0.3.2-wip
+## 0.4.0
 
 - Require Dart 3.12 or later.
 - Add support for Bash and compatible shells (`bash`, `shell`, `sh`, `zsh`).

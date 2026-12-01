@@ -1,0 +1,82 @@
+if [[ -f /etc/hosts && "$ENV" =~ ^(prod|staging)-[0-9]+$ ]]; then
+  echo "ready"
+elif [ "$COUNT" -ge 10 ] || \
+[ \
+  -n "$FORCE" \
+]; then
+  echo "forced"
+else
+  exit 1
+fi
+
+for f in *.sh; do
+  echo "$f"
+done
+
+for (( i = 0; i < 10; i++ )); do
+  (( i == 5 )) && continue
+  echo "$i"
+done
+
+for arg; do
+  printf '%s\n' "$arg"
+done
+
+while IFS= read -r line; do
+  echo "$line"
+done < input.txt
+
+until false; do
+  echo "once"
+  break
+done <<< "$payload"
+
+case "$1" in
+  -h | --help)
+    echo "usage"
+    ;;
+  start|restart)
+    echo "starting"
+    ;&
+  status | info)
+    echo "ok"
+    ;;&
+  $'it\'s')
+    echo "special"
+    ;;
+  *)
+    echo "default: $1"
+esac
+
+case "$1"
+in
+  a) echo a ;;
+esac
+
+greet() {
+  local -r name="$1"
+  local count=0 flag
+  echo "hi $name"
+}
+
+function deploy {
+  export APP_ENV=prod NODE_OPTIONS="--max-old-space-size=4096"
+  readonly VERSION=1.2.3
+}
+
+function build-all() {
+  declare -a items=("one" "two")
+  declare -A map=(
+    [host]="localhost" # inline array comment
+  )
+  items+=(three 4)
+  map["k"]=v
+  typeset +x TEMP
+  unset TEMP items[0]
+  alias ll='ls -la'
+}
+
+is_root() [[ $EUID -eq 0 ]]
+spaced( ) { echo hi; }
+
+echo if you are done in time

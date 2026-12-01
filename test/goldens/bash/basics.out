@@ -1,0 +1,439 @@
+#!/usr/bin/env bash
+^^^^^^^^^^^^^^^^^^^
+source-code-bash-comment-line
+set -euo pipefail
+^^^
+source-code-bash-identifier-function-built-in
+   ^
+   source-code-bash-whitespace
+    ^^^^
+    source-code-bash-keyword-modifier
+        ^
+        source-code-bash-whitespace
+         ^^^^^^^^
+         source-code-bash-literal-string-unquoted
+
+# Standard comment and mid-word hashes stay distinct.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-bash-comment-line
+echo foo#bar https://example.com#section # trailing comment
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^^^^^^^
+     source-code-bash-literal-string-unquoted
+            ^
+            source-code-bash-whitespace
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             source-code-bash-literal-string-unquoted
+                                        ^
+                                        source-code-bash-whitespace
+                                         ^^^^^^^^^^^^^^^^^^
+                                         source-code-bash-comment-line
+
+FOO=bar
+^^^
+source-code-bash-identifier-variable
+   ^
+   source-code-bash-keyword-operator
+    ^^^
+    source-code-bash-literal-string-unquoted
+PORT=8080
+^^^^
+source-code-bash-identifier-variable
+    ^
+    source-code-bash-keyword-operator
+     ^^^^
+     source-code-bash-literal-number-integer
+DEBUG=true
+^^^^^
+source-code-bash-identifier-variable
+     ^
+     source-code-bash-keyword-operator
+      ^^^^
+      source-code-bash-literal-boolean-true
+FLAG=true#literal
+^^^^
+source-code-bash-identifier-variable
+    ^
+    source-code-bash-keyword-operator
+     ^^^^^^^^^^^^
+     source-code-bash-literal-string-unquoted
+EMPTY=
+^^^^^
+source-code-bash-identifier-variable
+     ^
+     source-code-bash-keyword-operator
+PATH+=:/usr/local/bin
+^^^^
+source-code-bash-identifier-variable
+    ^^
+    source-code-bash-keyword-operator
+      ^^^^^^^^^^^^^^^
+      source-code-bash-literal-string-unquoted
+COLOR=#ff0000
+^^^^^
+source-code-bash-identifier-variable
+     ^
+     source-code-bash-keyword-operator
+      ^^^^^^^
+      source-code-bash-literal-string-unquoted
+
+NODE_ENV=production PORT=3000 node server.js --port=3000 --verbose -- -1 5
+^^^^^^^^
+source-code-bash-identifier-variable
+        ^
+        source-code-bash-keyword-operator
+         ^^^^^^^^^^
+         source-code-bash-literal-string-unquoted
+                   ^
+                   source-code-bash-whitespace
+                    ^^^^
+                    source-code-bash-identifier-variable
+                        ^
+                        source-code-bash-keyword-operator
+                         ^^^^
+                         source-code-bash-literal-number-integer
+                             ^
+                             source-code-bash-whitespace
+                              ^^^^
+                              source-code-bash-identifier-function
+                                  ^
+                                  source-code-bash-whitespace
+                                   ^^^^^^^^^
+                                   source-code-bash-literal-string-unquoted
+                                            ^
+                                            source-code-bash-whitespace
+                                             ^^^^^^
+                                             source-code-bash-keyword-modifier
+                                                   ^
+                                                   source-code-bash-keyword-operator
+                                                    ^^^^
+                                                    source-code-bash-literal-number-integer
+                                                        ^
+                                                        source-code-bash-whitespace
+                                                         ^^^^^^^^^
+                                                         source-code-bash-keyword-modifier
+                                                                  ^
+                                                                  source-code-bash-whitespace
+                                                                   ^^
+                                                                   source-code-bash-keyword-operator
+                                                                     ^
+                                                                     source-code-bash-whitespace
+                                                                      ^^
+                                                                      source-code-bash-literal-string-unquoted
+                                                                        ^
+                                                                        source-code-bash-whitespace
+                                                                         ^
+                                                                         source-code-bash-literal-number-integer
+FOO=`date +%F` echo "with env"
+^^^
+source-code-bash-identifier-variable
+   ^
+   source-code-bash-keyword-operator
+    ^
+    source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+     ^^^^
+     source-code-bash-literal-string-interpolation-identifier-function
+         ^^^^
+         source-code-bash-literal-string-interpolation-literal-string-unquoted
+             ^
+             source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+              ^
+              source-code-bash-whitespace
+               ^^^^
+               source-code-bash-identifier-function-built-in
+                   ^
+                   source-code-bash-whitespace
+                    ^
+                    source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                     ^^^^^^^^
+                     source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                             ^
+                             source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+
+curl -fsSL --retry 3 --format="%h %s" https://example.com/1.2.3 | sort |& uniq
+^^^^
+source-code-bash-identifier-function
+    ^
+    source-code-bash-whitespace
+     ^^^^^
+     source-code-bash-keyword-modifier
+          ^
+          source-code-bash-whitespace
+           ^^^^^^^
+           source-code-bash-keyword-modifier
+                  ^
+                  source-code-bash-whitespace
+                   ^
+                   source-code-bash-literal-number-integer
+                    ^
+                    source-code-bash-whitespace
+                     ^^^^^^^^
+                     source-code-bash-keyword-modifier
+                             ^
+                             source-code-bash-keyword-operator
+                              ^
+                              source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                               ^^^^^
+                               source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                                    ^
+                                    source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                     ^
+                                     source-code-bash-whitespace
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+                                      source-code-bash-literal-string-unquoted
+                                                               ^
+                                                               source-code-bash-whitespace
+                                                                ^
+                                                                source-code-bash-keyword-operator
+                                                                 ^
+                                                                 source-code-bash-whitespace
+                                                                  ^^^^
+                                                                  source-code-bash-identifier-function
+                                                                      ^
+                                                                      source-code-bash-whitespace
+                                                                       ^^
+                                                                       source-code-bash-keyword-operator
+                                                                         ^
+                                                                         source-code-bash-whitespace
+                                                                          ^^^^
+                                                                          source-code-bash-identifier-function
+! grep -q error app.log && echo "clean" || printf "%s\n" "failed"
+^
+source-code-bash-keyword-operator
+ ^
+ source-code-bash-whitespace
+  ^^^^
+  source-code-bash-identifier-function
+      ^
+      source-code-bash-whitespace
+       ^^
+       source-code-bash-keyword-modifier
+         ^
+         source-code-bash-whitespace
+          ^^^^^
+          source-code-bash-literal-string-unquoted
+               ^
+               source-code-bash-whitespace
+                ^^^^^^^
+                source-code-bash-literal-string-unquoted
+                       ^
+                       source-code-bash-whitespace
+                        ^^
+                        source-code-bash-keyword-operator
+                          ^
+                          source-code-bash-whitespace
+                           ^^^^
+                           source-code-bash-identifier-function-built-in
+                               ^
+                               source-code-bash-whitespace
+                                ^
+                                source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                 ^^^^^
+                                 source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                                      ^
+                                      source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                       ^
+                                       source-code-bash-whitespace
+                                        ^^
+                                        source-code-bash-keyword-operator
+                                          ^
+                                          source-code-bash-whitespace
+                                           ^^^^^^
+                                           source-code-bash-identifier-function-built-in
+                                                 ^
+                                                 source-code-bash-whitespace
+                                                  ^
+                                                  source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                   ^^^^
+                                                   source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                                                       ^
+                                                       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                                                        ^
+                                                        source-code-bash-whitespace
+                                                         ^
+                                                         source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                          ^^^^^^
+                                                          source-code-bash-literal-string-quoted-double-literal-string-unquoted
+                                                                ^
+                                                                source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+echo $(pwd)#anchor $((1+2))#tag
+^^^^
+source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^^
+     source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+       ^^^
+       source-code-bash-literal-string-interpolation-identifier-function-built-in
+          ^
+          source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+           ^^^^^^^
+           source-code-bash-literal-string-unquoted
+                  ^
+                  source-code-bash-whitespace
+                   ^^^
+                   source-code-bash-literal-string-interpolation-literal-string-interpolation-begin
+                      ^
+                      source-code-bash-literal-string-interpolation-literal-number-integer
+                       ^
+                       source-code-bash-literal-string-interpolation-keyword-operator
+                        ^
+                        source-code-bash-literal-string-interpolation-literal-number-integer
+                         ^^
+                         source-code-bash-literal-string-interpolation-literal-string-interpolation-end
+                           ^^^^
+                           source-code-bash-literal-string-unquoted
+
+./scripts/build.sh \
+^^^^^^^^^^^^^^^^^^
+source-code-bash-identifier-function
+                  ^
+                  source-code-bash-whitespace
+                   ^
+                   source-code-bash-literal-string-escape
+  --target release \
+^^
+source-code-bash-whitespace
+  ^^^^^^^^
+  source-code-bash-keyword-modifier
+          ^
+          source-code-bash-whitespace
+           ^^^^^^^
+           source-code-bash-literal-string-unquoted
+                  ^
+                  source-code-bash-whitespace
+                   ^
+                   source-code-bash-literal-string-escape
+  --jobs 4 &
+^^
+source-code-bash-whitespace
+  ^^^^^^
+  source-code-bash-keyword-modifier
+        ^
+        source-code-bash-whitespace
+         ^
+         source-code-bash-literal-number-integer
+          ^
+          source-code-bash-whitespace
+           ^
+           source-code-bash-keyword-operator
+~/bin/deploy.sh --env prod
+^^^^^^^^^^^^^^^
+source-code-bash-identifier-function
+               ^
+               source-code-bash-whitespace
+                ^^^^^
+                source-code-bash-keyword-modifier
+                     ^
+                     source-code-bash-whitespace
+                      ^^^^
+                      source-code-bash-literal-string-unquoted
+
+(# subshell comment
+^
+source-code-bash-punctuation
+ ^^^^^^^^^^^^^^^^^^
+ source-code-bash-comment-line
+  cd /tmp && pwd
+^^
+source-code-bash-whitespace
+  ^^
+  source-code-bash-identifier-function-built-in
+    ^
+    source-code-bash-whitespace
+     ^^^^
+     source-code-bash-literal-string-unquoted
+         ^
+         source-code-bash-whitespace
+          ^^
+          source-code-bash-keyword-operator
+            ^
+            source-code-bash-whitespace
+             ^^^
+             source-code-bash-identifier-function-built-in
+) # trailing comment
+^
+source-code-bash-punctuation
+ ^
+ source-code-bash-whitespace
+  ^^^^^^^^^^^^^^^^^^
+  source-code-bash-comment-line
+( (echo "nested") | cat )
+^
+source-code-bash-punctuation
+ ^
+ source-code-bash-whitespace
+  ^
+  source-code-bash-punctuation
+   ^^^^
+   source-code-bash-identifier-function-built-in
+       ^
+       source-code-bash-whitespace
+        ^
+        source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^^^
+         source-code-bash-literal-string-quoted-double-literal-string-unquoted
+               ^
+               source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                ^
+                source-code-bash-punctuation
+                 ^
+                 source-code-bash-whitespace
+                  ^
+                  source-code-bash-keyword-operator
+                   ^
+                   source-code-bash-whitespace
+                    ^^^
+                    source-code-bash-identifier-function
+                       ^
+                       source-code-bash-whitespace
+                        ^
+                        source-code-bash-punctuation
+{ echo "grouped"; :; }>out.log
+^
+source-code-bash-punctuation
+ ^
+ source-code-bash-whitespace
+  ^^^^
+  source-code-bash-identifier-function-built-in
+      ^
+      source-code-bash-whitespace
+       ^
+       source-code-bash-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^
+        source-code-bash-literal-string-quoted-double-literal-string-unquoted
+               ^
+               source-code-bash-literal-string-quoted-double-literal-string-quoted-double-end
+                ^
+                source-code-bash-punctuation
+                 ^
+                 source-code-bash-whitespace
+                  ^
+                  source-code-bash-identifier-function-built-in
+                   ^
+                   source-code-bash-punctuation
+                    ^
+                    source-code-bash-whitespace
+                     ^
+                     source-code-bash-punctuation
+                      ^
+                      source-code-bash-keyword-operator
+                       ^^^^^^^
+                       source-code-bash-literal-string-unquoted
+. ./lib/env.sh
+^
+source-code-bash-identifier-function-built-in
+ ^
+ source-code-bash-whitespace
+  ^^^^^^^^^^^^
+  source-code-bash-literal-string-unquoted
+source ~/.bashrc
+^^^^^^
+source-code-bash-identifier-function-built-in
+      ^
+      source-code-bash-whitespace
+       ^^^^^^^^^
+       source-code-bash-literal-string-unquoted

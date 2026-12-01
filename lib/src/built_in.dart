@@ -2,6 +2,7 @@ import 'package:meta/meta.dart';
 
 import 'language.dart';
 import 'language/abnf.dart';
+import 'language/bash.dart';
 import 'language/bnf.dart';
 import 'language/c.dart';
 import 'language/c_plus_plus.dart';
@@ -47,6 +48,7 @@ abstract final class BuiltInLanguages {
   @useResult
   static final List<Language> all = [
     abnf,
+    bash,
     bnf,
     c,
     cPlusPlus,
@@ -90,6 +92,14 @@ abstract final class BuiltInLanguages {
     name: 'abnf',
     grammar: const AbnfGrammar(),
     baseTag: const Tag('abnf', parent: Tags.grammarSource),
+  );
+
+  /// A tokenizing language implementation for Bash and compatible Unix shells,
+  /// including POSIX `sh` and Zsh.
+  static final Language bash = MatcherLanguage(
+    name: 'bash',
+    grammar: const BashGrammar(),
+    baseTag: const Tag('bash', parent: Tags.codeSource),
   );
 
   /// A tokenizing language implementation for the

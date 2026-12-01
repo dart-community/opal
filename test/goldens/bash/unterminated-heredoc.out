@@ -1,0 +1,14 @@
+cat <<EOF
+^^^
+source-code-bash-identifier-function
+   ^
+   source-code-bash-whitespace
+    ^^
+    source-code-bash-keyword-operator
+      ^^^
+      source-code-bash-identifier-label
+unterminated heredoc with $USER
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-bash-literal-string-unquoted
+                          ^^^^^
+                          source-code-bash-identifier-variable

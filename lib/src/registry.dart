@@ -20,12 +20,11 @@ final class LanguageRegistry {
   final Map<String, String> _fallbackLanguageNames;
 
   /// Creates a language registry with the specified
-  /// [languages] mappings and [fallbackLanguageNames].
+  /// [_languages] mappings and [_fallbackLanguageNames].
   const LanguageRegistry._({
-    Map<String, Language> languages = const {},
-    Map<String, String> fallbackLanguageNames = const {},
-  }) : _languages = languages,
-       _fallbackLanguageNames = fallbackLanguageNames;
+    this._languages = const {},
+    this._fallbackLanguageNames = const {},
+  });
 
   /// Creates an empty language registry with no predefined languages.
   const factory LanguageRegistry.empty() = LanguageRegistry._;

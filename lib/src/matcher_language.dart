@@ -12,9 +12,9 @@ final class MatcherLanguage extends Language {
   final Matcher _topLevel;
 
   /// Creates a new [MatcherLanguage] instance for a language with
-  /// the specified [name], [grammar], and [baseTag].
+  /// the specified [name], [grammar], and [_baseTag].
   ///
-  /// [baseTag] is the root tag used for tokenizing the content
+  /// [_baseTag] is the root tag used for tokenizing the content
   /// and should usually have a source tag as its parent, such as:
   ///
   /// - [Tags.codeSource]
@@ -24,9 +24,8 @@ final class MatcherLanguage extends Language {
   MatcherLanguage({
     required String name,
     required MatcherGrammar grammar,
-    required Tag baseTag,
+    required this._baseTag,
   }) : _topLevel = Matcher.options(grammar.matchers),
-       _baseTag = baseTag,
        super(name);
 
   @override

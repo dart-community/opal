@@ -1,0 +1,124 @@
+state: READY [jobs.retry_count]: 2
+^^^^^
+source-text-data-textproto-identifier-property
+     ^
+     source-text-data-textproto-punctuation-separator
+      ^
+      source-text-data-textproto-whitespace
+       ^^^^^
+       source-text-data-textproto-identifier-special-constant
+            ^
+            source-text-data-textproto-whitespace
+             ^
+             source-text-data-textproto-punctuation
+              ^^^^^^^^^^^^^^^^
+              source-text-data-textproto-identifier-property
+                              ^
+                              source-text-data-textproto-punctuation
+                               ^
+                               source-text-data-textproto-punctuation-separator
+                                ^
+                                source-text-data-textproto-whitespace
+                                 ^
+                                 source-text-data-textproto-literal-number-integer
+notify_on: [FAILED]
+^^^^^^^^^
+source-text-data-textproto-identifier-property
+         ^
+         source-text-data-textproto-punctuation-separator
+          ^
+          source-text-data-textproto-whitespace
+           ^
+           source-text-data-textproto-punctuation
+            ^^^^^^
+            source-text-data-textproto-identifier-special-constant
+                  ^
+                  source-text-data-textproto-punctuation
+[priority]: HIGH
+^
+source-text-data-textproto-punctuation
+ ^^^^^^^^
+ source-text-data-textproto-identifier-property
+         ^
+         source-text-data-textproto-punctuation
+          ^
+          source-text-data-textproto-punctuation-separator
+           ^
+           source-text-data-textproto-whitespace
+            ^^^^
+            source-text-data-textproto-identifier-special-constant
+[jobs.audit] { enabled: true }
+^
+source-text-data-textproto-punctuation
+ ^^^^^^^^^^
+ source-text-data-textproto-identifier-property
+           ^
+           source-text-data-textproto-punctuation
+            ^
+            source-text-data-textproto-whitespace
+             ^
+             source-text-data-textproto-punctuation
+              ^
+              source-text-data-textproto-whitespace
+               ^^^^^^^
+               source-text-data-textproto-identifier-property
+                      ^
+                      source-text-data-textproto-punctuation-separator
+                       ^
+                       source-text-data-textproto-whitespace
+                        ^^^^
+                        source-text-data-textproto-literal-boolean-true
+                            ^
+                            source-text-data-textproto-whitespace
+                             ^
+                             source-text-data-textproto-punctuation
+payload {
+^^^^^^^
+source-text-data-textproto-identifier-property
+       ^
+       source-text-data-textproto-whitespace
+        ^
+        source-text-data-textproto-punctuation
+  [type.googleapis.com/jobs.v1.ResizeImage] {
+^^
+source-text-data-textproto-whitespace
+  ^
+  source-text-data-textproto-punctuation
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   source-text-data-textproto-identifier-type
+                                          ^
+                                          source-text-data-textproto-punctuation
+                                           ^
+                                           source-text-data-textproto-whitespace
+                                            ^
+                                            source-text-data-textproto-punctuation
+    width: 640
+^^^^
+source-text-data-textproto-whitespace
+    ^^^^^
+    source-text-data-textproto-identifier-property
+         ^
+         source-text-data-textproto-punctuation-separator
+          ^
+          source-text-data-textproto-whitespace
+           ^^^
+           source-text-data-textproto-literal-number-integer
+    height: 480
+^^^^
+source-text-data-textproto-whitespace
+    ^^^^^^
+    source-text-data-textproto-identifier-property
+          ^
+          source-text-data-textproto-punctuation-separator
+           ^
+           source-text-data-textproto-whitespace
+            ^^^
+            source-text-data-textproto-literal-number-integer
+  }
+^^
+source-text-data-textproto-whitespace
+  ^
+  source-text-data-textproto-punctuation
+}
+^
+source-text-data-textproto-punctuation

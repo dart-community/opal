@@ -1,0 +1,6 @@
+message: 'Sensor #2\'s reading:\n' "22\u00B0C"
+payload: "\x1f\213\010"  # Gzip header
+t: 1.25  # Elapsed seconds
+offsets: [-12, 0, 010, 0xFF]
+samples: [10f, 1.5F, -2.5e-3, 1E+6, -inf, Infinity, NaN]
+valid: [true, False, t, f]

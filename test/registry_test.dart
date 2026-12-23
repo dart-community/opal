@@ -198,7 +198,21 @@ void main() {
         }
         expect(BuiltInLanguages.protobuf.name, 'protobuf');
         expect(BuiltInLanguages.all, contains(BuiltInLanguages.protobuf));
-        expect(registry['textproto'], isNull);
+      });
+
+      test('includes textproto language and fallbacks', () {
+        for (final name in [
+          'textproto',
+          'txtpb',
+          'pbtxt',
+          'textpb',
+          'TEXTPROTO',
+          ' PbTxt ',
+        ]) {
+          expect(registry[name], same(BuiltInLanguages.textProto));
+        }
+        expect(BuiltInLanguages.textProto.name, 'textproto');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.textProto));
       });
 
       test('includes rust language and fallback', () {

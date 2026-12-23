@@ -2,6 +2,7 @@ import 'package:meta/meta.dart';
 
 import '../matcher.dart';
 import '../tag.dart';
+import 'protobuf_shared.dart';
 
 /// Lexical highlighting for Protocol Buffers schemas.
 /// The same rules apply to a whole file and a snippet without a header.
@@ -9,25 +10,21 @@ import '../tag.dart';
 final class ProtobufGrammar extends MatcherGrammar {
   const ProtobufGrammar();
 
-  /// A single name, such as `user_id` or `SearchRequest`.
-  static const String _identifier = r'[a-zA-Z_]\w*';
-
-  /// A single hexadecimal digit of either case.
-  static const String _hexDigit = r'[\da-fA-F]';
-
   @override
   List<Matcher> get matchers => [
     Matcher.regex(r'[{}()\[\]<>;]', tag: Tags.punctuation),
     Matcher.regex(r'[,:]', tag: Tags.separator),
-    // Keep a leading sign or decimal point with the number.
-    _numbers,
+    // Keep the sign with the number.
+    // Leave bare `inf` and `nan` to `_names` so
+    // they can still be part of a dotted name.
+    Matcher.regex(r'[+-](?:inf|nan)\b', tag: Tags.floatLiteral),
+    ProtobufTokens.numbers,
     Matcher.regex(r'[=+-]', tag: Tags.operator),
     Matcher.verbatim('.', tag: Tags.accessor),
     _names,
     Matcher.regex(r'//.*', tag: Tags.lineComment),
     _blockComment,
-    _string('"', Tags.doubleQuoteString),
-    _string("'", Tags.singleQuoteString),
+    ProtobufTokens.strings,
   ];
 
   /// Keywords, types, and other names, with contextual uses tried first.
@@ -49,7 +46,7 @@ final class ProtobufGrammar extends MatcherGrammar {
     // Part of a dotted name can also be a keyword or a built-in type,
     // such as `service` in `envoy.service.auth`.
     Matcher.select(
-      '(?<!\\.)$_identifier\\b(?!\\.)',
+      '(?<!\\.)${ProtobufTokens.identifier}\\b(?!\\.)',
       (match) => _knownNames[match[0]] ?? _ordinaryName,
     ),
     _ordinaryName,
@@ -111,7 +108,7 @@ final class ProtobufGrammar extends MatcherGrammar {
     final tag = Tag(keyword, parent: Tags.declarationKeyword);
     return Matcher.options([
       Matcher.capture(
-        '($keyword)(\\s+)($_identifier)',
+        '($keyword)(\\s+)(${ProtobufTokens.identifier})',
         captures: [tag, Tags.whitespace, nameTag],
       ),
       Matcher.verbatim(keyword, tag: tag),
@@ -131,31 +128,9 @@ final class ProtobufGrammar extends MatcherGrammar {
     // an unfinished `message {` keeps its tag.
     Matcher.regex(r'[a-z_]\w*(?=\s*\{)', tag: Tags.property),
     // Enum values and feature settings conventionally use all caps.
-    Matcher.regex(
-      r'[A-Z][A-Z0-9_]+\b',
-      tag: const Tag('constant', parent: Tags.specialIdentifier),
-    ),
+    Matcher.regex(r'[A-Z][A-Z0-9_]+\b', tag: ProtobufTokens.constant),
     Matcher.regex(r'[A-Z]\w*', tag: Tags.type),
-    Matcher.regex(_identifier, tag: Tags.identifier),
-  ]);
-
-  /// Digits with a decimal point, such as `1.5`, `1.`, or `.5`.
-  static const String _fraction = r'(?:\d+\.\d*|\.\d+)';
-
-  /// A decimal exponent, such as `e10` or `E-5`.
-  static const String _exponent = r'[eE][+-]?\d+';
-
-  /// Optionally signed numbers, such as `42`, `0xFF`, `-1.5e3`, or `-inf`.
-  ///
-  /// Floats come first so an integer doesn't take their leading digits.
-  static final Matcher _numbers = Matcher.options([
-    // Without a sign, these can also be names, so [_knownNames] has them.
-    Matcher.regex(r'[+-](?:inf|nan)\b', tag: Tags.floatLiteral),
-    Matcher.regex(
-      '[+-]?(?:$_fraction(?:$_exponent)?|\\d+$_exponent)',
-      tag: Tags.floatLiteral,
-    ),
-    Matcher.regex('[+-]?(?:0[xX]$_hexDigit+|\\d+)', tag: Tags.integerLiteral),
+    Matcher.regex(ProtobufTokens.identifier, tag: Tags.identifier),
   ]);
 
   /// A `/* ... */` comment, which ends at the first `*/` without nesting.
@@ -173,25 +148,5 @@ final class ProtobufGrammar extends MatcherGrammar {
       tag: const Tag('content', parent: Tags.blockComment),
     ),
     tag: Tags.blockComment,
-  );
-
-  /// An escape sequence in a string, such as `\n`, `\x1F`, or `\u00E9`.
-  static final Matcher _escape = Matcher.regex(
-    r'\\(?:[0-7]{1,3}|'
-    '[xX]$_hexDigit{1,2}|u$_hexDigit{4}|U$_hexDigit{8}|.)',
-    tag: Tags.stringEscape,
-  );
-
-  /// A string delimited by [quote] and tagged as a whole with [tag].
-  static Matcher _string(String quote, Tag tag) => Matcher.wrapped(
-    begin: Matcher.verbatim(quote, tag: Tag('begin', parent: tag)),
-    // An unfinished string ends with its line so the next field stays visible.
-    end: Matcher.regex('$quote|\$', tag: Tag('end', parent: tag)),
-    content: Matcher.options([
-      _escape,
-      // A trailing backslash has nothing to escape.
-      Matcher.regex('[^$quote\\\\]+|\\\\', tag: Tags.stringContent),
-    ]),
-    tag: tag,
   );
 }

@@ -1,0 +1,93 @@
+title: "unfinished\
+^^^^^
+source-text-data-textproto-identifier-property
+     ^
+     source-text-data-textproto-punctuation-separator
+      ^
+      source-text-data-textproto-whitespace
+       ^
+       source-text-data-textproto-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^
+        source-text-data-textproto-literal-string-quoted-double-literal-string-unquoted
+                  ^
+                  source-text-data-textproto-literal-string-quoted-double-literal-string-unquoted
+priority: HIGH
+^^^^^^^^
+source-text-data-textproto-identifier-property
+        ^
+        source-text-data-textproto-punctuation-separator
+         ^
+         source-text-data-textproto-whitespace
+          ^^^^
+          source-text-data-textproto-identifier-special-constant
+labels: ['draft', 'unclosed
+^^^^^^
+source-text-data-textproto-identifier-property
+      ^
+      source-text-data-textproto-punctuation-separator
+       ^
+       source-text-data-textproto-whitespace
+        ^
+        source-text-data-textproto-punctuation
+         ^
+         source-text-data-textproto-literal-string-quoted-single-literal-string-quoted-single-begin
+          ^^^^^
+          source-text-data-textproto-literal-string-quoted-single-literal-string-unquoted
+               ^
+               source-text-data-textproto-literal-string-quoted-single-literal-string-quoted-single-end
+                ^
+                source-text-data-textproto-punctuation-separator
+                 ^
+                 source-text-data-textproto-whitespace
+                  ^
+                  source-text-data-textproto-literal-string-quoted-single-literal-string-quoted-single-begin
+                   ^^^^^^^^
+                   source-text-data-textproto-literal-string-quoted-single-literal-string-unquoted
+archived: false
+^^^^^^^^
+source-text-data-textproto-identifier-property
+        ^
+        source-text-data-textproto-punctuation-separator
+         ^
+         source-text-data-textproto-whitespace
+          ^^^^^
+          source-text-data-textproto-literal-boolean-false
+[jobs.retry
+^
+source-text-data-textproto-punctuation
+ ^^^^^^^^^^
+ source-text-data-textproto-identifier-property
+attempts: 2
+^^^^^^^^
+source-text-data-textproto-identifier-property
+        ^
+        source-text-data-textproto-punctuation-separator
+         ^
+         source-text-data-textproto-whitespace
+          ^
+          source-text-data-textproto-literal-number-integer
+payload {
+^^^^^^^
+source-text-data-textproto-identifier-property
+       ^
+       source-text-data-textproto-whitespace
+        ^
+        source-text-data-textproto-punctuation
+  [type.googleapis.com/jobs.Task
+^^
+source-text-data-textproto-whitespace
+  ^
+  source-text-data-textproto-punctuation
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   source-text-data-textproto-identifier-type
+  id: 42
+^^
+source-text-data-textproto-whitespace
+  ^^
+  source-text-data-textproto-identifier-property
+    ^
+    source-text-data-textproto-punctuation-separator
+     ^
+     source-text-data-textproto-whitespace
+      ^^
+      source-text-data-textproto-literal-number-integer

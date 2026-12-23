@@ -35,6 +35,7 @@ import 'language/sass.dart';
 import 'language/scss.dart';
 import 'language/swift.dart';
 import 'language/text.dart';
+import 'language/text_proto.dart';
 import 'language/toml.dart';
 import 'language/typescript.dart';
 import 'language/xml.dart';
@@ -82,6 +83,7 @@ abstract final class BuiltInLanguages {
     scss,
     swift,
     text,
+    textProto,
     toml,
     typescript,
     xml,
@@ -268,6 +270,8 @@ abstract final class BuiltInLanguages {
 
   /// A tokenizing language implementation for Protocol Buffers schemas
   /// written in `proto2`, `proto3`, or Editions 2023 and 2024.
+  ///
+  /// For messages written in Protobuf Text Format, use [textProto].
   static final Language protobuf = MatcherLanguage(
     name: 'protobuf',
     grammar: const ProtobufGrammar(),
@@ -319,6 +323,16 @@ abstract final class BuiltInLanguages {
   /// A [Language] for textual content that
   /// passes through each line as a single token.
   static const Language text = TextLanguage();
+
+  /// A tokenizing language implementation for Protobuf Text Format messages,
+  /// such as those in `.txtpb` and `.textproto` files.
+  ///
+  /// For the schemas that define these messages, use [protobuf].
+  static final Language textProto = MatcherLanguage(
+    name: 'textproto',
+    grammar: const TextProtoGrammar(),
+    baseTag: const Tag('textproto', parent: Tags.dataSource),
+  );
 
   /// A tokenizing language implementation for the TOML 1.1 data format.
   static final Language toml = MatcherLanguage(

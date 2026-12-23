@@ -1,0 +1,10 @@
+state: READY [jobs.retry_count]: 2
+notify_on: [FAILED]
+[priority]: HIGH
+[jobs.audit] { enabled: true }
+payload {
+  [type.googleapis.com/jobs.v1.ResizeImage] {
+    width: 640
+    height: 480
+  }
+}

@@ -1,0 +1,10 @@
+# Retry transient failures.
+retry_policy {
+  codes: [UNAVAILABLE, DEADLINE_EXCEEDED]
+  backoff < initial: .5, multiplier: 2 >
+  max_attempts: 3
+}
+endpoints [
+  { host: "api.example.com"; port: 443 },
+  { host: "backup.example.com"; port: 8443 }
+]

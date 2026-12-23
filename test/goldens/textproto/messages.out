@@ -1,0 +1,162 @@
+# Retry transient failures.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-text-data-textproto-comment-line
+retry_policy {
+^^^^^^^^^^^^
+source-text-data-textproto-identifier-property
+            ^
+            source-text-data-textproto-whitespace
+             ^
+             source-text-data-textproto-punctuation
+  codes: [UNAVAILABLE, DEADLINE_EXCEEDED]
+^^
+source-text-data-textproto-whitespace
+  ^^^^^
+  source-text-data-textproto-identifier-property
+       ^
+       source-text-data-textproto-punctuation-separator
+        ^
+        source-text-data-textproto-whitespace
+         ^
+         source-text-data-textproto-punctuation
+          ^^^^^^^^^^^
+          source-text-data-textproto-identifier-special-constant
+                     ^
+                     source-text-data-textproto-punctuation-separator
+                      ^
+                      source-text-data-textproto-whitespace
+                       ^^^^^^^^^^^^^^^^^
+                       source-text-data-textproto-identifier-special-constant
+                                        ^
+                                        source-text-data-textproto-punctuation
+  backoff < initial: .5, multiplier: 2 >
+^^
+source-text-data-textproto-whitespace
+  ^^^^^^^
+  source-text-data-textproto-identifier-property
+         ^
+         source-text-data-textproto-whitespace
+          ^
+          source-text-data-textproto-punctuation
+           ^
+           source-text-data-textproto-whitespace
+            ^^^^^^^
+            source-text-data-textproto-identifier-property
+                   ^
+                   source-text-data-textproto-punctuation-separator
+                    ^
+                    source-text-data-textproto-whitespace
+                     ^^
+                     source-text-data-textproto-literal-number-float
+                       ^
+                       source-text-data-textproto-punctuation-separator
+                        ^
+                        source-text-data-textproto-whitespace
+                         ^^^^^^^^^^
+                         source-text-data-textproto-identifier-property
+                                   ^
+                                   source-text-data-textproto-punctuation-separator
+                                    ^
+                                    source-text-data-textproto-whitespace
+                                     ^
+                                     source-text-data-textproto-literal-number-integer
+                                      ^
+                                      source-text-data-textproto-whitespace
+                                       ^
+                                       source-text-data-textproto-punctuation
+  max_attempts: 3
+^^
+source-text-data-textproto-whitespace
+  ^^^^^^^^^^^^
+  source-text-data-textproto-identifier-property
+              ^
+              source-text-data-textproto-punctuation-separator
+               ^
+               source-text-data-textproto-whitespace
+                ^
+                source-text-data-textproto-literal-number-integer
+}
+^
+source-text-data-textproto-punctuation
+endpoints [
+^^^^^^^^^
+source-text-data-textproto-identifier-property
+         ^
+         source-text-data-textproto-whitespace
+          ^
+          source-text-data-textproto-punctuation
+  { host: "api.example.com"; port: 443 },
+^^
+source-text-data-textproto-whitespace
+  ^
+  source-text-data-textproto-punctuation
+   ^
+   source-text-data-textproto-whitespace
+    ^^^^
+    source-text-data-textproto-identifier-property
+        ^
+        source-text-data-textproto-punctuation-separator
+         ^
+         source-text-data-textproto-whitespace
+          ^
+          source-text-data-textproto-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^^^^^^^^^^^^^
+           source-text-data-textproto-literal-string-quoted-double-literal-string-unquoted
+                          ^
+                          source-text-data-textproto-literal-string-quoted-double-literal-string-quoted-double-end
+                           ^
+                           source-text-data-textproto-punctuation-separator
+                            ^
+                            source-text-data-textproto-whitespace
+                             ^^^^
+                             source-text-data-textproto-identifier-property
+                                 ^
+                                 source-text-data-textproto-punctuation-separator
+                                  ^
+                                  source-text-data-textproto-whitespace
+                                   ^^^
+                                   source-text-data-textproto-literal-number-integer
+                                      ^
+                                      source-text-data-textproto-whitespace
+                                       ^
+                                       source-text-data-textproto-punctuation
+                                        ^
+                                        source-text-data-textproto-punctuation-separator
+  { host: "backup.example.com"; port: 8443 }
+^^
+source-text-data-textproto-whitespace
+  ^
+  source-text-data-textproto-punctuation
+   ^
+   source-text-data-textproto-whitespace
+    ^^^^
+    source-text-data-textproto-identifier-property
+        ^
+        source-text-data-textproto-punctuation-separator
+         ^
+         source-text-data-textproto-whitespace
+          ^
+          source-text-data-textproto-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^^^^^^^^^^^^^^^^
+           source-text-data-textproto-literal-string-quoted-double-literal-string-unquoted
+                             ^
+                             source-text-data-textproto-literal-string-quoted-double-literal-string-quoted-double-end
+                              ^
+                              source-text-data-textproto-punctuation-separator
+                               ^
+                               source-text-data-textproto-whitespace
+                                ^^^^
+                                source-text-data-textproto-identifier-property
+                                    ^
+                                    source-text-data-textproto-punctuation-separator
+                                     ^
+                                     source-text-data-textproto-whitespace
+                                      ^^^^
+                                      source-text-data-textproto-literal-number-integer
+                                          ^
+                                          source-text-data-textproto-whitespace
+                                           ^
+                                           source-text-data-textproto-punctuation
+]
+^
+source-text-data-textproto-punctuation

@@ -1,6 +1,8 @@
 ## 0.4.1-wip
 
 - Add support for Protocol Buffers (`protobuf`, `proto`).
+- Add support for Protobuf Text Format
+  (`textproto`, `txtpb`, `pbtxt`, `textpb`).
 
 ## 0.4.0
 

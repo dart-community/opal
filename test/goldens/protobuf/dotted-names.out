@@ -1,0 +1,262 @@
+syntax = "proto3";
+^^^^^^
+source-code-protobuf-keyword-declaration-syntax
+      ^
+      source-code-protobuf-whitespace
+       ^
+       source-code-protobuf-keyword-operator
+        ^
+        source-code-protobuf-whitespace
+         ^
+         source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^^
+          source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                ^
+                source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                 ^
+                 source-code-protobuf-punctuation
+package service.auth.extensions;
+^^^^^^^
+source-code-protobuf-keyword-declaration-package
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^
+        source-code-protobuf-identifier
+               ^
+               source-code-protobuf-punctuation-accessor
+                ^^^^
+                source-code-protobuf-identifier
+                    ^
+                    source-code-protobuf-punctuation-accessor
+                     ^^^^^^^^^^
+                     source-code-protobuf-identifier
+                               ^
+                               source-code-protobuf-punctuation
+
+import "buf/validate/validate.proto";
+^^^^^^
+source-code-protobuf-keyword-declaration-import
+      ^
+      source-code-protobuf-whitespace
+       ^
+       source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                                   ^
+                                   source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                                    ^
+                                    source-code-protobuf-punctuation
+
+message CheckRequest {
+^^^^^^^
+source-code-protobuf-keyword-declaration-message
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^^^^^^
+        source-code-protobuf-identifier-type
+                    ^
+                    source-code-protobuf-whitespace
+                     ^
+                     source-code-protobuf-punctuation
+  string id = 1 [(buf.validate.field).string.min_len = 1];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^
+  source-code-protobuf-identifier-type-built-in
+        ^
+        source-code-protobuf-whitespace
+         ^^
+         source-code-protobuf-identifier-property
+           ^
+           source-code-protobuf-whitespace
+            ^
+            source-code-protobuf-keyword-operator
+             ^
+             source-code-protobuf-whitespace
+              ^
+              source-code-protobuf-literal-number-integer
+               ^
+               source-code-protobuf-whitespace
+                ^
+                source-code-protobuf-punctuation
+                 ^
+                 source-code-protobuf-punctuation
+                  ^^^
+                  source-code-protobuf-identifier
+                     ^
+                     source-code-protobuf-punctuation-accessor
+                      ^^^^^^^^
+                      source-code-protobuf-identifier
+                              ^
+                              source-code-protobuf-punctuation-accessor
+                               ^^^^^
+                               source-code-protobuf-identifier
+                                    ^
+                                    source-code-protobuf-punctuation
+                                     ^
+                                     source-code-protobuf-punctuation-accessor
+                                      ^^^^^^
+                                      source-code-protobuf-identifier
+                                            ^
+                                            source-code-protobuf-punctuation-accessor
+                                             ^^^^^^^
+                                             source-code-protobuf-identifier-property
+                                                    ^
+                                                    source-code-protobuf-whitespace
+                                                     ^
+                                                     source-code-protobuf-keyword-operator
+                                                      ^
+                                                      source-code-protobuf-whitespace
+                                                       ^
+                                                       source-code-protobuf-literal-number-integer
+                                                        ^
+                                                        source-code-protobuf-punctuation
+                                                         ^
+                                                         source-code-protobuf-punctuation
+  repeated envoy.extensions.auth.v3.Rule rules = 2 [
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-repeated
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^
+           source-code-protobuf-identifier
+                ^
+                source-code-protobuf-punctuation-accessor
+                 ^^^^^^^^^^
+                 source-code-protobuf-identifier
+                           ^
+                           source-code-protobuf-punctuation-accessor
+                            ^^^^
+                            source-code-protobuf-identifier
+                                ^
+                                source-code-protobuf-punctuation-accessor
+                                 ^^
+                                 source-code-protobuf-identifier
+                                   ^
+                                   source-code-protobuf-punctuation-accessor
+                                    ^^^^
+                                    source-code-protobuf-identifier-type
+                                        ^
+                                        source-code-protobuf-whitespace
+                                         ^^^^^
+                                         source-code-protobuf-identifier-property
+                                              ^
+                                              source-code-protobuf-whitespace
+                                               ^
+                                               source-code-protobuf-keyword-operator
+                                                ^
+                                                source-code-protobuf-whitespace
+                                                 ^
+                                                 source-code-protobuf-literal-number-integer
+                                                  ^
+                                                  source-code-protobuf-whitespace
+                                                   ^
+                                                   source-code-protobuf-punctuation
+    (buf.validate.field).repeated.min_items = 1
+^^^^
+source-code-protobuf-whitespace
+    ^
+    source-code-protobuf-punctuation
+     ^^^
+     source-code-protobuf-identifier
+        ^
+        source-code-protobuf-punctuation-accessor
+         ^^^^^^^^
+         source-code-protobuf-identifier
+                 ^
+                 source-code-protobuf-punctuation-accessor
+                  ^^^^^
+                  source-code-protobuf-identifier
+                       ^
+                       source-code-protobuf-punctuation
+                        ^
+                        source-code-protobuf-punctuation-accessor
+                         ^^^^^^^^
+                         source-code-protobuf-identifier
+                                 ^
+                                 source-code-protobuf-punctuation-accessor
+                                  ^^^^^^^^^
+                                  source-code-protobuf-identifier-property
+                                           ^
+                                           source-code-protobuf-whitespace
+                                            ^
+                                            source-code-protobuf-keyword-operator
+                                             ^
+                                             source-code-protobuf-whitespace
+                                              ^
+                                              source-code-protobuf-literal-number-integer
+  ];
+^^
+source-code-protobuf-whitespace
+  ^
+  source-code-protobuf-punctuation
+   ^
+   source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation
+
+service Authorization {
+^^^^^^^
+source-code-protobuf-keyword-declaration-service
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^^^^^^^
+        source-code-protobuf-identifier-type
+                     ^
+                     source-code-protobuf-whitespace
+                      ^
+                      source-code-protobuf-punctuation
+  rpc Check(stream .service.auth.extensions.CheckRequest)
+^^
+source-code-protobuf-whitespace
+  ^^^
+  source-code-protobuf-keyword-declaration-rpc
+     ^
+     source-code-protobuf-whitespace
+      ^^^^^
+      source-code-protobuf-identifier-function
+           ^
+           source-code-protobuf-punctuation
+            ^^^^^^
+            source-code-protobuf-keyword-modifier-stream
+                  ^
+                  source-code-protobuf-whitespace
+                   ^
+                   source-code-protobuf-punctuation-accessor
+                    ^^^^^^^
+                    source-code-protobuf-identifier
+                           ^
+                           source-code-protobuf-punctuation-accessor
+                            ^^^^
+                            source-code-protobuf-identifier
+                                ^
+                                source-code-protobuf-punctuation-accessor
+                                 ^^^^^^^^^^
+                                 source-code-protobuf-identifier
+                                           ^
+                                           source-code-protobuf-punctuation-accessor
+                                            ^^^^^^^^^^^^
+                                            source-code-protobuf-identifier-type
+                                                        ^
+                                                        source-code-protobuf-punctuation
+      returns (CheckResponse);
+^^^^^^
+source-code-protobuf-whitespace
+      ^^^^^^^
+      source-code-protobuf-keyword-returns
+             ^
+             source-code-protobuf-whitespace
+              ^
+              source-code-protobuf-punctuation
+               ^^^^^^^^^^^^^
+               source-code-protobuf-identifier-type
+                            ^
+                            source-code-protobuf-punctuation
+                             ^
+                             source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation

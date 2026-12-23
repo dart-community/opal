@@ -1,0 +1,16 @@
+syntax = "proto3";
+package service.auth.extensions;
+
+import "buf/validate/validate.proto";
+
+message CheckRequest {
+  string id = 1 [(buf.validate.field).string.min_len = 1];
+  repeated envoy.extensions.auth.v3.Rule rules = 2 [
+    (buf.validate.field).repeated.min_items = 1
+  ];
+}
+
+service Authorization {
+  rpc Check(stream .service.auth.extensions.CheckRequest)
+      returns (CheckResponse);
+}

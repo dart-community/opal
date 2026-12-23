@@ -27,6 +27,7 @@ import 'language/markdown.dart';
 import 'language/mermaid.dart';
 import 'language/objective_c.dart';
 import 'language/properties.dart';
+import 'language/protobuf.dart';
 import 'language/python.dart';
 import 'language/ruby.dart';
 import 'language/rust.dart';
@@ -73,6 +74,7 @@ abstract final class BuiltInLanguages {
     mermaid,
     objectiveC,
     properties,
+    protobuf,
     python,
     ruby,
     rust,
@@ -263,6 +265,14 @@ abstract final class BuiltInLanguages {
 
   /// A tokenizing language implementation for Java `.properties` files.
   static const Language properties = PropertiesLanguage();
+
+  /// A tokenizing language implementation for Protocol Buffers schemas
+  /// written in `proto2`, `proto3`, or Editions 2023 and 2024.
+  static final Language protobuf = MatcherLanguage(
+    name: 'protobuf',
+    grammar: const ProtobufGrammar(),
+    baseTag: const Tag('protobuf', parent: Tags.codeSource),
+  );
 
   /// A tokenizing language implementation for the Python programming language.
   static final Language python = MatcherLanguage(

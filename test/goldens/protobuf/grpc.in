@@ -1,0 +1,30 @@
+syntax = "proto3";
+package jobs.v1;
+
+import "retry/options.proto";
+
+// Runs jobs and reports their progress.
+service JobService {
+  rpc GetJob(JobRequest) returns (Job) {
+    option deprecated = true;
+    option (retry.policy) = {
+      max_attempts: 3
+      codes: [UNAVAILABLE, ABORTED]
+      backoff { initial: "0.5s", multiplier: 1.5 }
+    };
+  }
+
+  // Streams from the server, from the client, and in both directions.
+  rpc WatchJob(JobRequest) returns (stream Job);
+  rpc RunJobs(stream JobRequest) returns (Job) {}
+  rpc SyncJobs(stream Job) returns (stream Job);
+}
+
+message JobRequest {
+  string id = 1;
+}
+
+message Job {
+  string id = 1;
+  string title = 2;
+}

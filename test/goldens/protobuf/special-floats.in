@@ -1,0 +1,14 @@
+edition = "2023";
+package stats.inf;
+
+message Range {
+  double lowest = 1 [default = -inf];
+  double highest = 2 [default = inf];
+}
+
+message Summary {
+  uint64 nan = 1;
+  uint64 inf = 2;
+  double average = 3 [default = nan];
+  stats.inf.Range range = 4;
+}

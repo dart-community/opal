@@ -1,0 +1,420 @@
+syntax = "proto3";
+^^^^^^
+source-code-protobuf-keyword-declaration-syntax
+      ^
+      source-code-protobuf-whitespace
+       ^
+       source-code-protobuf-keyword-operator
+        ^
+        source-code-protobuf-whitespace
+         ^
+         source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^^
+          source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                ^
+                source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                 ^
+                 source-code-protobuf-punctuation
+package jobs.v1;
+^^^^^^^
+source-code-protobuf-keyword-declaration-package
+       ^
+       source-code-protobuf-whitespace
+        ^^^^
+        source-code-protobuf-identifier
+            ^
+            source-code-protobuf-punctuation-accessor
+             ^^
+             source-code-protobuf-identifier
+               ^
+               source-code-protobuf-punctuation
+
+import "retry/options.proto";
+^^^^^^
+source-code-protobuf-keyword-declaration-import
+      ^
+      source-code-protobuf-whitespace
+       ^
+       source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^^^^^^^^
+        source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                           ^
+                           source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                            ^
+                            source-code-protobuf-punctuation
+
+// Runs jobs and reports their progress.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-protobuf-comment-line
+service JobService {
+^^^^^^^
+source-code-protobuf-keyword-declaration-service
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^^^^
+        source-code-protobuf-identifier-type
+                  ^
+                  source-code-protobuf-whitespace
+                   ^
+                   source-code-protobuf-punctuation
+  rpc GetJob(JobRequest) returns (Job) {
+^^
+source-code-protobuf-whitespace
+  ^^^
+  source-code-protobuf-keyword-declaration-rpc
+     ^
+     source-code-protobuf-whitespace
+      ^^^^^^
+      source-code-protobuf-identifier-function
+            ^
+            source-code-protobuf-punctuation
+             ^^^^^^^^^^
+             source-code-protobuf-identifier-type
+                       ^
+                       source-code-protobuf-punctuation
+                        ^
+                        source-code-protobuf-whitespace
+                         ^^^^^^^
+                         source-code-protobuf-keyword-returns
+                                ^
+                                source-code-protobuf-whitespace
+                                 ^
+                                 source-code-protobuf-punctuation
+                                  ^^^
+                                  source-code-protobuf-identifier-type
+                                     ^
+                                     source-code-protobuf-punctuation
+                                      ^
+                                      source-code-protobuf-whitespace
+                                       ^
+                                       source-code-protobuf-punctuation
+    option deprecated = true;
+^^^^
+source-code-protobuf-whitespace
+    ^^^^^^
+    source-code-protobuf-keyword-declaration-option
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^^^^^
+           source-code-protobuf-identifier-property
+                     ^
+                     source-code-protobuf-whitespace
+                      ^
+                      source-code-protobuf-keyword-operator
+                       ^
+                       source-code-protobuf-whitespace
+                        ^^^^
+                        source-code-protobuf-literal-boolean-true
+                            ^
+                            source-code-protobuf-punctuation
+    option (retry.policy) = {
+^^^^
+source-code-protobuf-whitespace
+    ^^^^^^
+    source-code-protobuf-keyword-declaration-option
+          ^
+          source-code-protobuf-whitespace
+           ^
+           source-code-protobuf-punctuation
+            ^^^^^
+            source-code-protobuf-identifier
+                 ^
+                 source-code-protobuf-punctuation-accessor
+                  ^^^^^^
+                  source-code-protobuf-identifier-property
+                        ^
+                        source-code-protobuf-punctuation
+                         ^
+                         source-code-protobuf-whitespace
+                          ^
+                          source-code-protobuf-keyword-operator
+                           ^
+                           source-code-protobuf-whitespace
+                            ^
+                            source-code-protobuf-punctuation
+      max_attempts: 3
+^^^^^^
+source-code-protobuf-whitespace
+      ^^^^^^^^^^^^
+      source-code-protobuf-identifier-property
+                  ^
+                  source-code-protobuf-punctuation-separator
+                   ^
+                   source-code-protobuf-whitespace
+                    ^
+                    source-code-protobuf-literal-number-integer
+      codes: [UNAVAILABLE, ABORTED]
+^^^^^^
+source-code-protobuf-whitespace
+      ^^^^^
+      source-code-protobuf-identifier-property
+           ^
+           source-code-protobuf-punctuation-separator
+            ^
+            source-code-protobuf-whitespace
+             ^
+             source-code-protobuf-punctuation
+              ^^^^^^^^^^^
+              source-code-protobuf-identifier-special-constant
+                         ^
+                         source-code-protobuf-punctuation-separator
+                          ^
+                          source-code-protobuf-whitespace
+                           ^^^^^^^
+                           source-code-protobuf-identifier-special-constant
+                                  ^
+                                  source-code-protobuf-punctuation
+      backoff { initial: "0.5s", multiplier: 1.5 }
+^^^^^^
+source-code-protobuf-whitespace
+      ^^^^^^^
+      source-code-protobuf-identifier-property
+             ^
+             source-code-protobuf-whitespace
+              ^
+              source-code-protobuf-punctuation
+               ^
+               source-code-protobuf-whitespace
+                ^^^^^^^
+                source-code-protobuf-identifier-property
+                       ^
+                       source-code-protobuf-punctuation-separator
+                        ^
+                        source-code-protobuf-whitespace
+                         ^
+                         source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+                          ^^^^
+                          source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                              ^
+                              source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                               ^
+                               source-code-protobuf-punctuation-separator
+                                ^
+                                source-code-protobuf-whitespace
+                                 ^^^^^^^^^^
+                                 source-code-protobuf-identifier-property
+                                           ^
+                                           source-code-protobuf-punctuation-separator
+                                            ^
+                                            source-code-protobuf-whitespace
+                                             ^^^
+                                             source-code-protobuf-literal-number-float
+                                                ^
+                                                source-code-protobuf-whitespace
+                                                 ^
+                                                 source-code-protobuf-punctuation
+    };
+^^^^
+source-code-protobuf-whitespace
+    ^
+    source-code-protobuf-punctuation
+     ^
+     source-code-protobuf-punctuation
+  }
+^^
+source-code-protobuf-whitespace
+  ^
+  source-code-protobuf-punctuation
+
+  // Streams from the server, from the client, and in both directions.
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-protobuf-comment-line
+  rpc WatchJob(JobRequest) returns (stream Job);
+^^
+source-code-protobuf-whitespace
+  ^^^
+  source-code-protobuf-keyword-declaration-rpc
+     ^
+     source-code-protobuf-whitespace
+      ^^^^^^^^
+      source-code-protobuf-identifier-function
+              ^
+              source-code-protobuf-punctuation
+               ^^^^^^^^^^
+               source-code-protobuf-identifier-type
+                         ^
+                         source-code-protobuf-punctuation
+                          ^
+                          source-code-protobuf-whitespace
+                           ^^^^^^^
+                           source-code-protobuf-keyword-returns
+                                  ^
+                                  source-code-protobuf-whitespace
+                                   ^
+                                   source-code-protobuf-punctuation
+                                    ^^^^^^
+                                    source-code-protobuf-keyword-modifier-stream
+                                          ^
+                                          source-code-protobuf-whitespace
+                                           ^^^
+                                           source-code-protobuf-identifier-type
+                                              ^
+                                              source-code-protobuf-punctuation
+                                               ^
+                                               source-code-protobuf-punctuation
+  rpc RunJobs(stream JobRequest) returns (Job) {}
+^^
+source-code-protobuf-whitespace
+  ^^^
+  source-code-protobuf-keyword-declaration-rpc
+     ^
+     source-code-protobuf-whitespace
+      ^^^^^^^
+      source-code-protobuf-identifier-function
+             ^
+             source-code-protobuf-punctuation
+              ^^^^^^
+              source-code-protobuf-keyword-modifier-stream
+                    ^
+                    source-code-protobuf-whitespace
+                     ^^^^^^^^^^
+                     source-code-protobuf-identifier-type
+                               ^
+                               source-code-protobuf-punctuation
+                                ^
+                                source-code-protobuf-whitespace
+                                 ^^^^^^^
+                                 source-code-protobuf-keyword-returns
+                                        ^
+                                        source-code-protobuf-whitespace
+                                         ^
+                                         source-code-protobuf-punctuation
+                                          ^^^
+                                          source-code-protobuf-identifier-type
+                                             ^
+                                             source-code-protobuf-punctuation
+                                              ^
+                                              source-code-protobuf-whitespace
+                                               ^
+                                               source-code-protobuf-punctuation
+                                                ^
+                                                source-code-protobuf-punctuation
+  rpc SyncJobs(stream Job) returns (stream Job);
+^^
+source-code-protobuf-whitespace
+  ^^^
+  source-code-protobuf-keyword-declaration-rpc
+     ^
+     source-code-protobuf-whitespace
+      ^^^^^^^^
+      source-code-protobuf-identifier-function
+              ^
+              source-code-protobuf-punctuation
+               ^^^^^^
+               source-code-protobuf-keyword-modifier-stream
+                     ^
+                     source-code-protobuf-whitespace
+                      ^^^
+                      source-code-protobuf-identifier-type
+                         ^
+                         source-code-protobuf-punctuation
+                          ^
+                          source-code-protobuf-whitespace
+                           ^^^^^^^
+                           source-code-protobuf-keyword-returns
+                                  ^
+                                  source-code-protobuf-whitespace
+                                   ^
+                                   source-code-protobuf-punctuation
+                                    ^^^^^^
+                                    source-code-protobuf-keyword-modifier-stream
+                                          ^
+                                          source-code-protobuf-whitespace
+                                           ^^^
+                                           source-code-protobuf-identifier-type
+                                              ^
+                                              source-code-protobuf-punctuation
+                                               ^
+                                               source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation
+
+message JobRequest {
+^^^^^^^
+source-code-protobuf-keyword-declaration-message
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^^^^
+        source-code-protobuf-identifier-type
+                  ^
+                  source-code-protobuf-whitespace
+                   ^
+                   source-code-protobuf-punctuation
+  string id = 1;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^
+  source-code-protobuf-identifier-type-built-in
+        ^
+        source-code-protobuf-whitespace
+         ^^
+         source-code-protobuf-identifier-property
+           ^
+           source-code-protobuf-whitespace
+            ^
+            source-code-protobuf-keyword-operator
+             ^
+             source-code-protobuf-whitespace
+              ^
+              source-code-protobuf-literal-number-integer
+               ^
+               source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation
+
+message Job {
+^^^^^^^
+source-code-protobuf-keyword-declaration-message
+       ^
+       source-code-protobuf-whitespace
+        ^^^
+        source-code-protobuf-identifier-type
+           ^
+           source-code-protobuf-whitespace
+            ^
+            source-code-protobuf-punctuation
+  string id = 1;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^
+  source-code-protobuf-identifier-type-built-in
+        ^
+        source-code-protobuf-whitespace
+         ^^
+         source-code-protobuf-identifier-property
+           ^
+           source-code-protobuf-whitespace
+            ^
+            source-code-protobuf-keyword-operator
+             ^
+             source-code-protobuf-whitespace
+              ^
+              source-code-protobuf-literal-number-integer
+               ^
+               source-code-protobuf-punctuation
+  string title = 2;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^
+  source-code-protobuf-identifier-type-built-in
+        ^
+        source-code-protobuf-whitespace
+         ^^^^^
+         source-code-protobuf-identifier-property
+              ^
+              source-code-protobuf-whitespace
+               ^
+               source-code-protobuf-keyword-operator
+                ^
+                source-code-protobuf-whitespace
+                 ^
+                 source-code-protobuf-literal-number-integer
+                  ^
+                  source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation

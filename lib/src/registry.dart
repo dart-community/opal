@@ -113,6 +113,7 @@ final Map<String, String> _defaultFallbackLanguageNames = {
   'java-properties': BuiltInLanguages.properties.name,
   'javaproperties': BuiltInLanguages.properties.name,
   'jproperties': BuiltInLanguages.properties.name,
+  'proto': BuiltInLanguages.protobuf.name,
   'py': BuiltInLanguages.python.name,
   'plaintext': BuiltInLanguages.text.name,
   'none': BuiltInLanguages.text.name,

@@ -1,0 +1,226 @@
+edition = "2024";
+^^^^^^^
+source-code-protobuf-keyword-declaration-edition
+       ^
+       source-code-protobuf-whitespace
+        ^
+        source-code-protobuf-keyword-operator
+         ^
+         source-code-protobuf-whitespace
+          ^
+          source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^^
+           source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+               ^
+               source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                ^
+                source-code-protobuf-punctuation
+package support.v1;
+^^^^^^^
+source-code-protobuf-keyword-declaration-package
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^
+        source-code-protobuf-identifier
+               ^
+               source-code-protobuf-punctuation-accessor
+                ^^
+                source-code-protobuf-identifier
+                  ^
+                  source-code-protobuf-punctuation
+
+import option "audit/options.proto";
+^^^^^^
+source-code-protobuf-keyword-declaration-import
+      ^
+      source-code-protobuf-whitespace
+       ^^^^^^
+       source-code-protobuf-keyword-modifier-option
+             ^
+             source-code-protobuf-whitespace
+              ^
+              source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+               ^^^^^^^^^^^^^^^^^^^
+               source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                                  ^
+                                  source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                                   ^
+                                   source-code-protobuf-punctuation
+
+local enum Priority {
+^^^^^
+source-code-protobuf-keyword-modifier-local
+     ^
+     source-code-protobuf-whitespace
+      ^^^^
+      source-code-protobuf-keyword-declaration-enum
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^^^
+           source-code-protobuf-identifier-type
+                   ^
+                   source-code-protobuf-whitespace
+                    ^
+                    source-code-protobuf-punctuation
+  PRIORITY_UNSPECIFIED = 0;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^^^^^^^^^^^^^
+  source-code-protobuf-identifier-special-constant
+                      ^
+                      source-code-protobuf-whitespace
+                       ^
+                       source-code-protobuf-keyword-operator
+                        ^
+                        source-code-protobuf-whitespace
+                         ^
+                         source-code-protobuf-literal-number-integer
+                          ^
+                          source-code-protobuf-punctuation
+  PRIORITY_URGENT = 1;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^^^^^^^^
+  source-code-protobuf-identifier-special-constant
+                 ^
+                 source-code-protobuf-whitespace
+                  ^
+                  source-code-protobuf-keyword-operator
+                   ^
+                   source-code-protobuf-whitespace
+                    ^
+                    source-code-protobuf-literal-number-integer
+                     ^
+                     source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation
+
+export message Ticket {
+^^^^^^
+source-code-protobuf-keyword-modifier-export
+      ^
+      source-code-protobuf-whitespace
+       ^^^^^^^
+       source-code-protobuf-keyword-declaration-message
+              ^
+              source-code-protobuf-whitespace
+               ^^^^^^
+               source-code-protobuf-identifier-type
+                     ^
+                     source-code-protobuf-whitespace
+                      ^
+                      source-code-protobuf-punctuation
+  option (audit.policy).enabled = true;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^
+  source-code-protobuf-keyword-declaration-option
+        ^
+        source-code-protobuf-whitespace
+         ^
+         source-code-protobuf-punctuation
+          ^^^^^
+          source-code-protobuf-identifier
+               ^
+               source-code-protobuf-punctuation-accessor
+                ^^^^^^
+                source-code-protobuf-identifier
+                      ^
+                      source-code-protobuf-punctuation
+                       ^
+                       source-code-protobuf-punctuation-accessor
+                        ^^^^^^^
+                        source-code-protobuf-identifier-property
+                               ^
+                               source-code-protobuf-whitespace
+                                ^
+                                source-code-protobuf-keyword-operator
+                                 ^
+                                 source-code-protobuf-whitespace
+                                  ^^^^
+                                  source-code-protobuf-literal-boolean-true
+                                      ^
+                                      source-code-protobuf-punctuation
+
+  string subject = 1 [(audit.redact) = false];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^
+  source-code-protobuf-identifier-type-built-in
+        ^
+        source-code-protobuf-whitespace
+         ^^^^^^^
+         source-code-protobuf-identifier-property
+                ^
+                source-code-protobuf-whitespace
+                 ^
+                 source-code-protobuf-keyword-operator
+                  ^
+                  source-code-protobuf-whitespace
+                   ^
+                   source-code-protobuf-literal-number-integer
+                    ^
+                    source-code-protobuf-whitespace
+                     ^
+                     source-code-protobuf-punctuation
+                      ^
+                      source-code-protobuf-punctuation
+                       ^^^^^
+                       source-code-protobuf-identifier
+                            ^
+                            source-code-protobuf-punctuation-accessor
+                             ^^^^^^
+                             source-code-protobuf-identifier-property
+                                   ^
+                                   source-code-protobuf-punctuation
+                                    ^
+                                    source-code-protobuf-whitespace
+                                     ^
+                                     source-code-protobuf-keyword-operator
+                                      ^
+                                      source-code-protobuf-whitespace
+                                       ^^^^^
+                                       source-code-protobuf-literal-boolean-false
+                                            ^
+                                            source-code-protobuf-punctuation
+                                             ^
+                                             source-code-protobuf-punctuation
+  Priority priority = 2 [default = PRIORITY_UNSPECIFIED];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-identifier-type
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^^^
+           source-code-protobuf-identifier-property
+                   ^
+                   source-code-protobuf-whitespace
+                    ^
+                    source-code-protobuf-keyword-operator
+                     ^
+                     source-code-protobuf-whitespace
+                      ^
+                      source-code-protobuf-literal-number-integer
+                       ^
+                       source-code-protobuf-whitespace
+                        ^
+                        source-code-protobuf-punctuation
+                         ^^^^^^^
+                         source-code-protobuf-identifier-property
+                                ^
+                                source-code-protobuf-whitespace
+                                 ^
+                                 source-code-protobuf-keyword-operator
+                                  ^
+                                  source-code-protobuf-whitespace
+                                   ^^^^^^^^^^^^^^^^^^^^
+                                   source-code-protobuf-identifier-special-constant
+                                                       ^
+                                                       source-code-protobuf-punctuation
+                                                        ^
+                                                        source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation

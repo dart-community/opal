@@ -1,0 +1,15 @@
+option java_package = "com.example.draft\
+message Draft {
+  string title = 1 [json_name = 'displayTitle
+  int32 edition = 2;
+  map<string, Item
+  repeated Item items = 3 [deprecated =
+  bool archived = 4;
+}
+
+service Editor {
+  rpc Save(Draft) returns (
+  rpc Load(Key) returns (Draft);
+}
+
+/* Notes for the next revision

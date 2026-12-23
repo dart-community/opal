@@ -1,0 +1,326 @@
+syntax = "proto3";
+^^^^^^
+source-code-protobuf-keyword-declaration-syntax
+      ^
+      source-code-protobuf-whitespace
+       ^
+       source-code-protobuf-keyword-operator
+        ^
+        source-code-protobuf-whitespace
+         ^
+         source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^^
+          source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                ^
+                source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                 ^
+                 source-code-protobuf-punctuation
+package chat.v1;
+^^^^^^^
+source-code-protobuf-keyword-declaration-package
+       ^
+       source-code-protobuf-whitespace
+        ^^^^
+        source-code-protobuf-identifier
+            ^
+            source-code-protobuf-punctuation-accessor
+             ^^
+             source-code-protobuf-identifier
+               ^
+               source-code-protobuf-punctuation
+
+import "google/protobuf/timestamp.proto";
+^^^^^^
+source-code-protobuf-keyword-declaration-import
+      ^
+      source-code-protobuf-whitespace
+       ^
+       source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                                       ^
+                                       source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                                        ^
+                                        source-code-protobuf-punctuation
+option java_package = "com.example.chat.v1";
+^^^^^^
+source-code-protobuf-keyword-declaration-option
+      ^
+      source-code-protobuf-whitespace
+       ^^^^^^^^^^^^
+       source-code-protobuf-identifier-property
+                   ^
+                   source-code-protobuf-whitespace
+                    ^
+                    source-code-protobuf-keyword-operator
+                     ^
+                     source-code-protobuf-whitespace
+                      ^
+                      source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+                       ^^^^^^^^^^^^^^^^^^^
+                       source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                                          ^
+                                          source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                                           ^
+                                           source-code-protobuf-punctuation
+
+message WatchRequest {
+^^^^^^^
+source-code-protobuf-keyword-declaration-message
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^^^^^^
+        source-code-protobuf-identifier-type
+                    ^
+                    source-code-protobuf-whitespace
+                     ^
+                     source-code-protobuf-punctuation
+  optional string channel = 1;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-optional
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^
+           source-code-protobuf-identifier-type-built-in
+                 ^
+                 source-code-protobuf-whitespace
+                  ^^^^^^^
+                  source-code-protobuf-identifier-property
+                         ^
+                         source-code-protobuf-whitespace
+                          ^
+                          source-code-protobuf-keyword-operator
+                           ^
+                           source-code-protobuf-whitespace
+                            ^
+                            source-code-protobuf-literal-number-integer
+                             ^
+                             source-code-protobuf-punctuation
+  map<string, string> filters = 2;
+^^
+source-code-protobuf-whitespace
+  ^^^
+  source-code-protobuf-identifier-type-built-in
+     ^
+     source-code-protobuf-punctuation
+      ^^^^^^
+      source-code-protobuf-identifier-type-built-in
+            ^
+            source-code-protobuf-punctuation-separator
+             ^
+             source-code-protobuf-whitespace
+              ^^^^^^
+              source-code-protobuf-identifier-type-built-in
+                    ^
+                    source-code-protobuf-punctuation
+                     ^
+                     source-code-protobuf-whitespace
+                      ^^^^^^^
+                      source-code-protobuf-identifier-property
+                             ^
+                             source-code-protobuf-whitespace
+                              ^
+                              source-code-protobuf-keyword-operator
+                               ^
+                               source-code-protobuf-whitespace
+                                ^
+                                source-code-protobuf-literal-number-integer
+                                 ^
+                                 source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation
+
+message Event {
+^^^^^^^
+source-code-protobuf-keyword-declaration-message
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^
+        source-code-protobuf-identifier-type
+             ^
+             source-code-protobuf-whitespace
+              ^
+              source-code-protobuf-punctuation
+  .google.protobuf.Timestamp created_at = 1;
+^^
+source-code-protobuf-whitespace
+  ^
+  source-code-protobuf-punctuation-accessor
+   ^^^^^^
+   source-code-protobuf-identifier
+         ^
+         source-code-protobuf-punctuation-accessor
+          ^^^^^^^^
+          source-code-protobuf-identifier
+                  ^
+                  source-code-protobuf-punctuation-accessor
+                   ^^^^^^^^^
+                   source-code-protobuf-identifier-type
+                            ^
+                            source-code-protobuf-whitespace
+                             ^^^^^^^^^^
+                             source-code-protobuf-identifier-property
+                                       ^
+                                       source-code-protobuf-whitespace
+                                        ^
+                                        source-code-protobuf-keyword-operator
+                                         ^
+                                         source-code-protobuf-whitespace
+                                          ^
+                                          source-code-protobuf-literal-number-integer
+                                           ^
+                                           source-code-protobuf-punctuation
+  oneof payload {
+^^
+source-code-protobuf-whitespace
+  ^^^^^
+  source-code-protobuf-keyword-declaration-oneof
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^
+        source-code-protobuf-identifier-property
+               ^
+               source-code-protobuf-whitespace
+                ^
+                source-code-protobuf-punctuation
+    string message = 2; // Sent by a user.
+^^^^
+source-code-protobuf-whitespace
+    ^^^^^^
+    source-code-protobuf-identifier-type-built-in
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^^
+           source-code-protobuf-identifier-property
+                  ^
+                  source-code-protobuf-whitespace
+                   ^
+                   source-code-protobuf-keyword-operator
+                    ^
+                    source-code-protobuf-whitespace
+                     ^
+                     source-code-protobuf-literal-number-integer
+                      ^
+                      source-code-protobuf-punctuation
+                       ^
+                       source-code-protobuf-whitespace
+                        ^^^^^^^^^^^^^^^^^^
+                        source-code-protobuf-comment-line
+    bytes attachment = 3;
+^^^^
+source-code-protobuf-whitespace
+    ^^^^^
+    source-code-protobuf-identifier-type-built-in
+         ^
+         source-code-protobuf-whitespace
+          ^^^^^^^^^^
+          source-code-protobuf-identifier-property
+                    ^
+                    source-code-protobuf-whitespace
+                     ^
+                     source-code-protobuf-keyword-operator
+                      ^
+                      source-code-protobuf-whitespace
+                       ^
+                       source-code-protobuf-literal-number-integer
+                        ^
+                        source-code-protobuf-punctuation
+  }
+^^
+source-code-protobuf-whitespace
+  ^
+  source-code-protobuf-punctuation
+  reserved 4, 6 to 9;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-declaration-reserved
+          ^
+          source-code-protobuf-whitespace
+           ^
+           source-code-protobuf-literal-number-integer
+            ^
+            source-code-protobuf-punctuation-separator
+             ^
+             source-code-protobuf-whitespace
+              ^
+              source-code-protobuf-literal-number-integer
+               ^
+               source-code-protobuf-whitespace
+                ^^
+                source-code-protobuf-keyword-to
+                  ^
+                  source-code-protobuf-whitespace
+                   ^
+                   source-code-protobuf-literal-number-integer
+                    ^
+                    source-code-protobuf-punctuation
+  reserved "sender";
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-declaration-reserved
+          ^
+          source-code-protobuf-whitespace
+           ^
+           source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+            ^^^^^^
+            source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                  ^
+                  source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                   ^
+                   source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation
+
+service Chat {
+^^^^^^^
+source-code-protobuf-keyword-declaration-service
+       ^
+       source-code-protobuf-whitespace
+        ^^^^
+        source-code-protobuf-identifier-type
+            ^
+            source-code-protobuf-whitespace
+             ^
+             source-code-protobuf-punctuation
+  rpc Watch(WatchRequest) returns (stream Event);
+^^
+source-code-protobuf-whitespace
+  ^^^
+  source-code-protobuf-keyword-declaration-rpc
+     ^
+     source-code-protobuf-whitespace
+      ^^^^^
+      source-code-protobuf-identifier-function
+           ^
+           source-code-protobuf-punctuation
+            ^^^^^^^^^^^^
+            source-code-protobuf-identifier-type
+                        ^
+                        source-code-protobuf-punctuation
+                         ^
+                         source-code-protobuf-whitespace
+                          ^^^^^^^
+                          source-code-protobuf-keyword-returns
+                                 ^
+                                 source-code-protobuf-whitespace
+                                  ^
+                                  source-code-protobuf-punctuation
+                                   ^^^^^^
+                                   source-code-protobuf-keyword-modifier-stream
+                                         ^
+                                         source-code-protobuf-whitespace
+                                          ^^^^^
+                                          source-code-protobuf-identifier-type
+                                               ^
+                                               source-code-protobuf-punctuation
+                                                ^
+                                                source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation

@@ -1,0 +1,16 @@
+syntax = "proto2";
+package archive.v1;
+
+message FileHeader {
+  required string name = 1;
+  optional uint32 mode = 2 [default = 0644];
+  optional fixed32 flags = 3 [default = 0x10];
+  optional bytes magic = 4 [default = '\x1f\213'];
+  repeated sint64 offsets = 5 [packed = true];
+  optional int64 size = 6 [default = -1];
+  extensions 100 to max;
+}
+
+extend FileHeader {
+  optional string owner = 100 [default = "root"];
+}

@@ -1,0 +1,346 @@
+syntax = "proto2";
+^^^^^^
+source-code-protobuf-keyword-declaration-syntax
+      ^
+      source-code-protobuf-whitespace
+       ^
+       source-code-protobuf-keyword-operator
+        ^
+        source-code-protobuf-whitespace
+         ^
+         source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^^
+          source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                ^
+                source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                 ^
+                 source-code-protobuf-punctuation
+package archive.v1;
+^^^^^^^
+source-code-protobuf-keyword-declaration-package
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^
+        source-code-protobuf-identifier
+               ^
+               source-code-protobuf-punctuation-accessor
+                ^^
+                source-code-protobuf-identifier
+                  ^
+                  source-code-protobuf-punctuation
+
+message FileHeader {
+^^^^^^^
+source-code-protobuf-keyword-declaration-message
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^^^^
+        source-code-protobuf-identifier-type
+                  ^
+                  source-code-protobuf-whitespace
+                   ^
+                   source-code-protobuf-punctuation
+  required string name = 1;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-required
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^
+           source-code-protobuf-identifier-type-built-in
+                 ^
+                 source-code-protobuf-whitespace
+                  ^^^^
+                  source-code-protobuf-identifier-property
+                      ^
+                      source-code-protobuf-whitespace
+                       ^
+                       source-code-protobuf-keyword-operator
+                        ^
+                        source-code-protobuf-whitespace
+                         ^
+                         source-code-protobuf-literal-number-integer
+                          ^
+                          source-code-protobuf-punctuation
+  optional uint32 mode = 2 [default = 0644];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-optional
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^
+           source-code-protobuf-identifier-type-built-in
+                 ^
+                 source-code-protobuf-whitespace
+                  ^^^^
+                  source-code-protobuf-identifier-property
+                      ^
+                      source-code-protobuf-whitespace
+                       ^
+                       source-code-protobuf-keyword-operator
+                        ^
+                        source-code-protobuf-whitespace
+                         ^
+                         source-code-protobuf-literal-number-integer
+                          ^
+                          source-code-protobuf-whitespace
+                           ^
+                           source-code-protobuf-punctuation
+                            ^^^^^^^
+                            source-code-protobuf-identifier-property
+                                   ^
+                                   source-code-protobuf-whitespace
+                                    ^
+                                    source-code-protobuf-keyword-operator
+                                     ^
+                                     source-code-protobuf-whitespace
+                                      ^^^^
+                                      source-code-protobuf-literal-number-integer
+                                          ^
+                                          source-code-protobuf-punctuation
+                                           ^
+                                           source-code-protobuf-punctuation
+  optional fixed32 flags = 3 [default = 0x10];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-optional
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^^
+           source-code-protobuf-identifier-type-built-in
+                  ^
+                  source-code-protobuf-whitespace
+                   ^^^^^
+                   source-code-protobuf-identifier-property
+                        ^
+                        source-code-protobuf-whitespace
+                         ^
+                         source-code-protobuf-keyword-operator
+                          ^
+                          source-code-protobuf-whitespace
+                           ^
+                           source-code-protobuf-literal-number-integer
+                            ^
+                            source-code-protobuf-whitespace
+                             ^
+                             source-code-protobuf-punctuation
+                              ^^^^^^^
+                              source-code-protobuf-identifier-property
+                                     ^
+                                     source-code-protobuf-whitespace
+                                      ^
+                                      source-code-protobuf-keyword-operator
+                                       ^
+                                       source-code-protobuf-whitespace
+                                        ^^^^
+                                        source-code-protobuf-literal-number-integer
+                                            ^
+                                            source-code-protobuf-punctuation
+                                             ^
+                                             source-code-protobuf-punctuation
+  optional bytes magic = 4 [default = '\x1f\213'];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-optional
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^
+           source-code-protobuf-identifier-type-built-in
+                ^
+                source-code-protobuf-whitespace
+                 ^^^^^
+                 source-code-protobuf-identifier-property
+                      ^
+                      source-code-protobuf-whitespace
+                       ^
+                       source-code-protobuf-keyword-operator
+                        ^
+                        source-code-protobuf-whitespace
+                         ^
+                         source-code-protobuf-literal-number-integer
+                          ^
+                          source-code-protobuf-whitespace
+                           ^
+                           source-code-protobuf-punctuation
+                            ^^^^^^^
+                            source-code-protobuf-identifier-property
+                                   ^
+                                   source-code-protobuf-whitespace
+                                    ^
+                                    source-code-protobuf-keyword-operator
+                                     ^
+                                     source-code-protobuf-whitespace
+                                      ^
+                                      source-code-protobuf-literal-string-quoted-single-literal-string-quoted-single-begin
+                                       ^^^^
+                                       source-code-protobuf-literal-string-quoted-single-literal-string-escape
+                                           ^^^^
+                                           source-code-protobuf-literal-string-quoted-single-literal-string-escape
+                                               ^
+                                               source-code-protobuf-literal-string-quoted-single-literal-string-quoted-single-end
+                                                ^
+                                                source-code-protobuf-punctuation
+                                                 ^
+                                                 source-code-protobuf-punctuation
+  repeated sint64 offsets = 5 [packed = true];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-repeated
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^
+           source-code-protobuf-identifier-type-built-in
+                 ^
+                 source-code-protobuf-whitespace
+                  ^^^^^^^
+                  source-code-protobuf-identifier-property
+                         ^
+                         source-code-protobuf-whitespace
+                          ^
+                          source-code-protobuf-keyword-operator
+                           ^
+                           source-code-protobuf-whitespace
+                            ^
+                            source-code-protobuf-literal-number-integer
+                             ^
+                             source-code-protobuf-whitespace
+                              ^
+                              source-code-protobuf-punctuation
+                               ^^^^^^
+                               source-code-protobuf-identifier-property
+                                     ^
+                                     source-code-protobuf-whitespace
+                                      ^
+                                      source-code-protobuf-keyword-operator
+                                       ^
+                                       source-code-protobuf-whitespace
+                                        ^^^^
+                                        source-code-protobuf-literal-boolean-true
+                                            ^
+                                            source-code-protobuf-punctuation
+                                             ^
+                                             source-code-protobuf-punctuation
+  optional int64 size = 6 [default = -1];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-optional
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^
+           source-code-protobuf-identifier-type-built-in
+                ^
+                source-code-protobuf-whitespace
+                 ^^^^
+                 source-code-protobuf-identifier-property
+                     ^
+                     source-code-protobuf-whitespace
+                      ^
+                      source-code-protobuf-keyword-operator
+                       ^
+                       source-code-protobuf-whitespace
+                        ^
+                        source-code-protobuf-literal-number-integer
+                         ^
+                         source-code-protobuf-whitespace
+                          ^
+                          source-code-protobuf-punctuation
+                           ^^^^^^^
+                           source-code-protobuf-identifier-property
+                                  ^
+                                  source-code-protobuf-whitespace
+                                   ^
+                                   source-code-protobuf-keyword-operator
+                                    ^
+                                    source-code-protobuf-whitespace
+                                     ^^
+                                     source-code-protobuf-literal-number-integer
+                                       ^
+                                       source-code-protobuf-punctuation
+                                        ^
+                                        source-code-protobuf-punctuation
+  extensions 100 to max;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^^^
+  source-code-protobuf-keyword-declaration-extensions
+            ^
+            source-code-protobuf-whitespace
+             ^^^
+             source-code-protobuf-literal-number-integer
+                ^
+                source-code-protobuf-whitespace
+                 ^^
+                 source-code-protobuf-keyword-to
+                   ^
+                   source-code-protobuf-whitespace
+                    ^^^
+                    source-code-protobuf-keyword-max
+                       ^
+                       source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation
+
+extend FileHeader {
+^^^^^^
+source-code-protobuf-keyword-declaration-extend
+      ^
+      source-code-protobuf-whitespace
+       ^^^^^^^^^^
+       source-code-protobuf-identifier-type
+                 ^
+                 source-code-protobuf-whitespace
+                  ^
+                  source-code-protobuf-punctuation
+  optional string owner = 100 [default = "root"];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-optional
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^
+           source-code-protobuf-identifier-type-built-in
+                 ^
+                 source-code-protobuf-whitespace
+                  ^^^^^
+                  source-code-protobuf-identifier-property
+                       ^
+                       source-code-protobuf-whitespace
+                        ^
+                        source-code-protobuf-keyword-operator
+                         ^
+                         source-code-protobuf-whitespace
+                          ^^^
+                          source-code-protobuf-literal-number-integer
+                             ^
+                             source-code-protobuf-whitespace
+                              ^
+                              source-code-protobuf-punctuation
+                               ^^^^^^^
+                               source-code-protobuf-identifier-property
+                                      ^
+                                      source-code-protobuf-whitespace
+                                       ^
+                                       source-code-protobuf-keyword-operator
+                                        ^
+                                        source-code-protobuf-whitespace
+                                         ^
+                                         source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+                                          ^^^^
+                                          source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                                              ^
+                                              source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                                               ^
+                                               source-code-protobuf-punctuation
+                                                ^
+                                                source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation

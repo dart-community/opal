@@ -1,3 +1,7 @@
+## 0.4.1-wip
+
+- Add support for Protocol Buffers (`protobuf`, `proto`).
+
 ## 0.4.0
 
 - Require Dart 3.12 or later.

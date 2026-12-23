@@ -74,6 +74,7 @@ the specified default and alternative IDs:
 - Markdown (`markdown`, `md`)
 - Mermaid (`mermaid`, `mmd`)
 - Objective-C (`objective-c`, `objectivec`, `obj-c`, `objc`)
+- Protocol Buffers (`protobuf`, `proto`; excluding `textproto`)
 - Python (`python`, `py`)
 - Ruby (`ruby`, `rb`)
 - Rust (`rust`, `rs`)

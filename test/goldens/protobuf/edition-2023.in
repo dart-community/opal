@@ -1,0 +1,15 @@
+edition = "2023";
+package sensors.v1;
+
+option features.repeated_field_encoding = EXPANDED;
+
+/* Calibration values use degrees Celsius.
+   A missing reading has no numeric value. */
+message Readings {
+  reserved raw_unit, old_scale;
+  string unit = 1 [default = "\u00B0C"];
+  double offset = 2 [default = -1.25e-3];
+  float step = 3 [default = .5];
+  float missing = 4 [default = nan];
+  repeated sint32 samples = 5 [features.repeated_field_encoding = PACKED];
+}

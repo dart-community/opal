@@ -1,0 +1,16 @@
+edition = "2024";
+package support.v1;
+
+import option "audit/options.proto";
+
+local enum Priority {
+  PRIORITY_UNSPECIFIED = 0;
+  PRIORITY_URGENT = 1;
+}
+
+export message Ticket {
+  option (audit.policy).enabled = true;
+
+  string subject = 1 [(audit.redact) = false];
+  Priority priority = 2 [default = PRIORITY_UNSPECIFIED];
+}

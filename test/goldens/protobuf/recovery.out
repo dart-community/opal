@@ -1,0 +1,223 @@
+option java_package = "com.example.draft\
+^^^^^^
+source-code-protobuf-keyword-declaration-option
+      ^
+      source-code-protobuf-whitespace
+       ^^^^^^^^^^^^
+       source-code-protobuf-identifier-property
+                   ^
+                   source-code-protobuf-whitespace
+                    ^
+                    source-code-protobuf-keyword-operator
+                     ^
+                     source-code-protobuf-whitespace
+                      ^
+                      source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+                       ^^^^^^^^^^^^^^^^^
+                       source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                                        ^
+                                        source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+message Draft {
+^^^^^^^
+source-code-protobuf-keyword-declaration-message
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^
+        source-code-protobuf-identifier-type
+             ^
+             source-code-protobuf-whitespace
+              ^
+              source-code-protobuf-punctuation
+  string title = 1 [json_name = 'displayTitle
+^^
+source-code-protobuf-whitespace
+  ^^^^^^
+  source-code-protobuf-identifier-type-built-in
+        ^
+        source-code-protobuf-whitespace
+         ^^^^^
+         source-code-protobuf-identifier-property
+              ^
+              source-code-protobuf-whitespace
+               ^
+               source-code-protobuf-keyword-operator
+                ^
+                source-code-protobuf-whitespace
+                 ^
+                 source-code-protobuf-literal-number-integer
+                  ^
+                  source-code-protobuf-whitespace
+                   ^
+                   source-code-protobuf-punctuation
+                    ^^^^^^^^^
+                    source-code-protobuf-identifier-property
+                             ^
+                             source-code-protobuf-whitespace
+                              ^
+                              source-code-protobuf-keyword-operator
+                               ^
+                               source-code-protobuf-whitespace
+                                ^
+                                source-code-protobuf-literal-string-quoted-single-literal-string-quoted-single-begin
+                                 ^^^^^^^^^^^^
+                                 source-code-protobuf-literal-string-quoted-single-literal-string-unquoted
+  int32 edition = 2;
+^^
+source-code-protobuf-whitespace
+  ^^^^^
+  source-code-protobuf-identifier-type-built-in
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^
+        source-code-protobuf-identifier-property
+               ^
+               source-code-protobuf-whitespace
+                ^
+                source-code-protobuf-keyword-operator
+                 ^
+                 source-code-protobuf-whitespace
+                  ^
+                  source-code-protobuf-literal-number-integer
+                   ^
+                   source-code-protobuf-punctuation
+  map<string, Item
+^^
+source-code-protobuf-whitespace
+  ^^^
+  source-code-protobuf-identifier-type-built-in
+     ^
+     source-code-protobuf-punctuation
+      ^^^^^^
+      source-code-protobuf-identifier-type-built-in
+            ^
+            source-code-protobuf-punctuation-separator
+             ^
+             source-code-protobuf-whitespace
+              ^^^^
+              source-code-protobuf-identifier-type
+  repeated Item items = 3 [deprecated =
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-repeated
+          ^
+          source-code-protobuf-whitespace
+           ^^^^
+           source-code-protobuf-identifier-type
+               ^
+               source-code-protobuf-whitespace
+                ^^^^^
+                source-code-protobuf-identifier-property
+                     ^
+                     source-code-protobuf-whitespace
+                      ^
+                      source-code-protobuf-keyword-operator
+                       ^
+                       source-code-protobuf-whitespace
+                        ^
+                        source-code-protobuf-literal-number-integer
+                         ^
+                         source-code-protobuf-whitespace
+                          ^
+                          source-code-protobuf-punctuation
+                           ^^^^^^^^^^
+                           source-code-protobuf-identifier-property
+                                     ^
+                                     source-code-protobuf-whitespace
+                                      ^
+                                      source-code-protobuf-keyword-operator
+  bool archived = 4;
+^^
+source-code-protobuf-whitespace
+  ^^^^
+  source-code-protobuf-identifier-type-built-in
+      ^
+      source-code-protobuf-whitespace
+       ^^^^^^^^
+       source-code-protobuf-identifier-property
+               ^
+               source-code-protobuf-whitespace
+                ^
+                source-code-protobuf-keyword-operator
+                 ^
+                 source-code-protobuf-whitespace
+                  ^
+                  source-code-protobuf-literal-number-integer
+                   ^
+                   source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation
+
+service Editor {
+^^^^^^^
+source-code-protobuf-keyword-declaration-service
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^
+        source-code-protobuf-identifier-type
+              ^
+              source-code-protobuf-whitespace
+               ^
+               source-code-protobuf-punctuation
+  rpc Save(Draft) returns (
+^^
+source-code-protobuf-whitespace
+  ^^^
+  source-code-protobuf-keyword-declaration-rpc
+     ^
+     source-code-protobuf-whitespace
+      ^^^^
+      source-code-protobuf-identifier-function
+          ^
+          source-code-protobuf-punctuation
+           ^^^^^
+           source-code-protobuf-identifier-type
+                ^
+                source-code-protobuf-punctuation
+                 ^
+                 source-code-protobuf-whitespace
+                  ^^^^^^^
+                  source-code-protobuf-keyword-returns
+                         ^
+                         source-code-protobuf-whitespace
+                          ^
+                          source-code-protobuf-punctuation
+  rpc Load(Key) returns (Draft);
+^^
+source-code-protobuf-whitespace
+  ^^^
+  source-code-protobuf-keyword-declaration-rpc
+     ^
+     source-code-protobuf-whitespace
+      ^^^^
+      source-code-protobuf-identifier-function
+          ^
+          source-code-protobuf-punctuation
+           ^^^
+           source-code-protobuf-identifier-type
+              ^
+              source-code-protobuf-punctuation
+               ^
+               source-code-protobuf-whitespace
+                ^^^^^^^
+                source-code-protobuf-keyword-returns
+                       ^
+                       source-code-protobuf-whitespace
+                        ^
+                        source-code-protobuf-punctuation
+                         ^^^^^
+                         source-code-protobuf-identifier-type
+                              ^
+                              source-code-protobuf-punctuation
+                               ^
+                               source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation
+
+/* Notes for the next revision
+^^
+source-code-protobuf-comment-block-comment-block-begin
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-protobuf-comment-block-comment-block-content

@@ -1,0 +1,283 @@
+edition = "2023";
+^^^^^^^
+source-code-protobuf-keyword-declaration-edition
+       ^
+       source-code-protobuf-whitespace
+        ^
+        source-code-protobuf-keyword-operator
+         ^
+         source-code-protobuf-whitespace
+          ^
+          source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^^
+           source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+               ^
+               source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                ^
+                source-code-protobuf-punctuation
+package sensors.v1;
+^^^^^^^
+source-code-protobuf-keyword-declaration-package
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^
+        source-code-protobuf-identifier
+               ^
+               source-code-protobuf-punctuation-accessor
+                ^^
+                source-code-protobuf-identifier
+                  ^
+                  source-code-protobuf-punctuation
+
+option features.repeated_field_encoding = EXPANDED;
+^^^^^^
+source-code-protobuf-keyword-declaration-option
+      ^
+      source-code-protobuf-whitespace
+       ^^^^^^^^
+       source-code-protobuf-identifier
+               ^
+               source-code-protobuf-punctuation-accessor
+                ^^^^^^^^^^^^^^^^^^^^^^^
+                source-code-protobuf-identifier-property
+                                       ^
+                                       source-code-protobuf-whitespace
+                                        ^
+                                        source-code-protobuf-keyword-operator
+                                         ^
+                                         source-code-protobuf-whitespace
+                                          ^^^^^^^^
+                                          source-code-protobuf-identifier-special-constant
+                                                  ^
+                                                  source-code-protobuf-punctuation
+
+/* Calibration values use degrees Celsius.
+^^
+source-code-protobuf-comment-block-comment-block-begin
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-protobuf-comment-block-comment-block-content
+   A missing reading has no numeric value. */
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-protobuf-comment-block-comment-block-content
+                                           ^^
+                                           source-code-protobuf-comment-block-comment-block-end
+message Readings {
+^^^^^^^
+source-code-protobuf-keyword-declaration-message
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^^
+        source-code-protobuf-identifier-type
+                ^
+                source-code-protobuf-whitespace
+                 ^
+                 source-code-protobuf-punctuation
+  reserved raw_unit, old_scale;
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-declaration-reserved
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^^^
+           source-code-protobuf-identifier
+                   ^
+                   source-code-protobuf-punctuation-separator
+                    ^
+                    source-code-protobuf-whitespace
+                     ^^^^^^^^^
+                     source-code-protobuf-identifier
+                              ^
+                              source-code-protobuf-punctuation
+  string unit = 1 [default = "\u00B0C"];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^
+  source-code-protobuf-identifier-type-built-in
+        ^
+        source-code-protobuf-whitespace
+         ^^^^
+         source-code-protobuf-identifier-property
+             ^
+             source-code-protobuf-whitespace
+              ^
+              source-code-protobuf-keyword-operator
+               ^
+               source-code-protobuf-whitespace
+                ^
+                source-code-protobuf-literal-number-integer
+                 ^
+                 source-code-protobuf-whitespace
+                  ^
+                  source-code-protobuf-punctuation
+                   ^^^^^^^
+                   source-code-protobuf-identifier-property
+                          ^
+                          source-code-protobuf-whitespace
+                           ^
+                           source-code-protobuf-keyword-operator
+                            ^
+                            source-code-protobuf-whitespace
+                             ^
+                             source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-begin
+                              ^^^^^^
+                              source-code-protobuf-literal-string-quoted-double-literal-string-escape
+                                    ^
+                                    source-code-protobuf-literal-string-quoted-double-literal-string-unquoted
+                                     ^
+                                     source-code-protobuf-literal-string-quoted-double-literal-string-quoted-double-end
+                                      ^
+                                      source-code-protobuf-punctuation
+                                       ^
+                                       source-code-protobuf-punctuation
+  double offset = 2 [default = -1.25e-3];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^
+  source-code-protobuf-identifier-type-built-in
+        ^
+        source-code-protobuf-whitespace
+         ^^^^^^
+         source-code-protobuf-identifier-property
+               ^
+               source-code-protobuf-whitespace
+                ^
+                source-code-protobuf-keyword-operator
+                 ^
+                 source-code-protobuf-whitespace
+                  ^
+                  source-code-protobuf-literal-number-integer
+                   ^
+                   source-code-protobuf-whitespace
+                    ^
+                    source-code-protobuf-punctuation
+                     ^^^^^^^
+                     source-code-protobuf-identifier-property
+                            ^
+                            source-code-protobuf-whitespace
+                             ^
+                             source-code-protobuf-keyword-operator
+                              ^
+                              source-code-protobuf-whitespace
+                               ^^^^^^^^
+                               source-code-protobuf-literal-number-float
+                                       ^
+                                       source-code-protobuf-punctuation
+                                        ^
+                                        source-code-protobuf-punctuation
+  float step = 3 [default = .5];
+^^
+source-code-protobuf-whitespace
+  ^^^^^
+  source-code-protobuf-identifier-type-built-in
+       ^
+       source-code-protobuf-whitespace
+        ^^^^
+        source-code-protobuf-identifier-property
+            ^
+            source-code-protobuf-whitespace
+             ^
+             source-code-protobuf-keyword-operator
+              ^
+              source-code-protobuf-whitespace
+               ^
+               source-code-protobuf-literal-number-integer
+                ^
+                source-code-protobuf-whitespace
+                 ^
+                 source-code-protobuf-punctuation
+                  ^^^^^^^
+                  source-code-protobuf-identifier-property
+                         ^
+                         source-code-protobuf-whitespace
+                          ^
+                          source-code-protobuf-keyword-operator
+                           ^
+                           source-code-protobuf-whitespace
+                            ^^
+                            source-code-protobuf-literal-number-float
+                              ^
+                              source-code-protobuf-punctuation
+                               ^
+                               source-code-protobuf-punctuation
+  float missing = 4 [default = nan];
+^^
+source-code-protobuf-whitespace
+  ^^^^^
+  source-code-protobuf-identifier-type-built-in
+       ^
+       source-code-protobuf-whitespace
+        ^^^^^^^
+        source-code-protobuf-identifier-property
+               ^
+               source-code-protobuf-whitespace
+                ^
+                source-code-protobuf-keyword-operator
+                 ^
+                 source-code-protobuf-whitespace
+                  ^
+                  source-code-protobuf-literal-number-integer
+                   ^
+                   source-code-protobuf-whitespace
+                    ^
+                    source-code-protobuf-punctuation
+                     ^^^^^^^
+                     source-code-protobuf-identifier-property
+                            ^
+                            source-code-protobuf-whitespace
+                             ^
+                             source-code-protobuf-keyword-operator
+                              ^
+                              source-code-protobuf-whitespace
+                               ^^^
+                               source-code-protobuf-literal-number-float
+                                  ^
+                                  source-code-protobuf-punctuation
+                                   ^
+                                   source-code-protobuf-punctuation
+  repeated sint32 samples = 5 [features.repeated_field_encoding = PACKED];
+^^
+source-code-protobuf-whitespace
+  ^^^^^^^^
+  source-code-protobuf-keyword-modifier-repeated
+          ^
+          source-code-protobuf-whitespace
+           ^^^^^^
+           source-code-protobuf-identifier-type-built-in
+                 ^
+                 source-code-protobuf-whitespace
+                  ^^^^^^^
+                  source-code-protobuf-identifier-property
+                         ^
+                         source-code-protobuf-whitespace
+                          ^
+                          source-code-protobuf-keyword-operator
+                           ^
+                           source-code-protobuf-whitespace
+                            ^
+                            source-code-protobuf-literal-number-integer
+                             ^
+                             source-code-protobuf-whitespace
+                              ^
+                              source-code-protobuf-punctuation
+                               ^^^^^^^^
+                               source-code-protobuf-identifier
+                                       ^
+                                       source-code-protobuf-punctuation-accessor
+                                        ^^^^^^^^^^^^^^^^^^^^^^^
+                                        source-code-protobuf-identifier-property
+                                                               ^
+                                                               source-code-protobuf-whitespace
+                                                                ^
+                                                                source-code-protobuf-keyword-operator
+                                                                 ^
+                                                                 source-code-protobuf-whitespace
+                                                                  ^^^^^^
+                                                                  source-code-protobuf-identifier-special-constant
+                                                                        ^
+                                                                        source-code-protobuf-punctuation
+                                                                         ^
+                                                                         source-code-protobuf-punctuation
+}
+^
+source-code-protobuf-punctuation

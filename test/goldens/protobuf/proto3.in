@@ -1,0 +1,24 @@
+syntax = "proto3";
+package chat.v1;
+
+import "google/protobuf/timestamp.proto";
+option java_package = "com.example.chat.v1";
+
+message WatchRequest {
+  optional string channel = 1;
+  map<string, string> filters = 2;
+}
+
+message Event {
+  .google.protobuf.Timestamp created_at = 1;
+  oneof payload {
+    string message = 2; // Sent by a user.
+    bytes attachment = 3;
+  }
+  reserved 4, 6 to 9;
+  reserved "sender";
+}
+
+service Chat {
+  rpc Watch(WatchRequest) returns (stream Event);
+}

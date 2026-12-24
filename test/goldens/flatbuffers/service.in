@@ -1,0 +1,19 @@
+include "catalog.fbs";
+
+namespace Media.Search;
+
+table Filter {
+  query:string (id: 0, required);
+  limit:uint = 20 (id: 1);
+}
+
+table Results {
+  entries:[Media.Catalog.Entry];
+}
+
+rpc_service Search {
+  Find(Filter):Results;
+  Suggest(Filter)
+    :Results;
+  /* Streams new entries */ Watch(Filter):Media.Catalog.Entry (streaming: "server");
+}

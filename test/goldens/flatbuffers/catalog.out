@@ -1,0 +1,401 @@
+include "common/author.fbs";
+^^^^^^^
+source-code-flatbuffers-keyword-declaration-include
+       ^
+       source-code-flatbuffers-whitespace
+        ^
+        source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^^^^^^^^^^^^^^
+         source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                          ^
+                          source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-end
+                           ^
+                           source-code-flatbuffers-punctuation
+
+namespace Media.Catalog;
+^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-namespace
+         ^
+         source-code-flatbuffers-whitespace
+          ^^^^^
+          source-code-flatbuffers-identifier
+               ^
+               source-code-flatbuffers-punctuation-accessor
+                ^^^^^^^
+                source-code-flatbuffers-identifier
+                       ^
+                       source-code-flatbuffers-punctuation
+
+enum Format : ubyte { Paperback = 0, Hardcover, Digital }
+^^^^
+source-code-flatbuffers-keyword-declaration-enum
+    ^
+    source-code-flatbuffers-whitespace
+     ^^^^^^
+     source-code-flatbuffers-identifier-type
+           ^
+           source-code-flatbuffers-whitespace
+            ^
+            source-code-flatbuffers-punctuation-separator
+             ^
+             source-code-flatbuffers-whitespace
+              ^^^^^
+              source-code-flatbuffers-identifier-type-built-in
+                   ^
+                   source-code-flatbuffers-whitespace
+                    ^
+                    source-code-flatbuffers-punctuation
+                     ^
+                     source-code-flatbuffers-whitespace
+                      ^^^^^^^^^
+                      source-code-flatbuffers-identifier-special-constant
+                               ^
+                               source-code-flatbuffers-whitespace
+                                ^
+                                source-code-flatbuffers-keyword-operator
+                                 ^
+                                 source-code-flatbuffers-whitespace
+                                  ^
+                                  source-code-flatbuffers-literal-number-integer
+                                   ^
+                                   source-code-flatbuffers-punctuation-separator
+                                    ^
+                                    source-code-flatbuffers-whitespace
+                                     ^^^^^^^^^
+                                     source-code-flatbuffers-identifier-special-constant
+                                              ^
+                                              source-code-flatbuffers-punctuation-separator
+                                               ^
+                                               source-code-flatbuffers-whitespace
+                                                ^^^^^^^
+                                                source-code-flatbuffers-identifier-special-constant
+                                                       ^
+                                                       source-code-flatbuffers-whitespace
+                                                        ^
+                                                        source-code-flatbuffers-punctuation
+
+/// A printed or digital edition.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-flatbuffers-comment-block-doc
+table Book {
+^^^^^
+source-code-flatbuffers-keyword-declaration-table
+     ^
+     source-code-flatbuffers-whitespace
+      ^^^^
+      source-code-flatbuffers-identifier-type
+          ^
+          source-code-flatbuffers-whitespace
+           ^
+           source-code-flatbuffers-punctuation
+  isbn:string (key);
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-property
+      ^
+      source-code-flatbuffers-punctuation-separator
+       ^^^^^^
+       source-code-flatbuffers-identifier-type-built-in
+             ^
+             source-code-flatbuffers-whitespace
+              ^
+              source-code-flatbuffers-punctuation
+               ^^^
+               source-code-flatbuffers-metadata-annotation
+                  ^
+                  source-code-flatbuffers-punctuation
+                   ^
+                   source-code-flatbuffers-punctuation
+  title:string (required);
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier-property
+       ^
+       source-code-flatbuffers-punctuation-separator
+        ^^^^^^
+        source-code-flatbuffers-identifier-type-built-in
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-punctuation
+                ^^^^^^^^
+                source-code-flatbuffers-metadata-annotation
+                        ^
+                        source-code-flatbuffers-punctuation
+                         ^
+                         source-code-flatbuffers-punctuation
+  authors:[Media.Common.Author];
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^
+  source-code-flatbuffers-identifier-property
+         ^
+         source-code-flatbuffers-punctuation-separator
+          ^
+          source-code-flatbuffers-punctuation
+           ^^^^^
+           source-code-flatbuffers-identifier
+                ^
+                source-code-flatbuffers-punctuation-accessor
+                 ^^^^^^
+                 source-code-flatbuffers-identifier
+                       ^
+                       source-code-flatbuffers-punctuation-accessor
+                        ^^^^^^
+                        source-code-flatbuffers-identifier-type
+                              ^
+                              source-code-flatbuffers-punctuation
+                               ^
+                               source-code-flatbuffers-punctuation
+  format:Format = Paperback;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^
+  source-code-flatbuffers-identifier-property
+        ^
+        source-code-flatbuffers-punctuation-separator
+         ^^^^^^
+         source-code-flatbuffers-identifier-type
+               ^
+               source-code-flatbuffers-whitespace
+                ^
+                source-code-flatbuffers-keyword-operator
+                 ^
+                 source-code-flatbuffers-whitespace
+                  ^^^^^^^^^
+                  source-code-flatbuffers-identifier-special-constant
+                           ^
+                           source-code-flatbuffers-punctuation
+  pages:uint16 = null;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier-property
+       ^
+       source-code-flatbuffers-punctuation-separator
+        ^^^^^^
+        source-code-flatbuffers-identifier-type-built-in
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-keyword-operator
+                ^
+                source-code-flatbuffers-whitespace
+                 ^^^^
+                 source-code-flatbuffers-literal-null
+                     ^
+                     source-code-flatbuffers-punctuation
+}
+^
+source-code-flatbuffers-punctuation
+
+table Recording {
+^^^^^
+source-code-flatbuffers-keyword-declaration-table
+     ^
+     source-code-flatbuffers-whitespace
+      ^^^^^^^^^
+      source-code-flatbuffers-identifier-type
+               ^
+               source-code-flatbuffers-whitespace
+                ^
+                source-code-flatbuffers-punctuation
+  duration_ms:ulong;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^^^^^
+  source-code-flatbuffers-identifier-property
+             ^
+             source-code-flatbuffers-punctuation-separator
+              ^^^^^
+              source-code-flatbuffers-identifier-type-built-in
+                   ^
+                   source-code-flatbuffers-punctuation
+}
+^
+source-code-flatbuffers-punctuation
+
+union Publication {
+^^^^^
+source-code-flatbuffers-keyword-declaration-union
+     ^
+     source-code-flatbuffers-whitespace
+      ^^^^^^^^^^^
+      source-code-flatbuffers-identifier-type
+                 ^
+                 source-code-flatbuffers-whitespace
+                  ^
+                  source-code-flatbuffers-punctuation
+  Book (deprecated),
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-type
+      ^
+      source-code-flatbuffers-whitespace
+       ^
+       source-code-flatbuffers-punctuation
+        ^^^^^^^^^^
+        source-code-flatbuffers-metadata-annotation
+                  ^
+                  source-code-flatbuffers-punctuation
+                   ^
+                   source-code-flatbuffers-punctuation-separator
+  Audio:Recording,
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier-property
+       ^
+       source-code-flatbuffers-punctuation-separator
+        ^^^^^^^^^
+        source-code-flatbuffers-identifier-type
+                 ^
+                 source-code-flatbuffers-punctuation-separator
+  Media.Common.Author
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier
+       ^
+       source-code-flatbuffers-punctuation-accessor
+        ^^^^^^
+        source-code-flatbuffers-identifier
+              ^
+              source-code-flatbuffers-punctuation-accessor
+               ^^^^^^
+               source-code-flatbuffers-identifier-type
+}
+^
+source-code-flatbuffers-punctuation
+
+table Entry {
+^^^^^
+source-code-flatbuffers-keyword-declaration-table
+     ^
+     source-code-flatbuffers-whitespace
+      ^^^^^
+      source-code-flatbuffers-identifier-type
+           ^
+           source-code-flatbuffers-whitespace
+            ^
+            source-code-flatbuffers-punctuation
+  item:Publication;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-property
+      ^
+      source-code-flatbuffers-punctuation-separator
+       ^^^^^^^^^^^
+       source-code-flatbuffers-identifier-type
+                  ^
+                  source-code-flatbuffers-punctuation
+  source:ulong (
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^
+  source-code-flatbuffers-identifier-property
+        ^
+        source-code-flatbuffers-punctuation-separator
+         ^^^^^
+         source-code-flatbuffers-identifier-type-built-in
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-punctuation
+    hash: "fnv1a_64",
+^^^^
+source-code-flatbuffers-whitespace
+    ^^^^
+    source-code-flatbuffers-metadata-annotation
+        ^
+        source-code-flatbuffers-punctuation-separator
+         ^
+         source-code-flatbuffers-whitespace
+          ^
+          source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^^^^^^
+           source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                   ^
+                   source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-end
+                    ^
+                    source-code-flatbuffers-punctuation-separator
+    cpp_type: "Source"
+^^^^
+source-code-flatbuffers-whitespace
+    ^^^^^^^^
+    source-code-flatbuffers-metadata-annotation
+            ^
+            source-code-flatbuffers-punctuation-separator
+             ^
+             source-code-flatbuffers-whitespace
+              ^
+              source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+               ^^^^^^
+               source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                     ^
+                     source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-end
+  );
+^^
+source-code-flatbuffers-whitespace
+  ^
+  source-code-flatbuffers-punctuation
+   ^
+   source-code-flatbuffers-punctuation
+  tags:[string];
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-property
+      ^
+      source-code-flatbuffers-punctuation-separator
+       ^
+       source-code-flatbuffers-punctuation
+        ^^^^^^
+        source-code-flatbuffers-identifier-type-built-in
+              ^
+              source-code-flatbuffers-punctuation
+               ^
+               source-code-flatbuffers-punctuation
+}
+^
+source-code-flatbuffers-punctuation
+
+root_type Entry;
+^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-root_type
+         ^
+         source-code-flatbuffers-whitespace
+          ^^^^^
+          source-code-flatbuffers-identifier-type
+               ^
+               source-code-flatbuffers-punctuation
+file_identifier "CATL";
+^^^^^^^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-file_identifier
+               ^
+               source-code-flatbuffers-whitespace
+                ^
+                source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+                 ^^^^
+                 source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                     ^
+                     source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-end
+                      ^
+                      source-code-flatbuffers-punctuation
+file_extension "catalog";
+^^^^^^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-file_extension
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+                ^^^^^^^
+                source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                       ^
+                       source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-end
+                        ^
+                        source-code-flatbuffers-punctuation

@@ -3,18 +3,32 @@ import 'package:meta/meta.dart';
 import '../matcher.dart';
 import '../tag.dart';
 
-/// Lexical patterns, tags, and matchers shared by the grammars for
-/// Protocol Buffers schemas and Protobuf Text Format.
+/// Lexical rules shared by schemas such as
+/// FlatBuffers schemas and Protocol Buffers schemas.
 @internal
-abstract final class ProtobufTokens {
-  /// A tag for names in all caps, which are conventionally enum values,
-  /// such as `UNAVAILABLE`.
+abstract final class SchemaTokens {
+  /// A tag for enum values, such as `UNAVAILABLE`.
   static const Tag constant = Tag('constant', parent: Tags.specialIdentifier);
 
   /// A single name, such as `user_id` or `SearchRequest`.
   ///
   /// A dotted name, such as `jobs.v1.Job`, is made up of several of these.
   static const String identifier = r'[a-zA-Z_]\w*';
+
+  /// The declaration [keyword] and the name that follows it.
+  ///
+  /// The name is tagged with [nameTag] regardless of its casing.
+  /// If it's missing or on the next line, the keyword matches alone.
+  static Matcher declaration(String keyword, Tag nameTag) {
+    final tag = Tag(keyword, parent: Tags.declarationKeyword);
+    return Matcher.options([
+      Matcher.capture(
+        '($keyword)(\\s+)($identifier)',
+        captures: [tag, Tags.whitespace, nameTag],
+      ),
+      Matcher.regex('$keyword\\b', tag: tag),
+    ]);
+  }
 
   /// A single hexadecimal digit of either case.
   static const String _hexDigit = r'[\da-fA-F]';
@@ -33,7 +47,7 @@ abstract final class ProtobufTokens {
   /// since each grammar has its own rules for them.
   static final Matcher numbers = Matcher.options([
     // Only Text Format allows an `f` suffix, such as in `1.5F` and `10f`,
-    // but it has no other meaning in a schema.
+    // but it has no other meaning in either schema language.
     Matcher.regex(
       '[+-]?(?:$_fraction(?:$_exponent)?|\\d+$_exponent)(?:[fF]\\b)?',
       tag: Tags.floatLiteral,
@@ -48,7 +62,8 @@ abstract final class ProtobufTokens {
     _string("'", Tags.singleQuoteString),
   ]);
 
-  /// An escape sequence in a string, such as `\n`, `\213`, `\x1F`, or `\u00B0`.
+  /// An escape sequence in a string,
+  /// such as `\n`, `\213`, `\x1F`, or `\u00B0`.
   ///
   /// Any character can follow the backslash,
   /// so an escaped quote doesn't end the string.
@@ -69,5 +84,22 @@ abstract final class ProtobufTokens {
       Matcher.regex('[^$quote\\\\]+|\\\\', tag: Tags.stringContent),
     ]),
     tag: tag,
+  );
+
+  /// A `/* ... */` comment ends at the first `*/` without nesting.
+  static final Matcher blockComment = Matcher.wrapped(
+    begin: Matcher.verbatim(
+      '/*',
+      tag: const Tag('begin', parent: Tags.blockComment),
+    ),
+    end: Matcher.verbatim(
+      '*/',
+      tag: const Tag('end', parent: Tags.blockComment),
+    ),
+    content: Matcher.regex(
+      r'(?:[^*]|\*(?!/))+',
+      tag: const Tag('content', parent: Tags.blockComment),
+    ),
+    tag: Tags.blockComment,
   );
 }

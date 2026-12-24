@@ -1,0 +1,29 @@
+namespace devices.v2;
+
+attribute "unit";
+attribute label;
+
+/* Each sample stores three axes
+   in the same order as the sensor. */
+struct Sample (force_align: 16) {
+  acceleration:[float:3];
+  time:uint32;
+}
+
+table Readings {
+  samples:[Sample];
+  offset:int16 = -12;
+  flags:uint8 = 0xFF;
+  scale:double = -1.25e-3;
+  step:float32 = .5;
+  tolerance:float64 = 1e-6;
+  resolution:float = 0x1.0p-8;
+  gain:double = 0x1p4;
+  bias:float = -0X.AP+2;
+  temperature:float = nan (unit: "\u00B0C", label: "Probe \"A\"");
+  minimum:double = -inf;
+  maximum:double = +infinity;
+  active:bool = true;
+  calibrated:bool = false; // Set after the first reading.
+  legacy:[ubyte] (deprecated);
+}

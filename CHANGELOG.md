@@ -4,6 +4,7 @@
 - Add support for Protobuf Text Format
   (`textproto`, `txtpb`, `pbtxt`, `textpb`).
 - Add support for FIDL (`fidl`).
+- Add support for FlatBuffers schemas (`flatbuffers`, `fbs`).
 
 ## 0.4.0
 

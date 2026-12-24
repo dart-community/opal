@@ -129,6 +129,14 @@ void main() {
         expect(BuiltInLanguages.all, contains(BuiltInLanguages.dockerfile));
       });
 
+      test('includes FlatBuffers schemas and fallback', () {
+        for (final name in ['flatbuffers', 'fbs', 'FlatBuffers', ' FBS ']) {
+          expect(registry[name], same(BuiltInLanguages.flatBuffers));
+        }
+        expect(BuiltInLanguages.flatBuffers.name, 'flatbuffers');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.flatBuffers));
+      });
+
       test('includes css language', () {
         expect(registry['css'], same(BuiltInLanguages.css));
         expect(registry['CSS'], same(BuiltInLanguages.css));

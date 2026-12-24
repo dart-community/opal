@@ -1,0 +1,228 @@
+include "common/types.fbs\
+^^^^^^^
+source-code-flatbuffers-keyword-declaration-include
+       ^
+       source-code-flatbuffers-whitespace
+        ^
+        source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^^^^^^^^^^^^^
+         source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                         ^
+                         source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+namespace drafts;
+^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-namespace
+         ^
+         source-code-flatbuffers-whitespace
+          ^^^^^^
+          source-code-flatbuffers-identifier
+                ^
+                source-code-flatbuffers-punctuation
+
+enum State:byte { Open, Closed
+^^^^
+source-code-flatbuffers-keyword-declaration-enum
+    ^
+    source-code-flatbuffers-whitespace
+     ^^^^^
+     source-code-flatbuffers-identifier-type
+          ^
+          source-code-flatbuffers-punctuation-separator
+           ^^^^
+           source-code-flatbuffers-identifier-type-built-in
+               ^
+               source-code-flatbuffers-whitespace
+                ^
+                source-code-flatbuffers-punctuation
+                 ^
+                 source-code-flatbuffers-whitespace
+                  ^^^^
+                  source-code-flatbuffers-identifier-special-constant
+                      ^
+                      source-code-flatbuffers-punctuation-separator
+                       ^
+                       source-code-flatbuffers-whitespace
+                        ^^^^^^
+                        source-code-flatbuffers-identifier-special-constant
+table Draft {
+^^^^^
+source-code-flatbuffers-keyword-declaration-table
+     ^
+     source-code-flatbuffers-whitespace
+      ^^^^^
+      source-code-flatbuffers-identifier-type
+           ^
+           source-code-flatbuffers-whitespace
+            ^
+            source-code-flatbuffers-punctuation
+  title:string (label: "Title
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier-property
+       ^
+       source-code-flatbuffers-punctuation-separator
+        ^^^^^^
+        source-code-flatbuffers-identifier-type-built-in
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-punctuation
+                ^^^^^
+                source-code-flatbuffers-metadata-annotation
+                     ^
+                     source-code-flatbuffers-punctuation-separator
+                      ^
+                      source-code-flatbuffers-whitespace
+                       ^
+                       source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+                        ^^^^^
+                        source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+  state:State = Open;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier-property
+       ^
+       source-code-flatbuffers-punctuation-separator
+        ^^^^^
+        source-code-flatbuffers-identifier-type
+             ^
+             source-code-flatbuffers-whitespace
+              ^
+              source-code-flatbuffers-keyword-operator
+               ^
+               source-code-flatbuffers-whitespace
+                ^^^^
+                source-code-flatbuffers-identifier-special-constant
+                    ^
+                    source-code-flatbuffers-punctuation
+  tags:[string
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-property
+      ^
+      source-code-flatbuffers-punctuation-separator
+       ^
+       source-code-flatbuffers-punctuation
+        ^^^^^^
+        source-code-flatbuffers-identifier-type-built-in
+  owner:string (required;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier-property
+       ^
+       source-code-flatbuffers-punctuation-separator
+        ^^^^^^
+        source-code-flatbuffers-identifier-type-built-in
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-punctuation
+                ^^^^^^^^
+                source-code-flatbuffers-metadata-annotation
+                        ^
+                        source-code-flatbuffers-punctuation
+  editor:string (required
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^
+  source-code-flatbuffers-identifier-property
+        ^
+        source-code-flatbuffers-punctuation-separator
+         ^^^^^^
+         source-code-flatbuffers-identifier-type-built-in
+               ^
+               source-code-flatbuffers-whitespace
+                ^
+                source-code-flatbuffers-punctuation
+                 ^^^^^^^^
+                 source-code-flatbuffers-metadata-annotation
+  reviewer:string (required,
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^^
+  source-code-flatbuffers-identifier-property
+          ^
+          source-code-flatbuffers-punctuation-separator
+           ^^^^^^
+           source-code-flatbuffers-identifier-type-built-in
+                 ^
+                 source-code-flatbuffers-whitespace
+                  ^
+                  source-code-flatbuffers-punctuation
+                   ^^^^^^^^
+                   source-code-flatbuffers-metadata-annotation
+                           ^
+                           source-code-flatbuffers-punctuation-separator
+  archived:bool = false;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^^
+  source-code-flatbuffers-identifier-property
+          ^
+          source-code-flatbuffers-punctuation-separator
+           ^^^^
+           source-code-flatbuffers-identifier-type-built-in
+               ^
+               source-code-flatbuffers-whitespace
+                ^
+                source-code-flatbuffers-keyword-operator
+                 ^
+                 source-code-flatbuffers-whitespace
+                  ^^^^^
+                  source-code-flatbuffers-literal-boolean-false
+                       ^
+                       source-code-flatbuffers-punctuation
+}
+^
+source-code-flatbuffers-punctuation
+
+rpc_service Editor {
+^^^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-rpc_service
+           ^
+           source-code-flatbuffers-whitespace
+            ^^^^^^
+            source-code-flatbuffers-identifier-type
+                  ^
+                  source-code-flatbuffers-whitespace
+                   ^
+                   source-code-flatbuffers-punctuation
+  Save(Draft
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-function
+      ^
+      source-code-flatbuffers-punctuation
+       ^^^^^
+       source-code-flatbuffers-identifier-type
+  Load(Key):Draft;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-function
+      ^
+      source-code-flatbuffers-punctuation
+       ^^^
+       source-code-flatbuffers-identifier-type
+          ^
+          source-code-flatbuffers-punctuation
+           ^
+           source-code-flatbuffers-punctuation-separator
+            ^^^^^
+            source-code-flatbuffers-identifier-type
+                 ^
+                 source-code-flatbuffers-punctuation
+}
+^
+source-code-flatbuffers-punctuation
+
+/* Notes for the next revision
+^^
+source-code-flatbuffers-comment-block-comment-block-begin
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-flatbuffers-comment-block-comment-block-content

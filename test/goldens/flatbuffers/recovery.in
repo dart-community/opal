@@ -1,0 +1,20 @@
+include "common/types.fbs\
+namespace drafts;
+
+enum State:byte { Open, Closed
+table Draft {
+  title:string (label: "Title
+  state:State = Open;
+  tags:[string
+  owner:string (required;
+  editor:string (required
+  reviewer:string (required,
+  archived:bool = false;
+}
+
+rpc_service Editor {
+  Save(Draft
+  Load(Key):Draft;
+}
+
+/* Notes for the next revision

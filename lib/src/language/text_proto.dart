@@ -2,7 +2,7 @@ import 'package:meta/meta.dart';
 
 import '../matcher.dart';
 import '../tag.dart';
-import 'protobuf_shared.dart';
+import 'schema_shared.dart';
 
 /// Lexical highlighting for Protobuf Text Format messages.
 ///
@@ -24,7 +24,7 @@ final class TextProtoGrammar extends MatcherGrammar {
   static const String _valueStart = r'\s*(?:\]\s*)?(?:[:{<]|\[(?!\s*\w))';
 
   /// Two or more names joined by dots, such as `jobs.retry_count`.
-  static const String _dottedName = '${ProtobufTokens.identifier}(?:\\.\\w+)+';
+  static const String _dottedName = '${SchemaTokens.identifier}(?:\\.\\w+)+';
 
   @override
   List<Matcher> get matchers => [
@@ -34,10 +34,10 @@ final class TextProtoGrammar extends MatcherGrammar {
     Matcher.regex(r'[:,;]', tag: Tags.separator),
     // Field names can also be literal names, such as `inf` or `true`.
     Matcher.regex(
-      '${ProtobufTokens.identifier}(?=$_valueStart)',
+      '${SchemaTokens.identifier}(?=$_valueStart)',
       tag: Tags.property,
     ),
-    ProtobufTokens.strings,
+    SchemaTokens.strings,
     Matcher.regex(r'#.*', tag: Tags.lineComment),
     // Only extension names and the type URLs of `Any` messages
     // join names with dots,
@@ -51,13 +51,13 @@ final class TextProtoGrammar extends MatcherGrammar {
       caseSensitive: false,
       tag: Tags.floatLiteral,
     ),
-    ProtobufTokens.numbers,
+    SchemaTokens.numbers,
     Matcher.regex(r'[+-]', tag: Tags.operator),
     // Unfinished or unusual extension names and type URLs
     // can leave these between ordinary names.
     Matcher.regex(r'[./]', tag: Tags.accessor),
     // Enum values conventionally use all caps.
-    Matcher.regex(r'[A-Z][A-Z0-9_]*\b', tag: ProtobufTokens.constant),
-    Matcher.regex(ProtobufTokens.identifier, tag: Tags.identifier),
+    Matcher.regex(r'[A-Z][A-Z0-9_]*\b', tag: SchemaTokens.constant),
+    Matcher.regex(SchemaTokens.identifier, tag: Tags.identifier),
   ];
 }

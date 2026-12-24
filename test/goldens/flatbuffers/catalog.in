@@ -1,0 +1,37 @@
+include "common/author.fbs";
+
+namespace Media.Catalog;
+
+enum Format : ubyte { Paperback = 0, Hardcover, Digital }
+
+/// A printed or digital edition.
+table Book {
+  isbn:string (key);
+  title:string (required);
+  authors:[Media.Common.Author];
+  format:Format = Paperback;
+  pages:uint16 = null;
+}
+
+table Recording {
+  duration_ms:ulong;
+}
+
+union Publication {
+  Book (deprecated),
+  Audio:Recording,
+  Media.Common.Author
+}
+
+table Entry {
+  item:Publication;
+  source:ulong (
+    hash: "fnv1a_64",
+    cpp_type: "Source"
+  );
+  tags:[string];
+}
+
+root_type Entry;
+file_identifier "CATL";
+file_extension "catalog";

@@ -1,0 +1,19 @@
+namespace storage.table.v1;
+
+attribute "help";
+
+enum Permission:uint (bit_flags) {
+  Read,
+  Write,
+  Admin (help: 'Grant or revoke access')
+}
+
+enum Subject:byte { table, string, group }
+
+table Grant {
+  table:string (key);
+  permissions:Permission;
+  subject:Subject = table;
+  fallback:Subject = string;
+  owner:string (help: "Use domain\\user\x20or email\nfor sign-in");
+}

@@ -2,7 +2,7 @@ import 'package:meta/meta.dart';
 
 import '../matcher.dart';
 import '../tag.dart';
-import 'protobuf_shared.dart';
+import 'schema_shared.dart';
 
 /// Lexical highlighting for Protocol Buffers schemas.
 /// The same rules apply to a whole file and a snippet without a header.
@@ -18,13 +18,13 @@ final class ProtobufGrammar extends MatcherGrammar {
     // Leave bare `inf` and `nan` to `_names` so
     // they can still be part of a dotted name.
     Matcher.regex(r'[+-](?:inf|nan)\b', tag: Tags.floatLiteral),
-    ProtobufTokens.numbers,
+    SchemaTokens.numbers,
     Matcher.regex(r'[=+-]', tag: Tags.operator),
     Matcher.verbatim('.', tag: Tags.accessor),
     _names,
     Matcher.regex(r'//.*', tag: Tags.lineComment),
-    _blockComment,
-    ProtobufTokens.strings,
+    SchemaTokens.blockComment,
+    SchemaTokens.strings,
   ];
 
   /// Keywords, types, and other names, with contextual uses tried first.
@@ -46,7 +46,7 @@ final class ProtobufGrammar extends MatcherGrammar {
     // Part of a dotted name can also be a keyword or a built-in type,
     // such as `service` in `envoy.service.auth`.
     Matcher.select(
-      '(?<!\\.)${ProtobufTokens.identifier}\\b(?!\\.)',
+      '(?<!\\.)${SchemaTokens.identifier}\\b(?!\\.)',
       (match) => _knownNames[match[0]] ?? _ordinaryName,
     ),
     _ordinaryName,
@@ -75,7 +75,7 @@ final class ProtobufGrammar extends MatcherGrammar {
       ('rpc', Tags.function),
       ('service', Tags.type),
     ])
-      keyword: _declaration(keyword, nameTag),
+      keyword: SchemaTokens.declaration(keyword, nameTag),
     ..._keywords([
       'extend',
       'extensions',
@@ -103,18 +103,6 @@ final class ProtobufGrammar extends MatcherGrammar {
     'false': Matcher.verbatim('false', tag: Tags.falseLiteral),
   };
 
-  /// The declaration determines the name's role regardless of its casing.
-  static Matcher _declaration(String keyword, Tag nameTag) {
-    final tag = Tag(keyword, parent: Tags.declarationKeyword);
-    return Matcher.options([
-      Matcher.capture(
-        '($keyword)(\\s+)(${ProtobufTokens.identifier})',
-        captures: [tag, Tags.whitespace, nameTag],
-      ),
-      Matcher.verbatim(keyword, tag: tag),
-    ]);
-  }
-
   /// Matchers for [words], each tagged with its own name under [parent].
   static Map<String, Matcher> _keywords(List<String> words, Tag parent) => {
     for (final word in words)
@@ -128,25 +116,8 @@ final class ProtobufGrammar extends MatcherGrammar {
     // an unfinished `message {` keeps its tag.
     Matcher.regex(r'[a-z_]\w*(?=\s*\{)', tag: Tags.property),
     // Enum values and feature settings conventionally use all caps.
-    Matcher.regex(r'[A-Z][A-Z0-9_]+\b', tag: ProtobufTokens.constant),
+    Matcher.regex(r'[A-Z][A-Z0-9_]+\b', tag: SchemaTokens.constant),
     Matcher.regex(r'[A-Z]\w*', tag: Tags.type),
-    Matcher.regex(ProtobufTokens.identifier, tag: Tags.identifier),
+    Matcher.regex(SchemaTokens.identifier, tag: Tags.identifier),
   ]);
-
-  /// A `/* ... */` comment, which ends at the first `*/` without nesting.
-  static final Matcher _blockComment = Matcher.wrapped(
-    begin: Matcher.verbatim(
-      '/*',
-      tag: const Tag('begin', parent: Tags.blockComment),
-    ),
-    end: Matcher.verbatim(
-      '*/',
-      tag: const Tag('end', parent: Tags.blockComment),
-    ),
-    content: Matcher.regex(
-      r'(?:[^*]|\*(?!/))+',
-      tag: const Tag('content', parent: Tags.blockComment),
-    ),
-    tag: Tags.blockComment,
-  );
 }

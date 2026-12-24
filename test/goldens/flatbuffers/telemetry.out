@@ -1,0 +1,451 @@
+namespace devices.v2;
+^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-namespace
+         ^
+         source-code-flatbuffers-whitespace
+          ^^^^^^^
+          source-code-flatbuffers-identifier
+                 ^
+                 source-code-flatbuffers-punctuation-accessor
+                  ^^
+                  source-code-flatbuffers-identifier
+                    ^
+                    source-code-flatbuffers-punctuation
+
+attribute "unit";
+^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-attribute
+         ^
+         source-code-flatbuffers-whitespace
+          ^
+          source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^^
+           source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+               ^
+               source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-end
+                ^
+                source-code-flatbuffers-punctuation
+attribute label;
+^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-attribute
+         ^
+         source-code-flatbuffers-whitespace
+          ^^^^^
+          source-code-flatbuffers-metadata-annotation
+               ^
+               source-code-flatbuffers-punctuation
+
+/* Each sample stores three axes
+^^
+source-code-flatbuffers-comment-block-comment-block-begin
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-flatbuffers-comment-block-comment-block-content
+   in the same order as the sensor. */
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-flatbuffers-comment-block-comment-block-content
+                                    ^^
+                                    source-code-flatbuffers-comment-block-comment-block-end
+struct Sample (force_align: 16) {
+^^^^^^
+source-code-flatbuffers-keyword-declaration-struct
+      ^
+      source-code-flatbuffers-whitespace
+       ^^^^^^
+       source-code-flatbuffers-identifier-type
+             ^
+             source-code-flatbuffers-whitespace
+              ^
+              source-code-flatbuffers-punctuation
+               ^^^^^^^^^^^
+               source-code-flatbuffers-metadata-annotation
+                          ^
+                          source-code-flatbuffers-punctuation-separator
+                           ^
+                           source-code-flatbuffers-whitespace
+                            ^^
+                            source-code-flatbuffers-literal-number-integer
+                              ^
+                              source-code-flatbuffers-punctuation
+                               ^
+                               source-code-flatbuffers-whitespace
+                                ^
+                                source-code-flatbuffers-punctuation
+  acceleration:[float:3];
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^^^^^^
+  source-code-flatbuffers-identifier-property
+              ^
+              source-code-flatbuffers-punctuation-separator
+               ^
+               source-code-flatbuffers-punctuation
+                ^^^^^
+                source-code-flatbuffers-identifier-type-built-in
+                     ^
+                     source-code-flatbuffers-punctuation-separator
+                      ^
+                      source-code-flatbuffers-literal-number-integer
+                       ^
+                       source-code-flatbuffers-punctuation
+                        ^
+                        source-code-flatbuffers-punctuation
+  time:uint32;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-property
+      ^
+      source-code-flatbuffers-punctuation-separator
+       ^^^^^^
+       source-code-flatbuffers-identifier-type-built-in
+             ^
+             source-code-flatbuffers-punctuation
+}
+^
+source-code-flatbuffers-punctuation
+
+table Readings {
+^^^^^
+source-code-flatbuffers-keyword-declaration-table
+     ^
+     source-code-flatbuffers-whitespace
+      ^^^^^^^^
+      source-code-flatbuffers-identifier-type
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-punctuation
+  samples:[Sample];
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^
+  source-code-flatbuffers-identifier-property
+         ^
+         source-code-flatbuffers-punctuation-separator
+          ^
+          source-code-flatbuffers-punctuation
+           ^^^^^^
+           source-code-flatbuffers-identifier-type
+                 ^
+                 source-code-flatbuffers-punctuation
+                  ^
+                  source-code-flatbuffers-punctuation
+  offset:int16 = -12;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^
+  source-code-flatbuffers-identifier-property
+        ^
+        source-code-flatbuffers-punctuation-separator
+         ^^^^^
+         source-code-flatbuffers-identifier-type-built-in
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-keyword-operator
+                ^
+                source-code-flatbuffers-whitespace
+                 ^^^
+                 source-code-flatbuffers-literal-number-integer
+                    ^
+                    source-code-flatbuffers-punctuation
+  flags:uint8 = 0xFF;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier-property
+       ^
+       source-code-flatbuffers-punctuation-separator
+        ^^^^^
+        source-code-flatbuffers-identifier-type-built-in
+             ^
+             source-code-flatbuffers-whitespace
+              ^
+              source-code-flatbuffers-keyword-operator
+               ^
+               source-code-flatbuffers-whitespace
+                ^^^^
+                source-code-flatbuffers-literal-number-integer
+                    ^
+                    source-code-flatbuffers-punctuation
+  scale:double = -1.25e-3;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier-property
+       ^
+       source-code-flatbuffers-punctuation-separator
+        ^^^^^^
+        source-code-flatbuffers-identifier-type-built-in
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-keyword-operator
+                ^
+                source-code-flatbuffers-whitespace
+                 ^^^^^^^^
+                 source-code-flatbuffers-literal-number-float
+                         ^
+                         source-code-flatbuffers-punctuation
+  step:float32 = .5;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-property
+      ^
+      source-code-flatbuffers-punctuation-separator
+       ^^^^^^^
+       source-code-flatbuffers-identifier-type-built-in
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-keyword-operator
+                ^
+                source-code-flatbuffers-whitespace
+                 ^^
+                 source-code-flatbuffers-literal-number-float
+                   ^
+                   source-code-flatbuffers-punctuation
+  tolerance:float64 = 1e-6;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^^^
+  source-code-flatbuffers-identifier-property
+           ^
+           source-code-flatbuffers-punctuation-separator
+            ^^^^^^^
+            source-code-flatbuffers-identifier-type-built-in
+                   ^
+                   source-code-flatbuffers-whitespace
+                    ^
+                    source-code-flatbuffers-keyword-operator
+                     ^
+                     source-code-flatbuffers-whitespace
+                      ^^^^
+                      source-code-flatbuffers-literal-number-float
+                          ^
+                          source-code-flatbuffers-punctuation
+  resolution:float = 0x1.0p-8;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^^^^
+  source-code-flatbuffers-identifier-property
+            ^
+            source-code-flatbuffers-punctuation-separator
+             ^^^^^
+             source-code-flatbuffers-identifier-type-built-in
+                  ^
+                  source-code-flatbuffers-whitespace
+                   ^
+                   source-code-flatbuffers-keyword-operator
+                    ^
+                    source-code-flatbuffers-whitespace
+                     ^^^^^^^^
+                     source-code-flatbuffers-literal-number-float
+                             ^
+                             source-code-flatbuffers-punctuation
+  gain:double = 0x1p4;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-property
+      ^
+      source-code-flatbuffers-punctuation-separator
+       ^^^^^^
+       source-code-flatbuffers-identifier-type-built-in
+             ^
+             source-code-flatbuffers-whitespace
+              ^
+              source-code-flatbuffers-keyword-operator
+               ^
+               source-code-flatbuffers-whitespace
+                ^^^^^
+                source-code-flatbuffers-literal-number-float
+                     ^
+                     source-code-flatbuffers-punctuation
+  bias:float = -0X.AP+2;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-property
+      ^
+      source-code-flatbuffers-punctuation-separator
+       ^^^^^
+       source-code-flatbuffers-identifier-type-built-in
+            ^
+            source-code-flatbuffers-whitespace
+             ^
+             source-code-flatbuffers-keyword-operator
+              ^
+              source-code-flatbuffers-whitespace
+               ^^^^^^^^
+               source-code-flatbuffers-literal-number-float
+                       ^
+                       source-code-flatbuffers-punctuation
+  temperature:float = nan (unit: "\u00B0C", label: "Probe \"A\"");
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^^^^^
+  source-code-flatbuffers-identifier-property
+             ^
+             source-code-flatbuffers-punctuation-separator
+              ^^^^^
+              source-code-flatbuffers-identifier-type-built-in
+                   ^
+                   source-code-flatbuffers-whitespace
+                    ^
+                    source-code-flatbuffers-keyword-operator
+                     ^
+                     source-code-flatbuffers-whitespace
+                      ^^^
+                      source-code-flatbuffers-literal-number-float
+                         ^
+                         source-code-flatbuffers-whitespace
+                          ^
+                          source-code-flatbuffers-punctuation
+                           ^^^^
+                           source-code-flatbuffers-metadata-annotation
+                               ^
+                               source-code-flatbuffers-punctuation-separator
+                                ^
+                                source-code-flatbuffers-whitespace
+                                 ^
+                                 source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+                                  ^^^^^^
+                                  source-code-flatbuffers-literal-string-quoted-double-literal-string-escape
+                                        ^
+                                        source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                                         ^
+                                         source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-end
+                                          ^
+                                          source-code-flatbuffers-punctuation-separator
+                                           ^
+                                           source-code-flatbuffers-whitespace
+                                            ^^^^^
+                                            source-code-flatbuffers-metadata-annotation
+                                                 ^
+                                                 source-code-flatbuffers-punctuation-separator
+                                                  ^
+                                                  source-code-flatbuffers-whitespace
+                                                   ^
+                                                   source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                    ^^^^^^
+                                                    source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                                                          ^^
+                                                          source-code-flatbuffers-literal-string-quoted-double-literal-string-escape
+                                                            ^
+                                                            source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                                                             ^^
+                                                             source-code-flatbuffers-literal-string-quoted-double-literal-string-escape
+                                                               ^
+                                                               source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-end
+                                                                ^
+                                                                source-code-flatbuffers-punctuation
+                                                                 ^
+                                                                 source-code-flatbuffers-punctuation
+  minimum:double = -inf;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^
+  source-code-flatbuffers-identifier-property
+         ^
+         source-code-flatbuffers-punctuation-separator
+          ^^^^^^
+          source-code-flatbuffers-identifier-type-built-in
+                ^
+                source-code-flatbuffers-whitespace
+                 ^
+                 source-code-flatbuffers-keyword-operator
+                  ^
+                  source-code-flatbuffers-whitespace
+                   ^^^^
+                   source-code-flatbuffers-literal-number-float
+                       ^
+                       source-code-flatbuffers-punctuation
+  maximum:double = +infinity;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^
+  source-code-flatbuffers-identifier-property
+         ^
+         source-code-flatbuffers-punctuation-separator
+          ^^^^^^
+          source-code-flatbuffers-identifier-type-built-in
+                ^
+                source-code-flatbuffers-whitespace
+                 ^
+                 source-code-flatbuffers-keyword-operator
+                  ^
+                  source-code-flatbuffers-whitespace
+                   ^^^^^^^^^
+                   source-code-flatbuffers-literal-number-float
+                            ^
+                            source-code-flatbuffers-punctuation
+  active:bool = true;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^
+  source-code-flatbuffers-identifier-property
+        ^
+        source-code-flatbuffers-punctuation-separator
+         ^^^^
+         source-code-flatbuffers-identifier-type-built-in
+             ^
+             source-code-flatbuffers-whitespace
+              ^
+              source-code-flatbuffers-keyword-operator
+               ^
+               source-code-flatbuffers-whitespace
+                ^^^^
+                source-code-flatbuffers-literal-boolean-true
+                    ^
+                    source-code-flatbuffers-punctuation
+  calibrated:bool = false; // Set after the first reading.
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^^^^
+  source-code-flatbuffers-identifier-property
+            ^
+            source-code-flatbuffers-punctuation-separator
+             ^^^^
+             source-code-flatbuffers-identifier-type-built-in
+                 ^
+                 source-code-flatbuffers-whitespace
+                  ^
+                  source-code-flatbuffers-keyword-operator
+                   ^
+                   source-code-flatbuffers-whitespace
+                    ^^^^^
+                    source-code-flatbuffers-literal-boolean-false
+                         ^
+                         source-code-flatbuffers-punctuation
+                          ^
+                          source-code-flatbuffers-whitespace
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           source-code-flatbuffers-comment-line
+  legacy:[ubyte] (deprecated);
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^
+  source-code-flatbuffers-identifier-property
+        ^
+        source-code-flatbuffers-punctuation-separator
+         ^
+         source-code-flatbuffers-punctuation
+          ^^^^^
+          source-code-flatbuffers-identifier-type-built-in
+               ^
+               source-code-flatbuffers-punctuation
+                ^
+                source-code-flatbuffers-whitespace
+                 ^
+                 source-code-flatbuffers-punctuation
+                  ^^^^^^^^^^
+                  source-code-flatbuffers-metadata-annotation
+                            ^
+                            source-code-flatbuffers-punctuation
+                             ^
+                             source-code-flatbuffers-punctuation
+}
+^
+source-code-flatbuffers-punctuation

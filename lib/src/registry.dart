@@ -101,6 +101,7 @@ final Map<String, String> _defaultFallbackLanguageNames = {
   'udiff': BuiltInLanguages.diff.name,
   'docker': BuiltInLanguages.dockerfile.name,
   'containerfile': BuiltInLanguages.dockerfile.name,
+  'fbs': BuiltInLanguages.flatBuffers.name,
   'golang': BuiltInLanguages.go.name,
   'xhtml': BuiltInLanguages.xml.name,
   'javascript': BuiltInLanguages.js.name,

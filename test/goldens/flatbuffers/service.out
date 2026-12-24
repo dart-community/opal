@@ -1,0 +1,247 @@
+include "catalog.fbs";
+^^^^^^^
+source-code-flatbuffers-keyword-declaration-include
+       ^
+       source-code-flatbuffers-whitespace
+        ^
+        source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^^^^^^^^
+         source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                    ^
+                    source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-end
+                     ^
+                     source-code-flatbuffers-punctuation
+
+namespace Media.Search;
+^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-namespace
+         ^
+         source-code-flatbuffers-whitespace
+          ^^^^^
+          source-code-flatbuffers-identifier
+               ^
+               source-code-flatbuffers-punctuation-accessor
+                ^^^^^^
+                source-code-flatbuffers-identifier
+                      ^
+                      source-code-flatbuffers-punctuation
+
+table Filter {
+^^^^^
+source-code-flatbuffers-keyword-declaration-table
+     ^
+     source-code-flatbuffers-whitespace
+      ^^^^^^
+      source-code-flatbuffers-identifier-type
+            ^
+            source-code-flatbuffers-whitespace
+             ^
+             source-code-flatbuffers-punctuation
+  query:string (id: 0, required);
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier-property
+       ^
+       source-code-flatbuffers-punctuation-separator
+        ^^^^^^
+        source-code-flatbuffers-identifier-type-built-in
+              ^
+              source-code-flatbuffers-whitespace
+               ^
+               source-code-flatbuffers-punctuation
+                ^^
+                source-code-flatbuffers-metadata-annotation
+                  ^
+                  source-code-flatbuffers-punctuation-separator
+                   ^
+                   source-code-flatbuffers-whitespace
+                    ^
+                    source-code-flatbuffers-literal-number-integer
+                     ^
+                     source-code-flatbuffers-punctuation-separator
+                      ^
+                      source-code-flatbuffers-whitespace
+                       ^^^^^^^^
+                       source-code-flatbuffers-metadata-annotation
+                               ^
+                               source-code-flatbuffers-punctuation
+                                ^
+                                source-code-flatbuffers-punctuation
+  limit:uint = 20 (id: 1);
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^
+  source-code-flatbuffers-identifier-property
+       ^
+       source-code-flatbuffers-punctuation-separator
+        ^^^^
+        source-code-flatbuffers-identifier-type-built-in
+            ^
+            source-code-flatbuffers-whitespace
+             ^
+             source-code-flatbuffers-keyword-operator
+              ^
+              source-code-flatbuffers-whitespace
+               ^^
+               source-code-flatbuffers-literal-number-integer
+                 ^
+                 source-code-flatbuffers-whitespace
+                  ^
+                  source-code-flatbuffers-punctuation
+                   ^^
+                   source-code-flatbuffers-metadata-annotation
+                     ^
+                     source-code-flatbuffers-punctuation-separator
+                      ^
+                      source-code-flatbuffers-whitespace
+                       ^
+                       source-code-flatbuffers-literal-number-integer
+                        ^
+                        source-code-flatbuffers-punctuation
+                         ^
+                         source-code-flatbuffers-punctuation
+}
+^
+source-code-flatbuffers-punctuation
+
+table Results {
+^^^^^
+source-code-flatbuffers-keyword-declaration-table
+     ^
+     source-code-flatbuffers-whitespace
+      ^^^^^^^
+      source-code-flatbuffers-identifier-type
+             ^
+             source-code-flatbuffers-whitespace
+              ^
+              source-code-flatbuffers-punctuation
+  entries:[Media.Catalog.Entry];
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^
+  source-code-flatbuffers-identifier-property
+         ^
+         source-code-flatbuffers-punctuation-separator
+          ^
+          source-code-flatbuffers-punctuation
+           ^^^^^
+           source-code-flatbuffers-identifier
+                ^
+                source-code-flatbuffers-punctuation-accessor
+                 ^^^^^^^
+                 source-code-flatbuffers-identifier
+                        ^
+                        source-code-flatbuffers-punctuation-accessor
+                         ^^^^^
+                         source-code-flatbuffers-identifier-type
+                              ^
+                              source-code-flatbuffers-punctuation
+                               ^
+                               source-code-flatbuffers-punctuation
+}
+^
+source-code-flatbuffers-punctuation
+
+rpc_service Search {
+^^^^^^^^^^^
+source-code-flatbuffers-keyword-declaration-rpc_service
+           ^
+           source-code-flatbuffers-whitespace
+            ^^^^^^
+            source-code-flatbuffers-identifier-type
+                  ^
+                  source-code-flatbuffers-whitespace
+                   ^
+                   source-code-flatbuffers-punctuation
+  Find(Filter):Results;
+^^
+source-code-flatbuffers-whitespace
+  ^^^^
+  source-code-flatbuffers-identifier-function
+      ^
+      source-code-flatbuffers-punctuation
+       ^^^^^^
+       source-code-flatbuffers-identifier-type
+             ^
+             source-code-flatbuffers-punctuation
+              ^
+              source-code-flatbuffers-punctuation-separator
+               ^^^^^^^
+               source-code-flatbuffers-identifier-type
+                      ^
+                      source-code-flatbuffers-punctuation
+  Suggest(Filter)
+^^
+source-code-flatbuffers-whitespace
+  ^^^^^^^
+  source-code-flatbuffers-identifier-function
+         ^
+         source-code-flatbuffers-punctuation
+          ^^^^^^
+          source-code-flatbuffers-identifier-type
+                ^
+                source-code-flatbuffers-punctuation
+    :Results;
+^^^^
+source-code-flatbuffers-whitespace
+    ^
+    source-code-flatbuffers-punctuation-separator
+     ^^^^^^^
+     source-code-flatbuffers-identifier-type
+            ^
+            source-code-flatbuffers-punctuation
+  /* Streams new entries */ Watch(Filter):Media.Catalog.Entry (streaming: "server");
+^^
+source-code-flatbuffers-whitespace
+  ^^
+  source-code-flatbuffers-comment-block-comment-block-begin
+    ^^^^^^^^^^^^^^^^^^^^^
+    source-code-flatbuffers-comment-block-comment-block-content
+                         ^^
+                         source-code-flatbuffers-comment-block-comment-block-end
+                           ^
+                           source-code-flatbuffers-whitespace
+                            ^^^^^
+                            source-code-flatbuffers-identifier-function
+                                 ^
+                                 source-code-flatbuffers-punctuation
+                                  ^^^^^^
+                                  source-code-flatbuffers-identifier-type
+                                        ^
+                                        source-code-flatbuffers-punctuation
+                                         ^
+                                         source-code-flatbuffers-punctuation-separator
+                                          ^^^^^
+                                          source-code-flatbuffers-identifier
+                                               ^
+                                               source-code-flatbuffers-punctuation-accessor
+                                                ^^^^^^^
+                                                source-code-flatbuffers-identifier
+                                                       ^
+                                                       source-code-flatbuffers-punctuation-accessor
+                                                        ^^^^^
+                                                        source-code-flatbuffers-identifier-type
+                                                             ^
+                                                             source-code-flatbuffers-whitespace
+                                                              ^
+                                                              source-code-flatbuffers-punctuation
+                                                               ^^^^^^^^^
+                                                               source-code-flatbuffers-metadata-annotation
+                                                                        ^
+                                                                        source-code-flatbuffers-punctuation-separator
+                                                                         ^
+                                                                         source-code-flatbuffers-whitespace
+                                                                          ^
+                                                                          source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                                           ^^^^^^
+                                                                           source-code-flatbuffers-literal-string-quoted-double-literal-string-unquoted
+                                                                                 ^
+                                                                                 source-code-flatbuffers-literal-string-quoted-double-literal-string-quoted-double-end
+                                                                                  ^
+                                                                                  source-code-flatbuffers-punctuation
+                                                                                   ^
+                                                                                   source-code-flatbuffers-punctuation
+}
+^
+source-code-flatbuffers-punctuation

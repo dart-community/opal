@@ -14,6 +14,7 @@ import 'language/diff.dart';
 import 'language/dockerfile.dart';
 import 'language/ebnf.dart';
 import 'language/fidl.dart';
+import 'language/flatbuffers.dart';
 import 'language/glsl.dart';
 import 'language/go.dart';
 import 'language/groovy.dart';
@@ -63,6 +64,7 @@ abstract final class BuiltInLanguages {
     dockerfile,
     ebnf,
     fidl,
+    flatBuffers,
     glsl,
     go,
     groovy,
@@ -186,6 +188,13 @@ abstract final class BuiltInLanguages {
     name: 'fidl',
     grammar: const FidlGrammar(),
     baseTag: const Tag('fidl', parent: Tags.codeSource),
+  );
+
+  /// A tokenizing language implementation for FlatBuffers schemas (`.fbs`).
+  static final Language flatBuffers = MatcherLanguage(
+    name: 'flatbuffers',
+    grammar: const FlatBuffersGrammar(),
+    baseTag: const Tag('flatbuffers', parent: Tags.codeSource),
   );
 
   /// A tokenizing language implementation for the GLSL shading language.

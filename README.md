@@ -61,6 +61,7 @@ the specified default and alternative IDs:
 - Dockerfile (`dockerfile`, `docker`, `containerfile`)
 - EBNF (`ebnf`)
 - FIDL (`fidl`)
+- FlatBuffers schemas (`flatbuffers`, `fbs`)
 - GLSL (`glsl`, `frag`, `vert`, `geom`, `comp`)
 - Go (`go`, `golang`)
 - Groovy (`groovy`, `gradle`, `gvy`, `Jenkinsfile`)

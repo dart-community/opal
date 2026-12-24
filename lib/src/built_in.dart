@@ -13,6 +13,7 @@ import 'language/dart.dart';
 import 'language/diff.dart';
 import 'language/dockerfile.dart';
 import 'language/ebnf.dart';
+import 'language/fidl.dart';
 import 'language/glsl.dart';
 import 'language/go.dart';
 import 'language/groovy.dart';
@@ -61,6 +62,7 @@ abstract final class BuiltInLanguages {
     diff,
     dockerfile,
     ebnf,
+    fidl,
     glsl,
     go,
     groovy,
@@ -176,6 +178,14 @@ abstract final class BuiltInLanguages {
     name: 'ebnf',
     grammar: const EbnfGrammar(),
     baseTag: const Tag('ebnf', parent: Tags.grammarSource),
+  );
+
+  /// A tokenizing language implementation for FIDL
+  /// (Fuchsia Interface Definition Language).
+  static final Language fidl = MatcherLanguage(
+    name: 'fidl',
+    grammar: const FidlGrammar(),
+    baseTag: const Tag('fidl', parent: Tags.codeSource),
   );
 
   /// A tokenizing language implementation for the GLSL shading language.

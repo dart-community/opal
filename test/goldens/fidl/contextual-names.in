@@ -1,0 +1,33 @@
+library example.service;
+
+using fuchsia.io as open;
+
+type struct = struct {};
+
+type Options = table {
+    1: strict bool;
+    2: type string:64;
+    3: error Error;
+};
+
+type Request = struct {
+    open bool;
+    optional bool;
+    resource open.Path;
+    type Kind;
+    const string:64;
+};
+
+type Column = struct {
+    type strict enum : uint8 {
+        TEXT = 1;
+    };
+    alias table {
+        1: name string;
+    };
+};
+
+protocol Composer {
+    compose Base;
+    strict compose() -> ();
+};

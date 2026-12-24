@@ -60,6 +60,7 @@ the specified default and alternative IDs:
 - Diff (`diff`, `patch`, `udiff`)
 - Dockerfile (`dockerfile`, `docker`, `containerfile`)
 - EBNF (`ebnf`)
+- FIDL (`fidl`)
 - GLSL (`glsl`, `frag`, `vert`, `geom`, `comp`)
 - Go (`go`, `golang`)
 - Groovy (`groovy`, `gradle`, `gvy`, `Jenkinsfile`)

@@ -136,6 +136,14 @@ void main() {
         expect(BuiltInLanguages.css.name, equals('css'));
       });
 
+      test('includes fidl language', () {
+        for (final name in ['fidl', 'FIDL', ' fidl ']) {
+          expect(registry[name], same(BuiltInLanguages.fidl));
+        }
+        expect(BuiltInLanguages.fidl.name, 'fidl');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.fidl));
+      });
+
       test('includes html language', () {
         for (final name in ['html', 'HTML', ' html ']) {
           expect(registry[name], same(BuiltInLanguages.html));

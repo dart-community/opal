@@ -1,0 +1,13 @@
+// Limits for the temperature sensor.
+const MIN_TEMPERATURE float32 = -273.15;
+const EPSILON float64 = 1.25e-6;
+const SAMPLE_RATE float64 = 1E3;
+const OFFSET int8 = -5;
+const DEFAULT_MODE uint32 = 0644;
+
+//// Display settings
+/// One row of the report, including its line ending.
+const HEADER string = "\"name\"\tvalue (\u{b0}C)\r\n";
+const PREFIX string = "sensors\\room//";
+const SHOW_UNITS bool = true;
+const DEBUG bool = false;

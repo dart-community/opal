@@ -1,0 +1,485 @@
+library example.storage;
+^^^^^^^
+source-code-fidl-keyword-declaration-library
+       ^
+       source-code-fidl-whitespace
+        ^^^^^^^
+        source-code-fidl-identifier
+               ^
+               source-code-fidl-punctuation-accessor
+                ^^^^^^^
+                source-code-fidl-identifier
+                       ^
+                       source-code-fidl-punctuation
+
+using fuchsia.io as io;
+^^^^^
+source-code-fidl-keyword-declaration-using
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^^
+      source-code-fidl-identifier
+             ^
+             source-code-fidl-punctuation-accessor
+              ^^
+              source-code-fidl-identifier
+                ^
+                source-code-fidl-whitespace
+                 ^^
+                 source-code-fidl-keyword-declaration-as
+                   ^
+                   source-code-fidl-whitespace
+                    ^^
+                    source-code-fidl-identifier
+                      ^
+                      source-code-fidl-punctuation
+
+const MAX_KEY_BYTES uint64 = 255;
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^^^^^^^^
+      source-code-fidl-identifier-special-constant
+                   ^
+                   source-code-fidl-whitespace
+                    ^^^^^^
+                    source-code-fidl-identifier-type-built-in
+                          ^
+                          source-code-fidl-whitespace
+                           ^
+                           source-code-fidl-keyword-operator
+                            ^
+                            source-code-fidl-whitespace
+                             ^^^
+                             source-code-fidl-literal-number-integer
+                                ^
+                                source-code-fidl-punctuation
+alias Key = string:MAX_KEY_BYTES;
+^^^^^
+source-code-fidl-keyword-declaration-alias
+     ^
+     source-code-fidl-whitespace
+      ^^^
+      source-code-fidl-identifier-type
+         ^
+         source-code-fidl-whitespace
+          ^
+          source-code-fidl-keyword-operator
+           ^
+           source-code-fidl-whitespace
+            ^^^^^^
+            source-code-fidl-identifier-type-built-in
+                  ^
+                  source-code-fidl-punctuation-separator
+                   ^^^^^^^^^^^^^
+                   source-code-fidl-identifier-special-constant
+                                ^
+                                source-code-fidl-punctuation
+
+type Access = strict bits : uint16 {
+^^^^
+source-code-fidl-keyword-declaration-type
+    ^
+    source-code-fidl-whitespace
+     ^^^^^^
+     source-code-fidl-identifier-type
+           ^
+           source-code-fidl-whitespace
+            ^
+            source-code-fidl-keyword-operator
+             ^
+             source-code-fidl-whitespace
+              ^^^^^^
+              source-code-fidl-keyword-modifier-strict
+                    ^
+                    source-code-fidl-whitespace
+                     ^^^^
+                     source-code-fidl-keyword-declaration-bits
+                         ^
+                         source-code-fidl-whitespace
+                          ^
+                          source-code-fidl-punctuation-separator
+                           ^
+                           source-code-fidl-whitespace
+                            ^^^^^^
+                            source-code-fidl-identifier-type-built-in
+                                  ^
+                                  source-code-fidl-whitespace
+                                   ^
+                                   source-code-fidl-punctuation
+    READ = 0x01;
+^^^^
+source-code-fidl-whitespace
+    ^^^^
+    source-code-fidl-identifier-special-constant
+        ^
+        source-code-fidl-whitespace
+         ^
+         source-code-fidl-keyword-operator
+          ^
+          source-code-fidl-whitespace
+           ^^^^
+           source-code-fidl-literal-number-integer
+               ^
+               source-code-fidl-punctuation
+    WRITE = 0b10;
+^^^^
+source-code-fidl-whitespace
+    ^^^^^
+    source-code-fidl-identifier-special-constant
+         ^
+         source-code-fidl-whitespace
+          ^
+          source-code-fidl-keyword-operator
+           ^
+           source-code-fidl-whitespace
+            ^^^^
+            source-code-fidl-literal-number-integer
+                ^
+                source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation
+const READ_WRITE Access = Access.READ | Access.WRITE;
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^^^^^
+      source-code-fidl-identifier-special-constant
+                ^
+                source-code-fidl-whitespace
+                 ^^^^^^
+                 source-code-fidl-identifier-type
+                       ^
+                       source-code-fidl-whitespace
+                        ^
+                        source-code-fidl-keyword-operator
+                         ^
+                         source-code-fidl-whitespace
+                          ^^^^^^
+                          source-code-fidl-identifier-type
+                                ^
+                                source-code-fidl-punctuation-accessor
+                                 ^^^^
+                                 source-code-fidl-identifier-special-constant
+                                     ^
+                                     source-code-fidl-whitespace
+                                      ^
+                                      source-code-fidl-keyword-operator
+                                       ^
+                                       source-code-fidl-whitespace
+                                        ^^^^^^
+                                        source-code-fidl-identifier-type
+                                              ^
+                                              source-code-fidl-punctuation-accessor
+                                               ^^^^^
+                                               source-code-fidl-identifier-special-constant
+                                                    ^
+                                                    source-code-fidl-punctuation
+
+type Axis = flexible enum {
+^^^^
+source-code-fidl-keyword-declaration-type
+    ^
+    source-code-fidl-whitespace
+     ^^^^
+     source-code-fidl-identifier-type
+         ^
+         source-code-fidl-whitespace
+          ^
+          source-code-fidl-keyword-operator
+           ^
+           source-code-fidl-whitespace
+            ^^^^^^^^
+            source-code-fidl-keyword-modifier-flexible
+                    ^
+                    source-code-fidl-whitespace
+                     ^^^^
+                     source-code-fidl-keyword-declaration-enum
+                         ^
+                         source-code-fidl-whitespace
+                          ^
+                          source-code-fidl-punctuation
+    X = 0;
+^^^^
+source-code-fidl-whitespace
+    ^
+    source-code-fidl-identifier-special-constant
+     ^
+     source-code-fidl-whitespace
+      ^
+      source-code-fidl-keyword-operator
+       ^
+       source-code-fidl-whitespace
+        ^
+        source-code-fidl-literal-number-integer
+         ^
+         source-code-fidl-punctuation
+    Y = 1;
+^^^^
+source-code-fidl-whitespace
+    ^
+    source-code-fidl-identifier-special-constant
+     ^
+     source-code-fidl-whitespace
+      ^
+      source-code-fidl-keyword-operator
+       ^
+       source-code-fidl-whitespace
+        ^
+        source-code-fidl-literal-number-integer
+         ^
+         source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation
+
+type Entry = struct {
+^^^^
+source-code-fidl-keyword-declaration-type
+    ^
+    source-code-fidl-whitespace
+     ^^^^^
+     source-code-fidl-identifier-type
+          ^
+          source-code-fidl-whitespace
+           ^
+           source-code-fidl-keyword-operator
+            ^
+            source-code-fidl-whitespace
+             ^^^^^^
+             source-code-fidl-keyword-declaration-struct
+                   ^
+                   source-code-fidl-whitespace
+                    ^
+                    source-code-fidl-punctuation
+    id uint64:nonzero;
+^^^^
+source-code-fidl-whitespace
+    ^^
+    source-code-fidl-identifier-property
+      ^
+      source-code-fidl-whitespace
+       ^^^^^^
+       source-code-fidl-identifier-type-built-in
+             ^
+             source-code-fidl-punctuation-separator
+              ^^^^^^^
+              source-code-fidl-keyword-modifier-nonzero
+                     ^
+                     source-code-fidl-punctuation
+    key Key;
+^^^^
+source-code-fidl-whitespace
+    ^^^
+    source-code-fidl-identifier-property
+       ^
+       source-code-fidl-whitespace
+        ^^^
+        source-code-fidl-identifier-type
+           ^
+           source-code-fidl-punctuation
+    path io.Path;
+^^^^
+source-code-fidl-whitespace
+    ^^^^
+    source-code-fidl-identifier-property
+        ^
+        source-code-fidl-whitespace
+         ^^
+         source-code-fidl-identifier
+           ^
+           source-code-fidl-punctuation-accessor
+            ^^^^
+            source-code-fidl-identifier-type
+                ^
+                source-code-fidl-punctuation
+    checksum array<byte, 16>;
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^^^
+    source-code-fidl-identifier-property
+            ^
+            source-code-fidl-whitespace
+             ^^^^^
+             source-code-fidl-identifier-type-built-in
+                  ^
+                  source-code-fidl-punctuation
+                   ^^^^
+                   source-code-fidl-identifier-type-built-in
+                       ^
+                       source-code-fidl-punctuation-separator
+                        ^
+                        source-code-fidl-whitespace
+                         ^^
+                         source-code-fidl-literal-number-integer
+                           ^
+                           source-code-fidl-punctuation
+                            ^
+                            source-code-fidl-punctuation
+    parent box<Entry>;
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^
+    source-code-fidl-identifier-property
+          ^
+          source-code-fidl-whitespace
+           ^^^
+           source-code-fidl-identifier-type-built-in
+              ^
+              source-code-fidl-punctuation
+               ^^^^^
+               source-code-fidl-identifier-type
+                    ^
+                    source-code-fidl-punctuation
+                     ^
+                     source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation
+
+type Options = table {
+^^^^
+source-code-fidl-keyword-declaration-type
+    ^
+    source-code-fidl-whitespace
+     ^^^^^^^
+     source-code-fidl-identifier-type
+            ^
+            source-code-fidl-whitespace
+             ^
+             source-code-fidl-keyword-operator
+              ^
+              source-code-fidl-whitespace
+               ^^^^^
+               source-code-fidl-keyword-declaration-table
+                    ^
+                    source-code-fidl-whitespace
+                     ^
+                     source-code-fidl-punctuation
+    1: access Access;
+^^^^
+source-code-fidl-whitespace
+    ^
+    source-code-fidl-literal-number-integer-ordinal
+     ^
+     source-code-fidl-punctuation-separator
+      ^
+      source-code-fidl-whitespace
+       ^^^^^^
+       source-code-fidl-identifier-property
+             ^
+             source-code-fidl-whitespace
+              ^^^^^^
+              source-code-fidl-identifier-type
+                    ^
+                    source-code-fidl-punctuation
+    3: labels vector<string:64>:<32, optional>;
+^^^^
+source-code-fidl-whitespace
+    ^
+    source-code-fidl-literal-number-integer-ordinal
+     ^
+     source-code-fidl-punctuation-separator
+      ^
+      source-code-fidl-whitespace
+       ^^^^^^
+       source-code-fidl-identifier-property
+             ^
+             source-code-fidl-whitespace
+              ^^^^^^
+              source-code-fidl-identifier-type-built-in
+                    ^
+                    source-code-fidl-punctuation
+                     ^^^^^^
+                     source-code-fidl-identifier-type-built-in
+                           ^
+                           source-code-fidl-punctuation-separator
+                            ^^
+                            source-code-fidl-literal-number-integer
+                              ^
+                              source-code-fidl-punctuation
+                               ^
+                               source-code-fidl-punctuation-separator
+                                ^
+                                source-code-fidl-punctuation
+                                 ^^
+                                 source-code-fidl-literal-number-integer
+                                   ^
+                                   source-code-fidl-punctuation-separator
+                                    ^
+                                    source-code-fidl-whitespace
+                                     ^^^^^^^^
+                                     source-code-fidl-keyword-modifier-optional
+                                             ^
+                                             source-code-fidl-punctuation
+                                              ^
+                                              source-code-fidl-punctuation
+    4: owner @generated_name("Owner") struct {
+^^^^
+source-code-fidl-whitespace
+    ^
+    source-code-fidl-literal-number-integer-ordinal
+     ^
+     source-code-fidl-punctuation-separator
+      ^
+      source-code-fidl-whitespace
+       ^^^^^
+       source-code-fidl-identifier-property
+            ^
+            source-code-fidl-whitespace
+             ^^^^^^^^^^^^^^^
+             source-code-fidl-metadata-annotation
+                            ^
+                            source-code-fidl-punctuation
+                             ^
+                             source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                              ^^^^^
+                              source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                                   ^
+                                   source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                    ^
+                                    source-code-fidl-punctuation
+                                     ^
+                                     source-code-fidl-whitespace
+                                      ^^^^^^
+                                      source-code-fidl-keyword-declaration-struct
+                                            ^
+                                            source-code-fidl-whitespace
+                                             ^
+                                             source-code-fidl-punctuation
+        name string:128;
+^^^^^^^^
+source-code-fidl-whitespace
+        ^^^^
+        source-code-fidl-identifier-property
+            ^
+            source-code-fidl-whitespace
+             ^^^^^^
+             source-code-fidl-identifier-type-built-in
+                   ^
+                   source-code-fidl-punctuation-separator
+                    ^^^
+                    source-code-fidl-literal-number-integer
+                       ^
+                       source-code-fidl-punctuation
+    };
+^^^^
+source-code-fidl-whitespace
+    ^
+    source-code-fidl-punctuation
+     ^
+     source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation

@@ -1,0 +1,231 @@
+@doc("Unclosed documentation
+^^^^
+source-code-fidl-metadata-annotation
+    ^
+    source-code-fidl-punctuation
+     ^
+     source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^^^^^^^^^^^^^^^^^
+      source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+type Draft = struct {
+^^^^
+source-code-fidl-keyword-declaration-type
+    ^
+    source-code-fidl-whitespace
+     ^^^^^
+     source-code-fidl-identifier-type
+          ^
+          source-code-fidl-whitespace
+           ^
+           source-code-fidl-keyword-operator
+            ^
+            source-code-fidl-whitespace
+             ^^^^^^
+             source-code-fidl-keyword-declaration-struct
+                   ^
+                   source-code-fidl-whitespace
+                    ^
+                    source-code-fidl-punctuation
+    name string:32;
+^^^^
+source-code-fidl-whitespace
+    ^^^^
+    source-code-fidl-identifier-property
+        ^
+        source-code-fidl-whitespace
+         ^^^^^^
+         source-code-fidl-identifier-type-built-in
+               ^
+               source-code-fidl-punctuation-separator
+                ^^
+                source-code-fidl-literal-number-integer
+                  ^
+                  source-code-fidl-punctuation
+    values vector<array<byte, 4>
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^
+    source-code-fidl-identifier-property
+          ^
+          source-code-fidl-whitespace
+           ^^^^^^
+           source-code-fidl-identifier-type-built-in
+                 ^
+                 source-code-fidl-punctuation
+                  ^^^^^
+                  source-code-fidl-identifier-type-built-in
+                       ^
+                       source-code-fidl-punctuation
+                        ^^^^
+                        source-code-fidl-identifier-type-built-in
+                            ^
+                            source-code-fidl-punctuation-separator
+                             ^
+                             source-code-fidl-whitespace
+                              ^
+                              source-code-fidl-literal-number-integer
+                               ^
+                               source-code-fidl-punctuation
+    enabled bool;
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^^
+    source-code-fidl-identifier-property
+           ^
+           source-code-fidl-whitespace
+            ^^^^
+            source-code-fidl-identifier-type-built-in
+                ^
+                source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation
+
+const BAD string = "bad \q and \u{123";
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^
+      source-code-fidl-identifier-special-constant
+         ^
+         source-code-fidl-whitespace
+          ^^^^^^
+          source-code-fidl-identifier-type-built-in
+                ^
+                source-code-fidl-whitespace
+                 ^
+                 source-code-fidl-keyword-operator
+                  ^
+                  source-code-fidl-whitespace
+                   ^
+                   source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^
+                    source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                        ^
+                        source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                         ^^^^^^
+                         source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                               ^
+                               source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                                ^^^^^
+                                source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                                     ^
+                                     source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                      ^
+                                      source-code-fidl-punctuation
+const PATH string = "trailing \
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^
+      source-code-fidl-identifier-special-constant
+          ^
+          source-code-fidl-whitespace
+           ^^^^^^
+           source-code-fidl-identifier-type-built-in
+                 ^
+                 source-code-fidl-whitespace
+                  ^
+                  source-code-fidl-keyword-operator
+                   ^
+                   source-code-fidl-whitespace
+                    ^
+                    source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                     ^^^^^^^^^
+                     source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                              ^
+                              source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+const LIMIT uint32 = 8;
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^
+      source-code-fidl-identifier-special-constant
+           ^
+           source-code-fidl-whitespace
+            ^^^^^^
+            source-code-fidl-identifier-type-built-in
+                  ^
+                  source-code-fidl-whitespace
+                   ^
+                   source-code-fidl-keyword-operator
+                    ^
+                    source-code-fidl-whitespace
+                     ^
+                     source-code-fidl-literal-number-integer
+                      ^
+                      source-code-fidl-punctuation
+
+open protocol Editor {
+^^^^
+source-code-fidl-keyword-modifier-open
+    ^
+    source-code-fidl-whitespace
+     ^^^^^^^^
+     source-code-fidl-keyword-declaration-protocol
+             ^
+             source-code-fidl-whitespace
+              ^^^^^^
+              source-code-fidl-identifier-type
+                    ^
+                    source-code-fidl-whitespace
+                     ^
+                     source-code-fidl-punctuation
+    flexible Save(Draft) -> (
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^^^
+    source-code-fidl-keyword-modifier-flexible
+            ^
+            source-code-fidl-whitespace
+             ^^^^
+             source-code-fidl-identifier-function
+                 ^
+                 source-code-fidl-punctuation
+                  ^^^^^
+                  source-code-fidl-identifier-type
+                       ^
+                       source-code-fidl-punctuation
+                        ^
+                        source-code-fidl-whitespace
+                         ^^
+                         source-code-fidl-keyword-operator
+                           ^
+                           source-code-fidl-whitespace
+                            ^
+                            source-code-fidl-punctuation
+    strict Reset() -> ();
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^
+    source-code-fidl-keyword-modifier-strict
+          ^
+          source-code-fidl-whitespace
+           ^^^^^
+           source-code-fidl-identifier-function
+                ^
+                source-code-fidl-punctuation
+                 ^
+                 source-code-fidl-punctuation
+                  ^
+                  source-code-fidl-whitespace
+                   ^^
+                   source-code-fidl-keyword-operator
+                     ^
+                     source-code-fidl-whitespace
+                      ^
+                      source-code-fidl-punctuation
+                       ^
+                       source-code-fidl-punctuation
+                        ^
+                        source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation

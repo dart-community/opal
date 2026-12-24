@@ -1,0 +1,366 @@
+library example.storage;
+^^^^^^^
+source-code-fidl-keyword-declaration-library
+       ^
+       source-code-fidl-whitespace
+        ^^^^^^^
+        source-code-fidl-identifier
+               ^
+               source-code-fidl-punctuation-accessor
+                ^^^^^^^
+                source-code-fidl-identifier
+                       ^
+                       source-code-fidl-punctuation
+
+using fuchsia.io as io;
+^^^^^
+source-code-fidl-keyword-declaration-using
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^^
+      source-code-fidl-identifier
+             ^
+             source-code-fidl-punctuation-accessor
+              ^^
+              source-code-fidl-identifier
+                ^
+                source-code-fidl-whitespace
+                 ^^
+                 source-code-fidl-keyword-declaration-as
+                   ^
+                   source-code-fidl-whitespace
+                    ^^
+                    source-code-fidl-identifier
+                      ^
+                      source-code-fidl-punctuation
+using zx;
+^^^^^
+source-code-fidl-keyword-declaration-using
+     ^
+     source-code-fidl-whitespace
+      ^^
+      source-code-fidl-identifier
+        ^
+        source-code-fidl-punctuation
+
+/// Opens a store and reports changes to its entries.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-fidl-comment-block-doc
+@discoverable
+^^^^^^^^^^^^^
+source-code-fidl-metadata-annotation
+@transport("Channel")
+^^^^^^^^^^
+source-code-fidl-metadata-annotation
+          ^
+          source-code-fidl-punctuation
+           ^
+           source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-begin
+            ^^^^^^^
+            source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                   ^
+                   source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-end
+                    ^
+                    source-code-fidl-punctuation
+open protocol Store {
+^^^^
+source-code-fidl-keyword-modifier-open
+    ^
+    source-code-fidl-whitespace
+     ^^^^^^^^
+     source-code-fidl-keyword-declaration-protocol
+             ^
+             source-code-fidl-whitespace
+              ^^^^^
+              source-code-fidl-identifier-type
+                   ^
+                   source-code-fidl-whitespace
+                    ^
+                    source-code-fidl-punctuation
+    compose io.Node;
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^^
+    source-code-fidl-keyword-declaration-compose
+           ^
+           source-code-fidl-whitespace
+            ^^
+            source-code-fidl-identifier
+              ^
+              source-code-fidl-punctuation-accessor
+               ^^^^
+               source-code-fidl-identifier-type
+                   ^
+                   source-code-fidl-punctuation
+
+    @selector("Read")
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^^^^
+    source-code-fidl-metadata-annotation
+             ^
+             source-code-fidl-punctuation
+              ^
+              source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-begin
+               ^^^^
+               source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                   ^
+                   source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-end
+                    ^
+                    source-code-fidl-punctuation
+    strict Get(struct { key Key; }) -> (Entry) error zx.Status;
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^
+    source-code-fidl-keyword-modifier-strict
+          ^
+          source-code-fidl-whitespace
+           ^^^
+           source-code-fidl-identifier-function
+              ^
+              source-code-fidl-punctuation
+               ^^^^^^
+               source-code-fidl-keyword-declaration-struct
+                     ^
+                     source-code-fidl-whitespace
+                      ^
+                      source-code-fidl-punctuation
+                       ^
+                       source-code-fidl-whitespace
+                        ^^^
+                        source-code-fidl-identifier-property
+                           ^
+                           source-code-fidl-whitespace
+                            ^^^
+                            source-code-fidl-identifier-type
+                               ^
+                               source-code-fidl-punctuation
+                                ^
+                                source-code-fidl-whitespace
+                                 ^
+                                 source-code-fidl-punctuation
+                                  ^
+                                  source-code-fidl-punctuation
+                                   ^
+                                   source-code-fidl-whitespace
+                                    ^^
+                                    source-code-fidl-keyword-operator
+                                      ^
+                                      source-code-fidl-whitespace
+                                       ^
+                                       source-code-fidl-punctuation
+                                        ^^^^^
+                                        source-code-fidl-identifier-type
+                                             ^
+                                             source-code-fidl-punctuation
+                                              ^
+                                              source-code-fidl-whitespace
+                                               ^^^^^
+                                               source-code-fidl-keyword-error
+                                                    ^
+                                                    source-code-fidl-whitespace
+                                                     ^^
+                                                     source-code-fidl-identifier
+                                                       ^
+                                                       source-code-fidl-punctuation-accessor
+                                                        ^^^^^^
+                                                        source-code-fidl-identifier-type
+                                                              ^
+                                                              source-code-fidl-punctuation
+    flexible Watch(resource struct {
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^^^
+    source-code-fidl-keyword-modifier-flexible
+            ^
+            source-code-fidl-whitespace
+             ^^^^^
+             source-code-fidl-identifier-function
+                  ^
+                  source-code-fidl-punctuation
+                   ^^^^^^^^
+                   source-code-fidl-keyword-modifier-resource
+                           ^
+                           source-code-fidl-whitespace
+                            ^^^^^^
+                            source-code-fidl-keyword-declaration-struct
+                                  ^
+                                  source-code-fidl-whitespace
+                                   ^
+                                   source-code-fidl-punctuation
+        observer server_end:Observer;
+^^^^^^^^
+source-code-fidl-whitespace
+        ^^^^^^^^
+        source-code-fidl-identifier-property
+                ^
+                source-code-fidl-whitespace
+                 ^^^^^^^^^^
+                 source-code-fidl-identifier-type-built-in
+                           ^
+                           source-code-fidl-punctuation-separator
+                            ^^^^^^^^
+                            source-code-fidl-identifier-type
+                                    ^
+                                    source-code-fidl-punctuation
+    });
+^^^^
+source-code-fidl-whitespace
+    ^
+    source-code-fidl-punctuation
+     ^
+     source-code-fidl-punctuation
+      ^
+      source-code-fidl-punctuation
+    flexible -> OnChange(struct { key Key; });
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^^^
+    source-code-fidl-keyword-modifier-flexible
+            ^
+            source-code-fidl-whitespace
+             ^^
+             source-code-fidl-keyword-operator
+               ^
+               source-code-fidl-whitespace
+                ^^^^^^^^
+                source-code-fidl-identifier-function
+                        ^
+                        source-code-fidl-punctuation
+                         ^^^^^^
+                         source-code-fidl-keyword-declaration-struct
+                               ^
+                               source-code-fidl-whitespace
+                                ^
+                                source-code-fidl-punctuation
+                                 ^
+                                 source-code-fidl-whitespace
+                                  ^^^
+                                  source-code-fidl-identifier-property
+                                     ^
+                                     source-code-fidl-whitespace
+                                      ^^^
+                                      source-code-fidl-identifier-type
+                                         ^
+                                         source-code-fidl-punctuation
+                                          ^
+                                          source-code-fidl-whitespace
+                                           ^
+                                           source-code-fidl-punctuation
+                                            ^
+                                            source-code-fidl-punctuation
+                                             ^
+                                             source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation
+
+ajar protocol Observer {
+^^^^
+source-code-fidl-keyword-modifier-ajar
+    ^
+    source-code-fidl-whitespace
+     ^^^^^^^^
+     source-code-fidl-keyword-declaration-protocol
+             ^
+             source-code-fidl-whitespace
+              ^^^^^^^^
+              source-code-fidl-identifier-type
+                      ^
+                      source-code-fidl-whitespace
+                       ^
+                       source-code-fidl-punctuation
+    strict Next() -> (struct { entries vector<Entry>:MAX; });
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^
+    source-code-fidl-keyword-modifier-strict
+          ^
+          source-code-fidl-whitespace
+           ^^^^
+           source-code-fidl-identifier-function
+               ^
+               source-code-fidl-punctuation
+                ^
+                source-code-fidl-punctuation
+                 ^
+                 source-code-fidl-whitespace
+                  ^^
+                  source-code-fidl-keyword-operator
+                    ^
+                    source-code-fidl-whitespace
+                     ^
+                     source-code-fidl-punctuation
+                      ^^^^^^
+                      source-code-fidl-keyword-declaration-struct
+                            ^
+                            source-code-fidl-whitespace
+                             ^
+                             source-code-fidl-punctuation
+                              ^
+                              source-code-fidl-whitespace
+                               ^^^^^^^
+                               source-code-fidl-identifier-property
+                                      ^
+                                      source-code-fidl-whitespace
+                                       ^^^^^^
+                                       source-code-fidl-identifier-type-built-in
+                                             ^
+                                             source-code-fidl-punctuation
+                                              ^^^^^
+                                              source-code-fidl-identifier-type
+                                                   ^
+                                                   source-code-fidl-punctuation
+                                                    ^
+                                                    source-code-fidl-punctuation-separator
+                                                     ^^^
+                                                     source-code-fidl-identifier-special-constant
+                                                        ^
+                                                        source-code-fidl-punctuation
+                                                         ^
+                                                         source-code-fidl-whitespace
+                                                          ^
+                                                          source-code-fidl-punctuation
+                                                           ^
+                                                           source-code-fidl-punctuation
+                                                            ^
+                                                            source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation
+
+service Storage {
+^^^^^^^
+source-code-fidl-keyword-declaration-service
+       ^
+       source-code-fidl-whitespace
+        ^^^^^^^
+        source-code-fidl-identifier-type
+               ^
+               source-code-fidl-whitespace
+                ^
+                source-code-fidl-punctuation
+    store client_end:Store;
+^^^^
+source-code-fidl-whitespace
+    ^^^^^
+    source-code-fidl-identifier-property
+         ^
+         source-code-fidl-whitespace
+          ^^^^^^^^^^
+          source-code-fidl-identifier-type-built-in
+                    ^
+                    source-code-fidl-punctuation-separator
+                     ^^^^^
+                     source-code-fidl-identifier-type
+                          ^
+                          source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation

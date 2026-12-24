@@ -1,0 +1,320 @@
+library example.session;
+^^^^^^^
+source-code-fidl-keyword-declaration-library
+       ^
+       source-code-fidl-whitespace
+        ^^^^^^^
+        source-code-fidl-identifier
+               ^
+               source-code-fidl-punctuation-accessor
+                ^^^^^^^
+                source-code-fidl-identifier
+                       ^
+                       source-code-fidl-punctuation
+
+using example.storage;
+^^^^^
+source-code-fidl-keyword-declaration-using
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^^
+      source-code-fidl-identifier
+             ^
+             source-code-fidl-punctuation-accessor
+              ^^^^^^^
+              source-code-fidl-identifier
+                     ^
+                     source-code-fidl-punctuation
+using zx;
+^^^^^
+source-code-fidl-keyword-declaration-using
+     ^
+     source-code-fidl-whitespace
+      ^^
+      source-code-fidl-identifier
+        ^
+        source-code-fidl-punctuation
+
+type Data = flexible resource union {
+^^^^
+source-code-fidl-keyword-declaration-type
+    ^
+    source-code-fidl-whitespace
+     ^^^^
+     source-code-fidl-identifier-type
+         ^
+         source-code-fidl-whitespace
+          ^
+          source-code-fidl-keyword-operator
+           ^
+           source-code-fidl-whitespace
+            ^^^^^^^^
+            source-code-fidl-keyword-modifier-flexible
+                    ^
+                    source-code-fidl-whitespace
+                     ^^^^^^^^
+                     source-code-fidl-keyword-modifier-resource
+                             ^
+                             source-code-fidl-whitespace
+                              ^^^^^
+                              source-code-fidl-keyword-declaration-union
+                                   ^
+                                   source-code-fidl-whitespace
+                                    ^
+                                    source-code-fidl-punctuation
+    1: bytes vector<uint8>:4096;
+^^^^
+source-code-fidl-whitespace
+    ^
+    source-code-fidl-literal-number-integer-ordinal
+     ^
+     source-code-fidl-punctuation-separator
+      ^
+      source-code-fidl-whitespace
+       ^^^^^
+       source-code-fidl-identifier-property
+            ^
+            source-code-fidl-whitespace
+             ^^^^^^
+             source-code-fidl-identifier-type-built-in
+                   ^
+                   source-code-fidl-punctuation
+                    ^^^^^
+                    source-code-fidl-identifier-type-built-in
+                         ^
+                         source-code-fidl-punctuation
+                          ^
+                          source-code-fidl-punctuation-separator
+                           ^^^^
+                           source-code-fidl-literal-number-integer
+                               ^
+                               source-code-fidl-punctuation
+    2: buffer zx.Handle:<VMO, zx.Rights.READ | zx.Rights.MAP, optional>;
+^^^^
+source-code-fidl-whitespace
+    ^
+    source-code-fidl-literal-number-integer-ordinal
+     ^
+     source-code-fidl-punctuation-separator
+      ^
+      source-code-fidl-whitespace
+       ^^^^^^
+       source-code-fidl-identifier-property
+             ^
+             source-code-fidl-whitespace
+              ^^
+              source-code-fidl-identifier
+                ^
+                source-code-fidl-punctuation-accessor
+                 ^^^^^^
+                 source-code-fidl-identifier-type
+                       ^
+                       source-code-fidl-punctuation-separator
+                        ^
+                        source-code-fidl-punctuation
+                         ^^^
+                         source-code-fidl-identifier-special-constant
+                            ^
+                            source-code-fidl-punctuation-separator
+                             ^
+                             source-code-fidl-whitespace
+                              ^^
+                              source-code-fidl-identifier
+                                ^
+                                source-code-fidl-punctuation-accessor
+                                 ^^^^^^
+                                 source-code-fidl-identifier-type
+                                       ^
+                                       source-code-fidl-punctuation-accessor
+                                        ^^^^
+                                        source-code-fidl-identifier-special-constant
+                                            ^
+                                            source-code-fidl-whitespace
+                                             ^
+                                             source-code-fidl-keyword-operator
+                                              ^
+                                              source-code-fidl-whitespace
+                                               ^^
+                                               source-code-fidl-identifier
+                                                 ^
+                                                 source-code-fidl-punctuation-accessor
+                                                  ^^^^^^
+                                                  source-code-fidl-identifier-type
+                                                        ^
+                                                        source-code-fidl-punctuation-accessor
+                                                         ^^^
+                                                         source-code-fidl-identifier-special-constant
+                                                            ^
+                                                            source-code-fidl-punctuation-separator
+                                                             ^
+                                                             source-code-fidl-whitespace
+                                                              ^^^^^^^^
+                                                              source-code-fidl-keyword-modifier-optional
+                                                                      ^
+                                                                      source-code-fidl-punctuation
+                                                                       ^
+                                                                       source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation
+
+type Session = resource struct {
+^^^^
+source-code-fidl-keyword-declaration-type
+    ^
+    source-code-fidl-whitespace
+     ^^^^^^^
+     source-code-fidl-identifier-type
+            ^
+            source-code-fidl-whitespace
+             ^
+             source-code-fidl-keyword-operator
+              ^
+              source-code-fidl-whitespace
+               ^^^^^^^^
+               source-code-fidl-keyword-modifier-resource
+                       ^
+                       source-code-fidl-whitespace
+                        ^^^^^^
+                        source-code-fidl-keyword-declaration-struct
+                              ^
+                              source-code-fidl-whitespace
+                               ^
+                               source-code-fidl-punctuation
+    channel zx.Handle:CHANNEL;
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^^
+    source-code-fidl-identifier-property
+           ^
+           source-code-fidl-whitespace
+            ^^
+            source-code-fidl-identifier
+              ^
+              source-code-fidl-punctuation-accessor
+               ^^^^^^
+               source-code-fidl-identifier-type
+                     ^
+                     source-code-fidl-punctuation-separator
+                      ^^^^^^^
+                      source-code-fidl-identifier-special-constant
+                             ^
+                             source-code-fidl-punctuation
+    data Data:optional;
+^^^^
+source-code-fidl-whitespace
+    ^^^^
+    source-code-fidl-identifier-property
+        ^
+        source-code-fidl-whitespace
+         ^^^^
+         source-code-fidl-identifier-type
+             ^
+             source-code-fidl-punctuation-separator
+              ^^^^^^^^
+              source-code-fidl-keyword-modifier-optional
+                      ^
+                      source-code-fidl-punctuation
+    store client_end:<example.storage.Store, optional>;
+^^^^
+source-code-fidl-whitespace
+    ^^^^^
+    source-code-fidl-identifier-property
+         ^
+         source-code-fidl-whitespace
+          ^^^^^^^^^^
+          source-code-fidl-identifier-type-built-in
+                    ^
+                    source-code-fidl-punctuation-separator
+                     ^
+                     source-code-fidl-punctuation
+                      ^^^^^^^
+                      source-code-fidl-identifier
+                             ^
+                             source-code-fidl-punctuation-accessor
+                              ^^^^^^^
+                              source-code-fidl-identifier
+                                     ^
+                                     source-code-fidl-punctuation-accessor
+                                      ^^^^^
+                                      source-code-fidl-identifier-type
+                                           ^
+                                           source-code-fidl-punctuation-separator
+                                            ^
+                                            source-code-fidl-whitespace
+                                             ^^^^^^^^
+                                             source-code-fidl-keyword-modifier-optional
+                                                     ^
+                                                     source-code-fidl-punctuation
+                                                      ^
+                                                      source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation
+
+resource_definition Handle : uint32 {
+^^^^^^^^^^^^^^^^^^^
+source-code-fidl-keyword-declaration-resource_definition
+                   ^
+                   source-code-fidl-whitespace
+                    ^^^^^^
+                    source-code-fidl-identifier-type
+                          ^
+                          source-code-fidl-whitespace
+                           ^
+                           source-code-fidl-punctuation-separator
+                            ^
+                            source-code-fidl-whitespace
+                             ^^^^^^
+                             source-code-fidl-identifier-type-built-in
+                                   ^
+                                   source-code-fidl-whitespace
+                                    ^
+                                    source-code-fidl-punctuation
+    properties {
+^^^^
+source-code-fidl-whitespace
+    ^^^^^^^^^^
+    source-code-fidl-keyword-declaration-properties
+              ^
+              source-code-fidl-whitespace
+               ^
+               source-code-fidl-punctuation
+        subtype ObjType;
+^^^^^^^^
+source-code-fidl-whitespace
+        ^^^^^^^
+        source-code-fidl-identifier-property
+               ^
+               source-code-fidl-whitespace
+                ^^^^^^^
+                source-code-fidl-identifier-type
+                       ^
+                       source-code-fidl-punctuation
+        rights Rights;
+^^^^^^^^
+source-code-fidl-whitespace
+        ^^^^^^
+        source-code-fidl-identifier-property
+              ^
+              source-code-fidl-whitespace
+               ^^^^^^
+               source-code-fidl-identifier-type
+                     ^
+                     source-code-fidl-punctuation
+    };
+^^^^
+source-code-fidl-whitespace
+    ^
+    source-code-fidl-punctuation
+     ^
+     source-code-fidl-punctuation
+};
+^
+source-code-fidl-punctuation
+ ^
+ source-code-fidl-punctuation

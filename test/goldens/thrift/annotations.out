@@ -72,6 +72,67 @@ source-code-thrift-keyword-declaration-typedef
                                            source-code-thrift-whitespace
                                             ^^^^
                                             source-code-thrift-identifier-type
+typedef string token (sensitive immutable)
+^^^^^^^
+source-code-thrift-keyword-declaration-typedef
+       ^
+       source-code-thrift-whitespace
+        ^^^^^^
+        source-code-thrift-identifier-type-built-in
+              ^
+              source-code-thrift-whitespace
+               ^^^^^
+               source-code-thrift-identifier-type
+                    ^
+                    source-code-thrift-whitespace
+                     ^
+                     source-code-thrift-punctuation
+                      ^^^^^^^^^
+                      source-code-thrift-metadata-annotation
+                               ^
+                               source-code-thrift-whitespace
+                                ^^^^^^^^^
+                                source-code-thrift-metadata-annotation
+                                         ^
+                                         source-code-thrift-punctuation
+
+enum audit_level { Info, Trace (deprecated hidden) }
+^^^^
+source-code-thrift-keyword-declaration-enum
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^^^^
+     source-code-thrift-identifier-type
+                ^
+                source-code-thrift-whitespace
+                 ^
+                 source-code-thrift-punctuation
+                  ^
+                  source-code-thrift-whitespace
+                   ^^^^
+                   source-code-thrift-identifier-special-constant
+                       ^
+                       source-code-thrift-punctuation-separator
+                        ^
+                        source-code-thrift-whitespace
+                         ^^^^^
+                         source-code-thrift-identifier-special-constant
+                              ^
+                              source-code-thrift-whitespace
+                               ^
+                               source-code-thrift-punctuation
+                                ^^^^^^^^^^
+                                source-code-thrift-metadata-annotation
+                                          ^
+                                          source-code-thrift-whitespace
+                                           ^^^^^^
+                                           source-code-thrift-metadata-annotation
+                                                 ^
+                                                 source-code-thrift-punctuation
+                                                  ^
+                                                  source-code-thrift-whitespace
+                                                   ^
+                                                   source-code-thrift-punctuation
 
 struct audit_record {
 ^^^^^^
@@ -408,9 +469,48 @@ source-code-thrift-whitespace
    source-code-thrift-whitespace
     ^^^^^^
     source-code-thrift-identifier-property
-}
+  4: token key (sensitive deprecated)
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^
+     source-code-thrift-identifier-type
+          ^
+          source-code-thrift-whitespace
+           ^^^
+           source-code-thrift-identifier-property
+              ^
+              source-code-thrift-whitespace
+               ^
+               source-code-thrift-punctuation
+                ^^^^^^^^^
+                source-code-thrift-metadata-annotation
+                         ^
+                         source-code-thrift-whitespace
+                          ^^^^^^^^^^
+                          source-code-thrift-metadata-annotation
+                                    ^
+                                    source-code-thrift-punctuation
+} (immutable internal)
 ^
 source-code-thrift-punctuation
+ ^
+ source-code-thrift-whitespace
+  ^
+  source-code-thrift-punctuation
+   ^^^^^^^^^
+   source-code-thrift-metadata-annotation
+            ^
+            source-code-thrift-whitespace
+             ^^^^^^^^
+             source-code-thrift-metadata-annotation
+                     ^
+                     source-code-thrift-punctuation
 
 service Audit {
 ^^^^^^^
@@ -468,6 +568,31 @@ source-code-thrift-whitespace
                                                                     source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
                                                                      ^
                                                                      source-code-thrift-punctuation
+  void flush() (deprecated internal)
+^^
+source-code-thrift-whitespace
+  ^^^^
+  source-code-thrift-identifier-type-built-in
+      ^
+      source-code-thrift-whitespace
+       ^^^^^
+       source-code-thrift-identifier-function
+            ^
+            source-code-thrift-punctuation
+             ^
+             source-code-thrift-punctuation
+              ^
+              source-code-thrift-whitespace
+               ^
+               source-code-thrift-punctuation
+                ^^^^^^^^^^
+                source-code-thrift-metadata-annotation
+                          ^
+                          source-code-thrift-whitespace
+                           ^^^^^^^^
+                           source-code-thrift-metadata-annotation
+                                   ^
+                                   source-code-thrift-punctuation
 }
 ^
 source-code-thrift-punctuation

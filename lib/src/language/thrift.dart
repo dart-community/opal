@@ -27,6 +27,9 @@ final class ThriftGrammar extends MatcherGrammar {
   /// apart from a list of annotations.
   static const String _fieldStart = '(?:[+\\d-]|$_fieldType)';
 
+  /// The pattern for a numeric ID and the part of its field before a `(`.
+  static const String _numberedField = r'\d\s*:[^(){}]*';
+
   /// The pattern for the keyword at the start of a declaration.
   ///
   /// These keywords are reserved, so they can't name a type or an enum value.
@@ -45,6 +48,12 @@ final class ThriftGrammar extends MatcherGrammar {
       '[+-]?\\d+(?=\\s*:\\s*$_fieldType)',
       tag: const Tag('field-id', parent: Tags.integerLiteral),
     ),
+    // Parameters can't start after a numbered field or a closing bracket.
+    // Check for the `(` first to avoid looking back from every token.
+    Matcher.select(
+      '(?=\\()(?<=$_numberedField|[})>]\\s*)',
+      (_) => _closedAnnotations,
+    ),
     _annotations,
     _common,
     // In `shared.State.Ready`, the prefix names an included file
@@ -56,8 +65,10 @@ final class ThriftGrammar extends MatcherGrammar {
     Matcher.keywords(['extends', 'throws']),
     Matcher.regex(r'(?<=\bextends\s+)\w+', tag: Tags.type),
     // The parentheses after a method's name are empty or start with a field.
+    // After the name of a numbered field, they have annotations instead.
     Matcher.regex(
-      '$_identifier(?=\\s*\\(\\s*(?:\\)|$_fieldStart))',
+      '$_identifier(?=\\s*\\(\\s*(?:\\)|$_fieldStart))'
+      '(?<!$_numberedField)',
       tag: Tags.function,
     ),
     // The last name after a type belongs to a field,
@@ -120,6 +131,7 @@ final class ThriftGrammar extends MatcherGrammar {
     // An unclosed annotation list can still reach the next declaration.
     end: Matcher.regex('(?=[=;{}]|$_declarationStart|\$)'),
     content: Matcher.options([
+      _closedAnnotations,
       _annotations,
       _common,
       Matcher.regex('$_identifier(?=\\s*=)', tag: SchemaTokens.constant),
@@ -138,6 +150,7 @@ final class ThriftGrammar extends MatcherGrammar {
     // If the `}` is missing, the next declaration ends the enum.
     end: Matcher.regex('\\}|(?=$_declarationStart)', tag: Tags.punctuation),
     content: Matcher.options([
+      _closedAnnotations,
       _annotations,
       _common,
       Matcher.regex(_identifier, tag: SchemaTokens.constant),
@@ -156,12 +169,27 @@ final class ThriftGrammar extends MatcherGrammar {
     // If the `)` is missing,
     // a brace or the start of a field or declaration does.
     end: Matcher.regex('\\)|(?=[{}]|$_fieldStart)', tag: Tags.punctuation),
-    content: Matcher.options([
-      Matcher.regex(_qualifiedName, tag: Tags.annotation),
-      _common,
-    ]),
+    content: _annotationContent,
     literal: false,
   );
+
+  /// A list of annotations that ends on the same line,
+  /// such as `(deprecated immutable)`.
+  ///
+  /// Since two names in a row also look like a field,
+  /// only use this where a list of parameters can't start.
+  static final Matcher _closedAnnotations = Matcher.wrapped(
+    begin: Matcher.regex(r'\((?=[^(){}]*\))', tag: Tags.punctuation),
+    end: Matcher.verbatim(')', tag: Tags.punctuation),
+    content: _annotationContent,
+    literal: false,
+  );
+
+  /// The names, values, and separators in a list of annotations.
+  static final Matcher _annotationContent = Matcher.options([
+    Matcher.regex(_qualifiedName, tag: Tags.annotation),
+    _common,
+  ]);
 
   /// The tokens that look the same in every context,
   /// such as numbers, strings, and comments.

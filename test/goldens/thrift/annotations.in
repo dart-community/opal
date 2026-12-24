@@ -2,6 +2,9 @@ cpp_include "audit.h"
 
 typedef string (format = "RFC 3339") timestamp
 typedef set cpp_type "audit::Tags" <string> Tags
+typedef string token (sensitive immutable)
+
+enum audit_level { Info, Trace (deprecated hidden) }
 
 struct audit_record {
   1: timestamp recorded_at
@@ -28,10 +31,12 @@ struct audit_session {
   3: optional string(
     format = "hostname"
   ) origin
-}
+  4: token key (sensitive deprecated)
+} (immutable internal)
 
 service Audit {
   void submit(1: audit_record record) (deprecated = "Use submitBatch")
+  void flush() (deprecated internal)
 }
 
 service BatchAudit extends Audit {

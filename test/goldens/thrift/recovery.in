@@ -14,6 +14,7 @@ struct Draft {
 const i32 LIMIT = 8
 
 service Editor {
+  void reset() (deprecated
   void save(1: Draft draft
   Draft load(1: i64 id)
 }

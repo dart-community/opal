@@ -220,6 +220,25 @@ source-code-thrift-keyword-declaration-service
               source-code-thrift-whitespace
                ^
                source-code-thrift-punctuation
+  void reset() (deprecated
+^^
+source-code-thrift-whitespace
+  ^^^^
+  source-code-thrift-identifier-type-built-in
+      ^
+      source-code-thrift-whitespace
+       ^^^^^
+       source-code-thrift-identifier-function
+            ^
+            source-code-thrift-punctuation
+             ^
+             source-code-thrift-punctuation
+              ^
+              source-code-thrift-whitespace
+               ^
+               source-code-thrift-punctuation
+                ^^^^^^^^^^
+                source-code-thrift-metadata-annotation
   void save(1: Draft draft
 ^^
 source-code-thrift-whitespace

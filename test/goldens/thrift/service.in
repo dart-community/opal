@@ -1,0 +1,26 @@
+include "catalog.thrift"
+include "shared.thrift"
+
+exception NotFound {
+  1: catalog.LookupKey key
+  2: string message
+}
+
+service Library extends shared.Health {
+  void ping(),
+
+  /**
+   * Look up a book by ID or ISBN.
+   */
+  catalog.Book find(1: catalog.LookupKey key) throws (
+    1: NotFound error
+  ),
+
+  list<catalog.Book> search(
+    1: string query,
+    2: i32 limit = 10
+  ) (cache.ttl = "60", audited),
+
+  oneway void recordView(1: catalog.BookId id)
+  bool renew(1: catalog.BookId id 2: i32 days) list<string> tags()
+}

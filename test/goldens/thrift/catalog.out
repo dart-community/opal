@@ -1,0 +1,407 @@
+# Types shared by the catalog and lending services.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-thrift-comment-line
+include "shared.thrift"
+^^^^^^^
+source-code-thrift-keyword-declaration-include
+       ^
+       source-code-thrift-whitespace
+        ^
+        source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^^^^^^^^^^
+         source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                      ^
+                      source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+
+namespace * library.catalog
+^^^^^^^^^
+source-code-thrift-keyword-declaration-namespace
+         ^
+         source-code-thrift-whitespace
+          ^
+          source-code-thrift-keyword-operator
+           ^
+           source-code-thrift-whitespace
+            ^^^^^^^
+            source-code-thrift-identifier
+                   ^
+                   source-code-thrift-punctuation-accessor
+                    ^^^^^^^
+                    source-code-thrift-identifier
+namespace java org.example.service.catalog
+^^^^^^^^^
+source-code-thrift-keyword-declaration-namespace
+         ^
+         source-code-thrift-whitespace
+          ^^^^
+          source-code-thrift-identifier
+              ^
+              source-code-thrift-whitespace
+               ^^^
+               source-code-thrift-identifier
+                  ^
+                  source-code-thrift-punctuation-accessor
+                   ^^^^^^^
+                   source-code-thrift-identifier
+                          ^
+                          source-code-thrift-punctuation-accessor
+                           ^^^^^^^
+                           source-code-thrift-identifier
+                                  ^
+                                  source-code-thrift-punctuation-accessor
+                                   ^^^^^^^
+                                   source-code-thrift-identifier
+namespace py.twisted Library.Catalog
+^^^^^^^^^
+source-code-thrift-keyword-declaration-namespace
+         ^
+         source-code-thrift-whitespace
+          ^^
+          source-code-thrift-identifier
+            ^
+            source-code-thrift-punctuation-accessor
+             ^^^^^^^
+             source-code-thrift-identifier
+                    ^
+                    source-code-thrift-whitespace
+                     ^^^^^^^
+                     source-code-thrift-identifier
+                            ^
+                            source-code-thrift-punctuation-accessor
+                             ^^^^^^^
+                             source-code-thrift-identifier
+
+typedef i64 BookId
+^^^^^^^
+source-code-thrift-keyword-declaration-typedef
+       ^
+       source-code-thrift-whitespace
+        ^^^
+        source-code-thrift-identifier-type-built-in
+           ^
+           source-code-thrift-whitespace
+            ^^^^^^
+            source-code-thrift-identifier-type
+typedef map<string, list<shared.Author>> AuthorIndex
+^^^^^^^
+source-code-thrift-keyword-declaration-typedef
+       ^
+       source-code-thrift-whitespace
+        ^^^
+        source-code-thrift-identifier-type-built-in
+           ^
+           source-code-thrift-punctuation
+            ^^^^^^
+            source-code-thrift-identifier-type-built-in
+                  ^
+                  source-code-thrift-punctuation-separator
+                   ^
+                   source-code-thrift-whitespace
+                    ^^^^
+                    source-code-thrift-identifier-type-built-in
+                        ^
+                        source-code-thrift-punctuation
+                         ^^^^^^
+                         source-code-thrift-identifier
+                               ^
+                               source-code-thrift-punctuation-accessor
+                                ^^^^^^
+                                source-code-thrift-identifier-type
+                                      ^
+                                      source-code-thrift-punctuation
+                                       ^
+                                       source-code-thrift-punctuation
+                                        ^
+                                        source-code-thrift-whitespace
+                                         ^^^^^^^^^^^
+                                         source-code-thrift-identifier-type
+
+enum Availability {
+^^^^
+source-code-thrift-keyword-declaration-enum
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^^^^^
+     source-code-thrift-identifier-type
+                 ^
+                 source-code-thrift-whitespace
+                  ^
+                  source-code-thrift-punctuation
+  Available = 1,
+^^
+source-code-thrift-whitespace
+  ^^^^^^^^^
+  source-code-thrift-identifier-special-constant
+           ^
+           source-code-thrift-whitespace
+            ^
+            source-code-thrift-keyword-operator
+             ^
+             source-code-thrift-whitespace
+              ^
+              source-code-thrift-literal-number-integer
+               ^
+               source-code-thrift-punctuation-separator
+  CheckedOut,
+^^
+source-code-thrift-whitespace
+  ^^^^^^^^^^
+  source-code-thrift-identifier-special-constant
+            ^
+            source-code-thrift-punctuation-separator
+  Lost (deprecated)
+^^
+source-code-thrift-whitespace
+  ^^^^
+  source-code-thrift-identifier-special-constant
+      ^
+      source-code-thrift-whitespace
+       ^
+       source-code-thrift-punctuation
+        ^^^^^^^^^^
+        source-code-thrift-metadata-annotation
+                  ^
+                  source-code-thrift-punctuation
+}
+^
+source-code-thrift-punctuation
+
+enum Format { Print Audio = 3 Video }
+^^^^
+source-code-thrift-keyword-declaration-enum
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^
+     source-code-thrift-identifier-type
+           ^
+           source-code-thrift-whitespace
+            ^
+            source-code-thrift-punctuation
+             ^
+             source-code-thrift-whitespace
+              ^^^^^
+              source-code-thrift-identifier-special-constant
+                   ^
+                   source-code-thrift-whitespace
+                    ^^^^^
+                    source-code-thrift-identifier-special-constant
+                         ^
+                         source-code-thrift-whitespace
+                          ^
+                          source-code-thrift-keyword-operator
+                           ^
+                           source-code-thrift-whitespace
+                            ^
+                            source-code-thrift-literal-number-integer
+                             ^
+                             source-code-thrift-whitespace
+                              ^^^^^
+                              source-code-thrift-identifier-special-constant
+                                   ^
+                                   source-code-thrift-whitespace
+                                    ^
+                                    source-code-thrift-punctuation
+
+/** A single edition of a book. */
+^^^
+source-code-thrift-comment-block-doc-comment-block-doc-begin
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   source-code-thrift-comment-block-doc-comment-block-doc-content
+                                ^^
+                                source-code-thrift-comment-block-doc-comment-block-doc-end
+struct Book {
+^^^^^^
+source-code-thrift-keyword-declaration-struct
+      ^
+      source-code-thrift-whitespace
+       ^^^^
+       source-code-thrift-identifier-type
+           ^
+           source-code-thrift-whitespace
+            ^
+            source-code-thrift-punctuation
+  1: required BookId id,
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^
+     source-code-thrift-keyword-modifier-required
+             ^
+             source-code-thrift-whitespace
+              ^^^^^^
+              source-code-thrift-identifier-type
+                    ^
+                    source-code-thrift-whitespace
+                     ^^
+                     source-code-thrift-identifier-property
+                       ^
+                       source-code-thrift-punctuation-separator
+  2: string title,
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^
+     source-code-thrift-identifier-type-built-in
+           ^
+           source-code-thrift-whitespace
+            ^^^^^
+            source-code-thrift-identifier-property
+                 ^
+                 source-code-thrift-punctuation-separator
+  3: optional list<shared.Author> authors = [],
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^
+     source-code-thrift-keyword-modifier-optional
+             ^
+             source-code-thrift-whitespace
+              ^^^^
+              source-code-thrift-identifier-type-built-in
+                  ^
+                  source-code-thrift-punctuation
+                   ^^^^^^
+                   source-code-thrift-identifier
+                         ^
+                         source-code-thrift-punctuation-accessor
+                          ^^^^^^
+                          source-code-thrift-identifier-type
+                                ^
+                                source-code-thrift-punctuation
+                                 ^
+                                 source-code-thrift-whitespace
+                                  ^^^^^^^
+                                  source-code-thrift-identifier-property
+                                         ^
+                                         source-code-thrift-whitespace
+                                          ^
+                                          source-code-thrift-keyword-operator
+                                           ^
+                                           source-code-thrift-whitespace
+                                            ^
+                                            source-code-thrift-punctuation
+                                             ^
+                                             source-code-thrift-punctuation
+                                              ^
+                                              source-code-thrift-punctuation-separator
+  4: Availability state = Availability.Available,
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^^^^^
+     source-code-thrift-identifier-type
+                 ^
+                 source-code-thrift-whitespace
+                  ^^^^^
+                  source-code-thrift-identifier-property
+                       ^
+                       source-code-thrift-whitespace
+                        ^
+                        source-code-thrift-keyword-operator
+                         ^
+                         source-code-thrift-whitespace
+                          ^^^^^^^^^^^^
+                          source-code-thrift-identifier-type
+                                      ^
+                                      source-code-thrift-punctuation-accessor
+                                       ^^^^^^^^^
+                                       source-code-thrift-identifier-special-constant
+                                                ^
+                                                source-code-thrift-punctuation-separator
+  5: optional set<string> tags
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^
+     source-code-thrift-keyword-modifier-optional
+             ^
+             source-code-thrift-whitespace
+              ^^^
+              source-code-thrift-identifier-type-built-in
+                 ^
+                 source-code-thrift-punctuation
+                  ^^^^^^
+                  source-code-thrift-identifier-type-built-in
+                        ^
+                        source-code-thrift-punctuation
+                         ^
+                         source-code-thrift-whitespace
+                          ^^^^
+                          source-code-thrift-identifier-property
+}
+^
+source-code-thrift-punctuation
+
+union LookupKey {
+^^^^^
+source-code-thrift-keyword-declaration-union
+     ^
+     source-code-thrift-whitespace
+      ^^^^^^^^^
+      source-code-thrift-identifier-type
+               ^
+               source-code-thrift-whitespace
+                ^
+                source-code-thrift-punctuation
+  1: BookId id;
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^
+     source-code-thrift-identifier-type
+           ^
+           source-code-thrift-whitespace
+            ^^
+            source-code-thrift-identifier-property
+              ^
+              source-code-thrift-punctuation
+  2: string isbn;
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^
+     source-code-thrift-identifier-type-built-in
+           ^
+           source-code-thrift-whitespace
+            ^^^^
+            source-code-thrift-identifier-property
+                ^
+                source-code-thrift-punctuation
+}
+^
+source-code-thrift-punctuation

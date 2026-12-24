@@ -1,0 +1,279 @@
+include "shared.thrift\
+^^^^^^^
+source-code-thrift-keyword-declaration-include
+       ^
+       source-code-thrift-whitespace
+        ^
+        source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^^^^^^^^^^
+         source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                      ^
+                      source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+namespace * drafts
+^^^^^^^^^
+source-code-thrift-keyword-declaration-namespace
+         ^
+         source-code-thrift-whitespace
+          ^
+          source-code-thrift-keyword-operator
+           ^
+           source-code-thrift-whitespace
+            ^^^^^^
+            source-code-thrift-identifier
+
+typedef string Title (deprecated
+^^^^^^^
+source-code-thrift-keyword-declaration-typedef
+       ^
+       source-code-thrift-whitespace
+        ^^^^^^
+        source-code-thrift-identifier-type-built-in
+              ^
+              source-code-thrift-whitespace
+               ^^^^^
+               source-code-thrift-identifier-type
+                    ^
+                    source-code-thrift-whitespace
+                     ^
+                     source-code-thrift-punctuation
+                      ^^^^^^^^^^
+                      source-code-thrift-metadata-annotation
+enum State { Open, Closed
+^^^^
+source-code-thrift-keyword-declaration-enum
+    ^
+    source-code-thrift-whitespace
+     ^^^^^
+     source-code-thrift-identifier-type
+          ^
+          source-code-thrift-whitespace
+           ^
+           source-code-thrift-punctuation
+            ^
+            source-code-thrift-whitespace
+             ^^^^
+             source-code-thrift-identifier-special-constant
+                 ^
+                 source-code-thrift-punctuation-separator
+                  ^
+                  source-code-thrift-whitespace
+                   ^^^^^^
+                   source-code-thrift-identifier-special-constant
+struct Draft {
+^^^^^^
+source-code-thrift-keyword-declaration-struct
+      ^
+      source-code-thrift-whitespace
+       ^^^^^
+       source-code-thrift-identifier-type
+            ^
+            source-code-thrift-whitespace
+             ^
+             source-code-thrift-punctuation
+  1: string title = 'Untitled
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^
+     source-code-thrift-identifier-type-built-in
+           ^
+           source-code-thrift-whitespace
+            ^^^^^
+            source-code-thrift-identifier-property
+                 ^
+                 source-code-thrift-whitespace
+                  ^
+                  source-code-thrift-keyword-operator
+                   ^
+                   source-code-thrift-whitespace
+                    ^
+                    source-code-thrift-literal-string-quoted-single-literal-string-quoted-single-begin
+                     ^^^^^^^^
+                     source-code-thrift-literal-string-quoted-single-literal-string-unquoted
+  2: optional list<string
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^
+     source-code-thrift-keyword-modifier-optional
+             ^
+             source-code-thrift-whitespace
+              ^^^^
+              source-code-thrift-identifier-type-built-in
+                  ^
+                  source-code-thrift-punctuation
+                   ^^^^^^
+                   source-code-thrift-identifier-type-built-in
+  3: string owner (label = "Author"
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^
+     source-code-thrift-identifier-type-built-in
+           ^
+           source-code-thrift-whitespace
+            ^^^^^
+            source-code-thrift-identifier-property
+                 ^
+                 source-code-thrift-whitespace
+                  ^
+                  source-code-thrift-punctuation
+                   ^^^^^
+                   source-code-thrift-metadata-annotation
+                        ^
+                        source-code-thrift-whitespace
+                         ^
+                         source-code-thrift-keyword-operator
+                          ^
+                          source-code-thrift-whitespace
+                           ^
+                           source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+                            ^^^^^^
+                            source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                                  ^
+                                  source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+  4: optional string
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^
+     source-code-thrift-keyword-modifier-optional
+             ^
+             source-code-thrift-whitespace
+              ^^^^^^
+              source-code-thrift-identifier-type-built-in
+  5: bool published = false
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^
+     source-code-thrift-identifier-type-built-in
+         ^
+         source-code-thrift-whitespace
+          ^^^^^^^^^
+          source-code-thrift-identifier-property
+                   ^
+                   source-code-thrift-whitespace
+                    ^
+                    source-code-thrift-keyword-operator
+                     ^
+                     source-code-thrift-whitespace
+                      ^^^^^
+                      source-code-thrift-literal-boolean-false
+}
+^
+source-code-thrift-punctuation
+
+const i32 LIMIT = 8
+^^^^^
+source-code-thrift-keyword-declaration-const
+     ^
+     source-code-thrift-whitespace
+      ^^^
+      source-code-thrift-identifier-type-built-in
+         ^
+         source-code-thrift-whitespace
+          ^^^^^
+          source-code-thrift-identifier-special-constant
+               ^
+               source-code-thrift-whitespace
+                ^
+                source-code-thrift-keyword-operator
+                 ^
+                 source-code-thrift-whitespace
+                  ^
+                  source-code-thrift-literal-number-integer
+
+service Editor {
+^^^^^^^
+source-code-thrift-keyword-declaration-service
+       ^
+       source-code-thrift-whitespace
+        ^^^^^^
+        source-code-thrift-identifier-type
+              ^
+              source-code-thrift-whitespace
+               ^
+               source-code-thrift-punctuation
+  void save(1: Draft draft
+^^
+source-code-thrift-whitespace
+  ^^^^
+  source-code-thrift-identifier-type-built-in
+      ^
+      source-code-thrift-whitespace
+       ^^^^
+       source-code-thrift-identifier-function
+           ^
+           source-code-thrift-punctuation
+            ^
+            source-code-thrift-literal-number-integer-field-id
+             ^
+             source-code-thrift-punctuation-separator
+              ^
+              source-code-thrift-whitespace
+               ^^^^^
+               source-code-thrift-identifier-type
+                    ^
+                    source-code-thrift-whitespace
+                     ^^^^^
+                     source-code-thrift-identifier-property
+  Draft load(1: i64 id)
+^^
+source-code-thrift-whitespace
+  ^^^^^
+  source-code-thrift-identifier-type
+       ^
+       source-code-thrift-whitespace
+        ^^^^
+        source-code-thrift-identifier-function
+            ^
+            source-code-thrift-punctuation
+             ^
+             source-code-thrift-literal-number-integer-field-id
+              ^
+              source-code-thrift-punctuation-separator
+               ^
+               source-code-thrift-whitespace
+                ^^^
+                source-code-thrift-identifier-type-built-in
+                   ^
+                   source-code-thrift-whitespace
+                    ^^
+                    source-code-thrift-identifier-property
+                      ^
+                      source-code-thrift-punctuation
+}
+^
+source-code-thrift-punctuation
+
+/* Notes for the next revision
+^^
+source-code-thrift-comment-block-comment-block-begin
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-thrift-comment-block-comment-block-content

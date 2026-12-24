@@ -37,7 +37,7 @@ final class FlatBuffersGrammar extends MatcherGrammar {
     // Types and defaults before attributes are matched above,
     // so any other name before a `(` is a method.
     _method,
-    _namespace,
+    SchemaTokens.namespace,
     _enum,
     _union,
     SchemaTokens.declaration('attribute', Tags.annotation),
@@ -60,20 +60,6 @@ final class FlatBuffersGrammar extends MatcherGrammar {
   static final Matcher _method = Matcher.wrapped(
     begin: Matcher.regex('$_identifier(?=\\s*\\()', tag: Tags.function),
     end: Matcher.verbatim('(', tag: Tags.punctuation),
-  );
-
-  /// A `namespace` declaration, such as `namespace MyGame.Sample`.
-  ///
-  /// Each part is an ordinary name, even if it's capitalized or a keyword.
-  static final Matcher _namespace = Matcher.wrapped(
-    begin: Matcher.keywords(['namespace'], baseTag: Tags.declarationKeyword),
-    // A missing `;` shouldn't extend the namespace onto the next line.
-    end: Matcher.regex(r'(?=[^\w.\s]|$)'),
-    content: Matcher.options([
-      Matcher.regex(_identifier, tag: Tags.identifier),
-      Matcher.verbatim('.', tag: Tags.accessor),
-    ]),
-    literal: false,
   );
 
   /// An `enum` declaration, such as `enum Color:byte { Red, Green }`.

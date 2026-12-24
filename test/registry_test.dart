@@ -231,6 +231,14 @@ void main() {
         expect(BuiltInLanguages.all, contains(BuiltInLanguages.textProto));
       });
 
+      test('includes Apache Thrift IDL', () {
+        for (final name in ['thrift', 'THRIFT', ' Thrift ']) {
+          expect(registry[name], same(BuiltInLanguages.thrift));
+        }
+        expect(BuiltInLanguages.thrift.name, 'thrift');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.thrift));
+      });
+
       test('includes rust language and fallback', () {
         for (final name in ['rust', 'rs', 'RUST', ' RS ']) {
           expect(registry[name], same(BuiltInLanguages.rust));

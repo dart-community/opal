@@ -1,0 +1,20 @@
+/* Calibration settings for the first two probes.
+   Offsets are in degrees Celsius. */
+const i8 OFFSET = -3
+const byte MASK = 0x7F
+const list<double> SCALES = [.5, +1.25, -2.5e-3, 1E6]
+const map<i16, bool> ENABLED = {1: true, 2: false}
+const map<string, list<i32>> samples = {
+  "inlet": [12, 14],
+  "outlet": [18, 20]
+}
+
+const string HEADER = "Probe\t\"Room\"\r\n"
+const string PATH = 'Lab\\Sam\'s probe'
+
+struct Probe {
+  1: uuid id
+  2: i8 offset = OFFSET
+  3: bool active = true // Set during installation.
+  4: bool archived = false
+}

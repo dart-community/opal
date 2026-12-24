@@ -1,0 +1,39 @@
+cpp_include "audit.h"
+
+typedef string (format = "RFC 3339") timestamp
+typedef set cpp_type "audit::Tags" <string> Tags
+
+struct audit_record {
+  1: timestamp recorded_at
+  2: string (format = "hostname") service (audit.key)
+  3: optional binary payload (
+    wire.codec = 'gzip',
+    sensitive
+  )
+  4: optional string summary (deprecated)
+  5: optional Tags tags
+} (
+  audit.category = "access",
+  immutable
+)
+
+struct audit_session {
+  1: string uuid
+  2: i64 expires (
+    // Shown next to each session.
+    label = "Expires"
+
+    format = "relative"
+  )
+  3: optional string(
+    format = "hostname"
+  ) origin
+}
+
+service Audit {
+  void submit(1: audit_record record) (deprecated = "Use submitBatch")
+}
+
+service BatchAudit extends Audit {
+  void submitBatch(1: map<timestamp, audit_record> records)
+}

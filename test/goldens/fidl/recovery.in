@@ -1,0 +1,15 @@
+@doc("Unclosed documentation
+type Draft = struct {
+    name string:32;
+    values vector<array<byte, 4>
+    enabled bool;
+};
+
+const BAD string = "bad \q and \u{123";
+const PATH string = "trailing \
+const LIMIT uint32 = 8;
+
+open protocol Editor {
+    flexible Save(Draft) -> (
+    strict Reset() -> ();
+};

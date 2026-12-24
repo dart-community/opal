@@ -1,0 +1,227 @@
+// Limits for the temperature sensor.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-fidl-comment-line
+const MIN_TEMPERATURE float32 = -273.15;
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^^^^^^^^^^
+      source-code-fidl-identifier-special-constant
+                     ^
+                     source-code-fidl-whitespace
+                      ^^^^^^^
+                      source-code-fidl-identifier-type-built-in
+                             ^
+                             source-code-fidl-whitespace
+                              ^
+                              source-code-fidl-keyword-operator
+                               ^
+                               source-code-fidl-whitespace
+                                ^^^^^^^
+                                source-code-fidl-literal-number-float
+                                       ^
+                                       source-code-fidl-punctuation
+const EPSILON float64 = 1.25e-6;
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^^
+      source-code-fidl-identifier-special-constant
+             ^
+             source-code-fidl-whitespace
+              ^^^^^^^
+              source-code-fidl-identifier-type-built-in
+                     ^
+                     source-code-fidl-whitespace
+                      ^
+                      source-code-fidl-keyword-operator
+                       ^
+                       source-code-fidl-whitespace
+                        ^^^^^^^
+                        source-code-fidl-literal-number-float
+                               ^
+                               source-code-fidl-punctuation
+const SAMPLE_RATE float64 = 1E3;
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^^^^^^
+      source-code-fidl-identifier-special-constant
+                 ^
+                 source-code-fidl-whitespace
+                  ^^^^^^^
+                  source-code-fidl-identifier-type-built-in
+                         ^
+                         source-code-fidl-whitespace
+                          ^
+                          source-code-fidl-keyword-operator
+                           ^
+                           source-code-fidl-whitespace
+                            ^^^
+                            source-code-fidl-literal-number-float
+                               ^
+                               source-code-fidl-punctuation
+const OFFSET int8 = -5;
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^
+      source-code-fidl-identifier-special-constant
+            ^
+            source-code-fidl-whitespace
+             ^^^^
+             source-code-fidl-identifier-type-built-in
+                 ^
+                 source-code-fidl-whitespace
+                  ^
+                  source-code-fidl-keyword-operator
+                   ^
+                   source-code-fidl-whitespace
+                    ^^
+                    source-code-fidl-literal-number-integer
+                      ^
+                      source-code-fidl-punctuation
+const DEFAULT_MODE uint32 = 0644;
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^^^^^^^
+      source-code-fidl-identifier-special-constant
+                  ^
+                  source-code-fidl-whitespace
+                   ^^^^^^
+                   source-code-fidl-identifier-type-built-in
+                         ^
+                         source-code-fidl-whitespace
+                          ^
+                          source-code-fidl-keyword-operator
+                           ^
+                           source-code-fidl-whitespace
+                            ^^^^
+                            source-code-fidl-literal-number-integer
+                                ^
+                                source-code-fidl-punctuation
+
+//// Display settings
+^^^^^^^^^^^^^^^^^^^^^
+source-code-fidl-comment-line
+/// One row of the report, including its line ending.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-fidl-comment-block-doc
+const HEADER string = "\"name\"\tvalue (\u{b0}C)\r\n";
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^
+      source-code-fidl-identifier-special-constant
+            ^
+            source-code-fidl-whitespace
+             ^^^^^^
+             source-code-fidl-identifier-type-built-in
+                   ^
+                   source-code-fidl-whitespace
+                    ^
+                    source-code-fidl-keyword-operator
+                     ^
+                     source-code-fidl-whitespace
+                      ^
+                      source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                       ^^
+                       source-code-fidl-literal-string-quoted-double-literal-string-escape
+                         ^^^^
+                         source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                             ^^
+                             source-code-fidl-literal-string-quoted-double-literal-string-escape
+                               ^^
+                               source-code-fidl-literal-string-quoted-double-literal-string-escape
+                                 ^^^^^^^
+                                 source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                                        ^^^^^^
+                                        source-code-fidl-literal-string-quoted-double-literal-string-escape
+                                              ^^
+                                              source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                                                ^^
+                                                source-code-fidl-literal-string-quoted-double-literal-string-escape
+                                                  ^^
+                                                  source-code-fidl-literal-string-quoted-double-literal-string-escape
+                                                    ^
+                                                    source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                                     ^
+                                                     source-code-fidl-punctuation
+const PREFIX string = "sensors\\room//";
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^
+      source-code-fidl-identifier-special-constant
+            ^
+            source-code-fidl-whitespace
+             ^^^^^^
+             source-code-fidl-identifier-type-built-in
+                   ^
+                   source-code-fidl-whitespace
+                    ^
+                    source-code-fidl-keyword-operator
+                     ^
+                     source-code-fidl-whitespace
+                      ^
+                      source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                       ^^^^^^^
+                       source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                              ^^
+                              source-code-fidl-literal-string-quoted-double-literal-string-escape
+                                ^^^^^^
+                                source-code-fidl-literal-string-quoted-double-literal-string-unquoted
+                                      ^
+                                      source-code-fidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                       ^
+                                       source-code-fidl-punctuation
+const SHOW_UNITS bool = true;
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^^^^^^
+      source-code-fidl-identifier-special-constant
+                ^
+                source-code-fidl-whitespace
+                 ^^^^
+                 source-code-fidl-identifier-type-built-in
+                     ^
+                     source-code-fidl-whitespace
+                      ^
+                      source-code-fidl-keyword-operator
+                       ^
+                       source-code-fidl-whitespace
+                        ^^^^
+                        source-code-fidl-literal-boolean-true
+                            ^
+                            source-code-fidl-punctuation
+const DEBUG bool = false;
+^^^^^
+source-code-fidl-keyword-declaration-const
+     ^
+     source-code-fidl-whitespace
+      ^^^^^
+      source-code-fidl-identifier-special-constant
+           ^
+           source-code-fidl-whitespace
+            ^^^^
+            source-code-fidl-identifier-type-built-in
+                ^
+                source-code-fidl-whitespace
+                 ^
+                 source-code-fidl-keyword-operator
+                  ^
+                  source-code-fidl-whitespace
+                   ^^^^^
+                   source-code-fidl-literal-boolean-false
+                        ^
+                        source-code-fidl-punctuation

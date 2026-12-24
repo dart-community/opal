@@ -1,0 +1,26 @@
+library example.storage;
+
+using fuchsia.io as io;
+using zx;
+
+/// Opens a store and reports changes to its entries.
+@discoverable
+@transport("Channel")
+open protocol Store {
+    compose io.Node;
+
+    @selector("Read")
+    strict Get(struct { key Key; }) -> (Entry) error zx.Status;
+    flexible Watch(resource struct {
+        observer server_end:Observer;
+    });
+    flexible -> OnChange(struct { key Key; });
+};
+
+ajar protocol Observer {
+    strict Next() -> (struct { entries vector<Entry>:MAX; });
+};
+
+service Storage {
+    store client_end:Store;
+};

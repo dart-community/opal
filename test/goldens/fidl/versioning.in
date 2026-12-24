@@ -1,0 +1,17 @@
+@available(added=1)
+library example.devices;
+
+type State = strict(removed=2) flexible(added=2) enum : uint32 {
+    OFFLINE = 0;
+    ONLINE = 1;
+    @available(added=2)
+    @unknown
+    UNKNOWN = 255;
+};
+
+closed protocol Monitor {
+    @available(deprecated=3, removed=HEAD, note="Use Watch instead.")
+    strict Get() -> (struct { state State; });
+    @available(added=NEXT)
+    strict Watch() -> (struct { state State; });
+};

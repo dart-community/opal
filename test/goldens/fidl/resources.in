@@ -1,0 +1,22 @@
+library example.session;
+
+using example.storage;
+using zx;
+
+type Data = flexible resource union {
+    1: bytes vector<uint8>:4096;
+    2: buffer zx.Handle:<VMO, zx.Rights.READ | zx.Rights.MAP, optional>;
+};
+
+type Session = resource struct {
+    channel zx.Handle:CHANNEL;
+    data Data:optional;
+    store client_end:<example.storage.Store, optional>;
+};
+
+resource_definition Handle : uint32 {
+    properties {
+        subtype ObjType;
+        rights Rights;
+    };
+};

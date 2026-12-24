@@ -3,6 +3,7 @@
 - Add support for Protocol Buffers (`protobuf`, `proto`).
 - Add support for Protobuf Text Format
   (`textproto`, `txtpb`, `pbtxt`, `textpb`).
+- Add support for FIDL (`fidl`).
 
 ## 0.4.0
 

@@ -1,0 +1,33 @@
+library example.storage;
+
+using fuchsia.io as io;
+
+const MAX_KEY_BYTES uint64 = 255;
+alias Key = string:MAX_KEY_BYTES;
+
+type Access = strict bits : uint16 {
+    READ = 0x01;
+    WRITE = 0b10;
+};
+const READ_WRITE Access = Access.READ | Access.WRITE;
+
+type Axis = flexible enum {
+    X = 0;
+    Y = 1;
+};
+
+type Entry = struct {
+    id uint64:nonzero;
+    key Key;
+    path io.Path;
+    checksum array<byte, 16>;
+    parent box<Entry>;
+};
+
+type Options = table {
+    1: access Access;
+    3: labels vector<string:64>:<32, optional>;
+    4: owner @generated_name("Owner") struct {
+        name string:128;
+    };
+};

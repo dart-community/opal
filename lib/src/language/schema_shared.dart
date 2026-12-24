@@ -3,8 +3,7 @@ import 'package:meta/meta.dart';
 import '../matcher.dart';
 import '../tag.dart';
 
-/// Lexical rules shared by schemas such as
-/// FlatBuffers schemas and Protocol Buffers schemas.
+/// Lexical rules shared by FlatBuffers, Protocol Buffers, and Thrift.
 @internal
 abstract final class SchemaTokens {
   /// A tag for enum values, such as `UNAVAILABLE`.
@@ -30,6 +29,23 @@ abstract final class SchemaTokens {
     ]);
   }
 
+  /// A `namespace` declaration, such as `namespace MyGame.Sample`.
+  ///
+  /// Each part is an ordinary name, even if it's capitalized or a keyword.
+  static final Matcher namespace = Matcher.wrapped(
+    begin: Matcher.keywords(['namespace'], baseTag: Tags.declarationKeyword),
+    // A missing `;` shouldn't extend the namespace onto the next line.
+    end: Matcher.regex(r'(?=[^\w.*\s]|$)'),
+    content: Matcher.options([
+      Matcher.regex(identifier, tag: Tags.identifier),
+      Matcher.verbatim('.', tag: Tags.accessor),
+      // Only Thrift allows a wildcard scope, such as in `namespace * io`,
+      // but a `*` has no other meaning in FlatBuffers.
+      Matcher.verbatim('*', tag: Tags.operator),
+    ]),
+    literal: false,
+  );
+
   /// A single hexadecimal digit of either case.
   static const String _hexDigit = r'[\da-fA-F]';
 
@@ -47,7 +63,7 @@ abstract final class SchemaTokens {
   /// since each grammar has its own rules for them.
   static final Matcher numbers = Matcher.options([
     // Only Text Format allows an `f` suffix, such as in `1.5F` and `10f`,
-    // but it has no other meaning in either schema language.
+    // but it has no other meaning in the schema languages.
     Matcher.regex(
       '[+-]?(?:$_fraction(?:$_exponent)?|\\d+$_exponent)(?:[fF]\\b)?',
       tag: Tags.floatLiteral,
@@ -87,19 +103,23 @@ abstract final class SchemaTokens {
   );
 
   /// A `/* ... */` comment ends at the first `*/` without nesting.
-  static final Matcher blockComment = Matcher.wrapped(
-    begin: Matcher.verbatim(
-      '/*',
-      tag: const Tag('begin', parent: Tags.blockComment),
-    ),
-    end: Matcher.verbatim(
-      '*/',
-      tag: const Tag('end', parent: Tags.blockComment),
-    ),
+  static final Matcher blockComment = _blockComment(r'/\*', Tags.blockComment);
+
+  /// A `/** ... */` comment that documents the declaration after it.
+  ///
+  /// Leave `/**/` to [blockComment] so its closing `*/` stays intact.
+  static final Matcher docComment = _blockComment(
+    r'/\*\*(?!/)',
+    Tags.docComment,
+  );
+
+  static Matcher _blockComment(String opener, Tag tag) => Matcher.wrapped(
+    begin: Matcher.regex(opener, tag: Tag('begin', parent: tag)),
+    end: Matcher.verbatim('*/', tag: Tag('end', parent: tag)),
     content: Matcher.regex(
       r'(?:[^*]|\*(?!/))+',
-      tag: const Tag('content', parent: Tags.blockComment),
+      tag: Tag('content', parent: tag),
     ),
-    tag: Tags.blockComment,
+    tag: tag,
   );
 }

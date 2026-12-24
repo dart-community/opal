@@ -5,6 +5,7 @@
   (`textproto`, `txtpb`, `pbtxt`, `textpb`).
 - Add support for FIDL (`fidl`).
 - Add support for FlatBuffers schemas (`flatbuffers`, `fbs`).
+- Add support for Apache Thrift IDL (`thrift`).
 
 ## 0.4.0
 

@@ -1,0 +1,658 @@
+cpp_include "audit.h"
+^^^^^^^^^^^
+source-code-thrift-keyword-declaration-cpp_include
+           ^
+           source-code-thrift-whitespace
+            ^
+            source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+             ^^^^^^^
+             source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                    ^
+                    source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+
+typedef string (format = "RFC 3339") timestamp
+^^^^^^^
+source-code-thrift-keyword-declaration-typedef
+       ^
+       source-code-thrift-whitespace
+        ^^^^^^
+        source-code-thrift-identifier-type-built-in
+              ^
+              source-code-thrift-whitespace
+               ^
+               source-code-thrift-punctuation
+                ^^^^^^
+                source-code-thrift-metadata-annotation
+                      ^
+                      source-code-thrift-whitespace
+                       ^
+                       source-code-thrift-keyword-operator
+                        ^
+                        source-code-thrift-whitespace
+                         ^
+                         source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+                          ^^^^^^^^
+                          source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                                  ^
+                                  source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+                                   ^
+                                   source-code-thrift-punctuation
+                                    ^
+                                    source-code-thrift-whitespace
+                                     ^^^^^^^^^
+                                     source-code-thrift-identifier-type
+typedef set cpp_type "audit::Tags" <string> Tags
+^^^^^^^
+source-code-thrift-keyword-declaration-typedef
+       ^
+       source-code-thrift-whitespace
+        ^^^
+        source-code-thrift-identifier-type-built-in
+           ^
+           source-code-thrift-whitespace
+            ^^^^^^^^
+            source-code-thrift-keyword-modifier-cpp_type
+                    ^
+                    source-code-thrift-whitespace
+                     ^
+                     source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+                      ^^^^^^^^^^^
+                      source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                                 ^
+                                 source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+                                  ^
+                                  source-code-thrift-whitespace
+                                   ^
+                                   source-code-thrift-punctuation
+                                    ^^^^^^
+                                    source-code-thrift-identifier-type-built-in
+                                          ^
+                                          source-code-thrift-punctuation
+                                           ^
+                                           source-code-thrift-whitespace
+                                            ^^^^
+                                            source-code-thrift-identifier-type
+typedef string token (sensitive immutable)
+^^^^^^^
+source-code-thrift-keyword-declaration-typedef
+       ^
+       source-code-thrift-whitespace
+        ^^^^^^
+        source-code-thrift-identifier-type-built-in
+              ^
+              source-code-thrift-whitespace
+               ^^^^^
+               source-code-thrift-identifier-type
+                    ^
+                    source-code-thrift-whitespace
+                     ^
+                     source-code-thrift-punctuation
+                      ^^^^^^^^^
+                      source-code-thrift-metadata-annotation
+                               ^
+                               source-code-thrift-whitespace
+                                ^^^^^^^^^
+                                source-code-thrift-metadata-annotation
+                                         ^
+                                         source-code-thrift-punctuation
+
+enum audit_level { Info, Trace (deprecated hidden) }
+^^^^
+source-code-thrift-keyword-declaration-enum
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^^^^
+     source-code-thrift-identifier-type
+                ^
+                source-code-thrift-whitespace
+                 ^
+                 source-code-thrift-punctuation
+                  ^
+                  source-code-thrift-whitespace
+                   ^^^^
+                   source-code-thrift-identifier-special-constant
+                       ^
+                       source-code-thrift-punctuation-separator
+                        ^
+                        source-code-thrift-whitespace
+                         ^^^^^
+                         source-code-thrift-identifier-special-constant
+                              ^
+                              source-code-thrift-whitespace
+                               ^
+                               source-code-thrift-punctuation
+                                ^^^^^^^^^^
+                                source-code-thrift-metadata-annotation
+                                          ^
+                                          source-code-thrift-whitespace
+                                           ^^^^^^
+                                           source-code-thrift-metadata-annotation
+                                                 ^
+                                                 source-code-thrift-punctuation
+                                                  ^
+                                                  source-code-thrift-whitespace
+                                                   ^
+                                                   source-code-thrift-punctuation
+
+struct audit_record {
+^^^^^^
+source-code-thrift-keyword-declaration-struct
+      ^
+      source-code-thrift-whitespace
+       ^^^^^^^^^^^^
+       source-code-thrift-identifier-type
+                   ^
+                   source-code-thrift-whitespace
+                    ^
+                    source-code-thrift-punctuation
+  1: timestamp recorded_at
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^^
+     source-code-thrift-identifier-type
+              ^
+              source-code-thrift-whitespace
+               ^^^^^^^^^^^
+               source-code-thrift-identifier-property
+  2: string (format = "hostname") service (audit.key)
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^
+     source-code-thrift-identifier-type-built-in
+           ^
+           source-code-thrift-whitespace
+            ^
+            source-code-thrift-punctuation
+             ^^^^^^
+             source-code-thrift-metadata-annotation
+                   ^
+                   source-code-thrift-whitespace
+                    ^
+                    source-code-thrift-keyword-operator
+                     ^
+                     source-code-thrift-whitespace
+                      ^
+                      source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+                       ^^^^^^^^
+                       source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                               ^
+                               source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+                                ^
+                                source-code-thrift-punctuation
+                                 ^
+                                 source-code-thrift-whitespace
+                                  ^^^^^^^
+                                  source-code-thrift-identifier-property
+                                         ^
+                                         source-code-thrift-whitespace
+                                          ^
+                                          source-code-thrift-punctuation
+                                           ^^^^^^^^^
+                                           source-code-thrift-metadata-annotation
+                                                    ^
+                                                    source-code-thrift-punctuation
+  3: optional binary payload (
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^
+     source-code-thrift-keyword-modifier-optional
+             ^
+             source-code-thrift-whitespace
+              ^^^^^^
+              source-code-thrift-identifier-type-built-in
+                    ^
+                    source-code-thrift-whitespace
+                     ^^^^^^^
+                     source-code-thrift-identifier-property
+                            ^
+                            source-code-thrift-whitespace
+                             ^
+                             source-code-thrift-punctuation
+    wire.codec = 'gzip',
+^^^^
+source-code-thrift-whitespace
+    ^^^^^^^^^^
+    source-code-thrift-metadata-annotation
+              ^
+              source-code-thrift-whitespace
+               ^
+               source-code-thrift-keyword-operator
+                ^
+                source-code-thrift-whitespace
+                 ^
+                 source-code-thrift-literal-string-quoted-single-literal-string-quoted-single-begin
+                  ^^^^
+                  source-code-thrift-literal-string-quoted-single-literal-string-unquoted
+                      ^
+                      source-code-thrift-literal-string-quoted-single-literal-string-quoted-single-end
+                       ^
+                       source-code-thrift-punctuation-separator
+    sensitive
+^^^^
+source-code-thrift-whitespace
+    ^^^^^^^^^
+    source-code-thrift-metadata-annotation
+  )
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-punctuation
+  4: optional string summary (deprecated)
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^
+     source-code-thrift-keyword-modifier-optional
+             ^
+             source-code-thrift-whitespace
+              ^^^^^^
+              source-code-thrift-identifier-type-built-in
+                    ^
+                    source-code-thrift-whitespace
+                     ^^^^^^^
+                     source-code-thrift-identifier-property
+                            ^
+                            source-code-thrift-whitespace
+                             ^
+                             source-code-thrift-punctuation
+                              ^^^^^^^^^^
+                              source-code-thrift-metadata-annotation
+                                        ^
+                                        source-code-thrift-punctuation
+  5: optional Tags tags
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^
+     source-code-thrift-keyword-modifier-optional
+             ^
+             source-code-thrift-whitespace
+              ^^^^
+              source-code-thrift-identifier-type
+                  ^
+                  source-code-thrift-whitespace
+                   ^^^^
+                   source-code-thrift-identifier-property
+} (
+^
+source-code-thrift-punctuation
+ ^
+ source-code-thrift-whitespace
+  ^
+  source-code-thrift-punctuation
+  audit.category = "access",
+^^
+source-code-thrift-whitespace
+  ^^^^^^^^^^^^^^
+  source-code-thrift-metadata-annotation
+                ^
+                source-code-thrift-whitespace
+                 ^
+                 source-code-thrift-keyword-operator
+                  ^
+                  source-code-thrift-whitespace
+                   ^
+                   source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^^
+                    source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                          ^
+                          source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+                           ^
+                           source-code-thrift-punctuation-separator
+  immutable
+^^
+source-code-thrift-whitespace
+  ^^^^^^^^^
+  source-code-thrift-metadata-annotation
+)
+^
+source-code-thrift-punctuation
+
+struct audit_session {
+^^^^^^
+source-code-thrift-keyword-declaration-struct
+      ^
+      source-code-thrift-whitespace
+       ^^^^^^^^^^^^^
+       source-code-thrift-identifier-type
+                    ^
+                    source-code-thrift-whitespace
+                     ^
+                     source-code-thrift-punctuation
+  1: string uuid
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^
+     source-code-thrift-identifier-type-built-in
+           ^
+           source-code-thrift-whitespace
+            ^^^^
+            source-code-thrift-identifier-property
+  2: i64 expires (
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^
+     source-code-thrift-identifier-type-built-in
+        ^
+        source-code-thrift-whitespace
+         ^^^^^^^
+         source-code-thrift-identifier-property
+                ^
+                source-code-thrift-whitespace
+                 ^
+                 source-code-thrift-punctuation
+    // Shown next to each session.
+^^^^
+source-code-thrift-whitespace
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    source-code-thrift-comment-line
+    label = "Expires"
+^^^^
+source-code-thrift-whitespace
+    ^^^^^
+    source-code-thrift-metadata-annotation
+         ^
+         source-code-thrift-whitespace
+          ^
+          source-code-thrift-keyword-operator
+           ^
+           source-code-thrift-whitespace
+            ^
+            source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+             ^^^^^^^
+             source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                    ^
+                    source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+
+    format = "relative"
+^^^^
+source-code-thrift-whitespace
+    ^^^^^^
+    source-code-thrift-metadata-annotation
+          ^
+          source-code-thrift-whitespace
+           ^
+           source-code-thrift-keyword-operator
+            ^
+            source-code-thrift-whitespace
+             ^
+             source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+              ^^^^^^^^
+              source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                      ^
+                      source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+  )
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-punctuation
+  3: optional string(
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^
+     source-code-thrift-keyword-modifier-optional
+             ^
+             source-code-thrift-whitespace
+              ^^^^^^
+              source-code-thrift-identifier-type-built-in
+                    ^
+                    source-code-thrift-punctuation
+    format = "hostname"
+^^^^
+source-code-thrift-whitespace
+    ^^^^^^
+    source-code-thrift-metadata-annotation
+          ^
+          source-code-thrift-whitespace
+           ^
+           source-code-thrift-keyword-operator
+            ^
+            source-code-thrift-whitespace
+             ^
+             source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+              ^^^^^^^^
+              source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                      ^
+                      source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+  ) origin
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-punctuation
+   ^
+   source-code-thrift-whitespace
+    ^^^^^^
+    source-code-thrift-identifier-property
+  4: token key (sensitive deprecated)
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^
+     source-code-thrift-identifier-type
+          ^
+          source-code-thrift-whitespace
+           ^^^
+           source-code-thrift-identifier-property
+              ^
+              source-code-thrift-whitespace
+               ^
+               source-code-thrift-punctuation
+                ^^^^^^^^^
+                source-code-thrift-metadata-annotation
+                         ^
+                         source-code-thrift-whitespace
+                          ^^^^^^^^^^
+                          source-code-thrift-metadata-annotation
+                                    ^
+                                    source-code-thrift-punctuation
+} (immutable internal)
+^
+source-code-thrift-punctuation
+ ^
+ source-code-thrift-whitespace
+  ^
+  source-code-thrift-punctuation
+   ^^^^^^^^^
+   source-code-thrift-metadata-annotation
+            ^
+            source-code-thrift-whitespace
+             ^^^^^^^^
+             source-code-thrift-metadata-annotation
+                     ^
+                     source-code-thrift-punctuation
+
+service Audit {
+^^^^^^^
+source-code-thrift-keyword-declaration-service
+       ^
+       source-code-thrift-whitespace
+        ^^^^^
+        source-code-thrift-identifier-type
+             ^
+             source-code-thrift-whitespace
+              ^
+              source-code-thrift-punctuation
+  void submit(1: audit_record record) (deprecated = "Use submitBatch")
+^^
+source-code-thrift-whitespace
+  ^^^^
+  source-code-thrift-identifier-type-built-in
+      ^
+      source-code-thrift-whitespace
+       ^^^^^^
+       source-code-thrift-identifier-function
+             ^
+             source-code-thrift-punctuation
+              ^
+              source-code-thrift-literal-number-integer-field-id
+               ^
+               source-code-thrift-punctuation-separator
+                ^
+                source-code-thrift-whitespace
+                 ^^^^^^^^^^^^
+                 source-code-thrift-identifier-type
+                             ^
+                             source-code-thrift-whitespace
+                              ^^^^^^
+                              source-code-thrift-identifier-property
+                                    ^
+                                    source-code-thrift-punctuation
+                                     ^
+                                     source-code-thrift-whitespace
+                                      ^
+                                      source-code-thrift-punctuation
+                                       ^^^^^^^^^^
+                                       source-code-thrift-metadata-annotation
+                                                 ^
+                                                 source-code-thrift-whitespace
+                                                  ^
+                                                  source-code-thrift-keyword-operator
+                                                   ^
+                                                   source-code-thrift-whitespace
+                                                    ^
+                                                    source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                     ^^^^^^^^^^^^^^^
+                                                     source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                                                                    ^
+                                                                    source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+                                                                     ^
+                                                                     source-code-thrift-punctuation
+  void flush() (deprecated internal)
+^^
+source-code-thrift-whitespace
+  ^^^^
+  source-code-thrift-identifier-type-built-in
+      ^
+      source-code-thrift-whitespace
+       ^^^^^
+       source-code-thrift-identifier-function
+            ^
+            source-code-thrift-punctuation
+             ^
+             source-code-thrift-punctuation
+              ^
+              source-code-thrift-whitespace
+               ^
+               source-code-thrift-punctuation
+                ^^^^^^^^^^
+                source-code-thrift-metadata-annotation
+                          ^
+                          source-code-thrift-whitespace
+                           ^^^^^^^^
+                           source-code-thrift-metadata-annotation
+                                   ^
+                                   source-code-thrift-punctuation
+}
+^
+source-code-thrift-punctuation
+
+service BatchAudit extends Audit {
+^^^^^^^
+source-code-thrift-keyword-declaration-service
+       ^
+       source-code-thrift-whitespace
+        ^^^^^^^^^^
+        source-code-thrift-identifier-type
+                  ^
+                  source-code-thrift-whitespace
+                   ^^^^^^^
+                   source-code-thrift-keyword-extends
+                          ^
+                          source-code-thrift-whitespace
+                           ^^^^^
+                           source-code-thrift-identifier-type
+                                ^
+                                source-code-thrift-whitespace
+                                 ^
+                                 source-code-thrift-punctuation
+  void submitBatch(1: map<timestamp, audit_record> records)
+^^
+source-code-thrift-whitespace
+  ^^^^
+  source-code-thrift-identifier-type-built-in
+      ^
+      source-code-thrift-whitespace
+       ^^^^^^^^^^^
+       source-code-thrift-identifier-function
+                  ^
+                  source-code-thrift-punctuation
+                   ^
+                   source-code-thrift-literal-number-integer-field-id
+                    ^
+                    source-code-thrift-punctuation-separator
+                     ^
+                     source-code-thrift-whitespace
+                      ^^^
+                      source-code-thrift-identifier-type-built-in
+                         ^
+                         source-code-thrift-punctuation
+                          ^^^^^^^^^
+                          source-code-thrift-identifier-type
+                                   ^
+                                   source-code-thrift-punctuation-separator
+                                    ^
+                                    source-code-thrift-whitespace
+                                     ^^^^^^^^^^^^
+                                     source-code-thrift-identifier-type
+                                                 ^
+                                                 source-code-thrift-punctuation
+                                                  ^
+                                                  source-code-thrift-whitespace
+                                                   ^^^^^^^
+                                                   source-code-thrift-identifier-property
+                                                          ^
+                                                          source-code-thrift-punctuation
+}
+^
+source-code-thrift-punctuation

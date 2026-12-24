@@ -1,0 +1,22 @@
+include "shared.thrift\
+namespace * drafts
+
+typedef string Title (deprecated
+enum State { Open, Closed
+struct Draft {
+  1: string title = 'Untitled
+  2: optional list<string
+  3: string owner (label = "Author"
+  4: optional string
+  5: bool published = false
+}
+
+const i32 LIMIT = 8
+
+service Editor {
+  void reset() (deprecated
+  void save(1: Draft draft
+  Draft load(1: i64 id)
+}
+
+/* Notes for the next revision

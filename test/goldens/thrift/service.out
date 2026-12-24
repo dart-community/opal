@@ -1,0 +1,380 @@
+include "catalog.thrift"
+^^^^^^^
+source-code-thrift-keyword-declaration-include
+       ^
+       source-code-thrift-whitespace
+        ^
+        source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^^^^^^^^^^^
+         source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                       ^
+                       source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+include "shared.thrift"
+^^^^^^^
+source-code-thrift-keyword-declaration-include
+       ^
+       source-code-thrift-whitespace
+        ^
+        source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^^^^^^^^^^
+         source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                      ^
+                      source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+
+exception NotFound {
+^^^^^^^^^
+source-code-thrift-keyword-declaration-exception
+         ^
+         source-code-thrift-whitespace
+          ^^^^^^^^
+          source-code-thrift-identifier-type
+                  ^
+                  source-code-thrift-whitespace
+                   ^
+                   source-code-thrift-punctuation
+  1: catalog.LookupKey key
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^
+     source-code-thrift-identifier
+            ^
+            source-code-thrift-punctuation-accessor
+             ^^^^^^^^^
+             source-code-thrift-identifier-type
+                      ^
+                      source-code-thrift-whitespace
+                       ^^^
+                       source-code-thrift-identifier-property
+  2: string message
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^
+     source-code-thrift-identifier-type-built-in
+           ^
+           source-code-thrift-whitespace
+            ^^^^^^^
+            source-code-thrift-identifier-property
+}
+^
+source-code-thrift-punctuation
+
+service Library extends shared.Health {
+^^^^^^^
+source-code-thrift-keyword-declaration-service
+       ^
+       source-code-thrift-whitespace
+        ^^^^^^^
+        source-code-thrift-identifier-type
+               ^
+               source-code-thrift-whitespace
+                ^^^^^^^
+                source-code-thrift-keyword-extends
+                       ^
+                       source-code-thrift-whitespace
+                        ^^^^^^
+                        source-code-thrift-identifier
+                              ^
+                              source-code-thrift-punctuation-accessor
+                               ^^^^^^
+                               source-code-thrift-identifier-type
+                                     ^
+                                     source-code-thrift-whitespace
+                                      ^
+                                      source-code-thrift-punctuation
+  void ping(),
+^^
+source-code-thrift-whitespace
+  ^^^^
+  source-code-thrift-identifier-type-built-in
+      ^
+      source-code-thrift-whitespace
+       ^^^^
+       source-code-thrift-identifier-function
+           ^
+           source-code-thrift-punctuation
+            ^
+            source-code-thrift-punctuation
+             ^
+             source-code-thrift-punctuation-separator
+
+  /**
+^^
+source-code-thrift-whitespace
+  ^^^
+  source-code-thrift-comment-block-doc-comment-block-doc-begin
+   * Look up a book by ID or ISBN.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-thrift-comment-block-doc-comment-block-doc-content
+   */
+^^^
+source-code-thrift-comment-block-doc-comment-block-doc-content
+   ^^
+   source-code-thrift-comment-block-doc-comment-block-doc-end
+  catalog.Book find(1: catalog.LookupKey key) throws (
+^^
+source-code-thrift-whitespace
+  ^^^^^^^
+  source-code-thrift-identifier
+         ^
+         source-code-thrift-punctuation-accessor
+          ^^^^
+          source-code-thrift-identifier-type
+              ^
+              source-code-thrift-whitespace
+               ^^^^
+               source-code-thrift-identifier-function
+                   ^
+                   source-code-thrift-punctuation
+                    ^
+                    source-code-thrift-literal-number-integer-field-id
+                     ^
+                     source-code-thrift-punctuation-separator
+                      ^
+                      source-code-thrift-whitespace
+                       ^^^^^^^
+                       source-code-thrift-identifier
+                              ^
+                              source-code-thrift-punctuation-accessor
+                               ^^^^^^^^^
+                               source-code-thrift-identifier-type
+                                        ^
+                                        source-code-thrift-whitespace
+                                         ^^^
+                                         source-code-thrift-identifier-property
+                                            ^
+                                            source-code-thrift-punctuation
+                                             ^
+                                             source-code-thrift-whitespace
+                                              ^^^^^^
+                                              source-code-thrift-keyword-throws
+                                                    ^
+                                                    source-code-thrift-whitespace
+                                                     ^
+                                                     source-code-thrift-punctuation
+    1: NotFound error
+^^^^
+source-code-thrift-whitespace
+    ^
+    source-code-thrift-literal-number-integer-field-id
+     ^
+     source-code-thrift-punctuation-separator
+      ^
+      source-code-thrift-whitespace
+       ^^^^^^^^
+       source-code-thrift-identifier-type
+               ^
+               source-code-thrift-whitespace
+                ^^^^^
+                source-code-thrift-identifier-property
+  ),
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-punctuation
+   ^
+   source-code-thrift-punctuation-separator
+
+  list<catalog.Book> search(
+^^
+source-code-thrift-whitespace
+  ^^^^
+  source-code-thrift-identifier-type-built-in
+      ^
+      source-code-thrift-punctuation
+       ^^^^^^^
+       source-code-thrift-identifier
+              ^
+              source-code-thrift-punctuation-accessor
+               ^^^^
+               source-code-thrift-identifier-type
+                   ^
+                   source-code-thrift-punctuation
+                    ^
+                    source-code-thrift-whitespace
+                     ^^^^^^
+                     source-code-thrift-identifier-function
+                           ^
+                           source-code-thrift-punctuation
+    1: string query,
+^^^^
+source-code-thrift-whitespace
+    ^
+    source-code-thrift-literal-number-integer-field-id
+     ^
+     source-code-thrift-punctuation-separator
+      ^
+      source-code-thrift-whitespace
+       ^^^^^^
+       source-code-thrift-identifier-type-built-in
+             ^
+             source-code-thrift-whitespace
+              ^^^^^
+              source-code-thrift-identifier-property
+                   ^
+                   source-code-thrift-punctuation-separator
+    2: i32 limit = 10
+^^^^
+source-code-thrift-whitespace
+    ^
+    source-code-thrift-literal-number-integer-field-id
+     ^
+     source-code-thrift-punctuation-separator
+      ^
+      source-code-thrift-whitespace
+       ^^^
+       source-code-thrift-identifier-type-built-in
+          ^
+          source-code-thrift-whitespace
+           ^^^^^
+           source-code-thrift-identifier-property
+                ^
+                source-code-thrift-whitespace
+                 ^
+                 source-code-thrift-keyword-operator
+                  ^
+                  source-code-thrift-whitespace
+                   ^^
+                   source-code-thrift-literal-number-integer
+  ) (cache.ttl = "60", audited),
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-punctuation
+   ^
+   source-code-thrift-whitespace
+    ^
+    source-code-thrift-punctuation
+     ^^^^^^^^^
+     source-code-thrift-metadata-annotation
+              ^
+              source-code-thrift-whitespace
+               ^
+               source-code-thrift-keyword-operator
+                ^
+                source-code-thrift-whitespace
+                 ^
+                 source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+                  ^^
+                  source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                    ^
+                    source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+                     ^
+                     source-code-thrift-punctuation-separator
+                      ^
+                      source-code-thrift-whitespace
+                       ^^^^^^^
+                       source-code-thrift-metadata-annotation
+                              ^
+                              source-code-thrift-punctuation
+                               ^
+                               source-code-thrift-punctuation-separator
+
+  oneway void recordView(1: catalog.BookId id)
+^^
+source-code-thrift-whitespace
+  ^^^^^^
+  source-code-thrift-keyword-modifier-oneway
+        ^
+        source-code-thrift-whitespace
+         ^^^^
+         source-code-thrift-identifier-type-built-in
+             ^
+             source-code-thrift-whitespace
+              ^^^^^^^^^^
+              source-code-thrift-identifier-function
+                        ^
+                        source-code-thrift-punctuation
+                         ^
+                         source-code-thrift-literal-number-integer-field-id
+                          ^
+                          source-code-thrift-punctuation-separator
+                           ^
+                           source-code-thrift-whitespace
+                            ^^^^^^^
+                            source-code-thrift-identifier
+                                   ^
+                                   source-code-thrift-punctuation-accessor
+                                    ^^^^^^
+                                    source-code-thrift-identifier-type
+                                          ^
+                                          source-code-thrift-whitespace
+                                           ^^
+                                           source-code-thrift-identifier-property
+                                             ^
+                                             source-code-thrift-punctuation
+  bool renew(1: catalog.BookId id 2: i32 days) list<string> tags()
+^^
+source-code-thrift-whitespace
+  ^^^^
+  source-code-thrift-identifier-type-built-in
+      ^
+      source-code-thrift-whitespace
+       ^^^^^
+       source-code-thrift-identifier-function
+            ^
+            source-code-thrift-punctuation
+             ^
+             source-code-thrift-literal-number-integer-field-id
+              ^
+              source-code-thrift-punctuation-separator
+               ^
+               source-code-thrift-whitespace
+                ^^^^^^^
+                source-code-thrift-identifier
+                       ^
+                       source-code-thrift-punctuation-accessor
+                        ^^^^^^
+                        source-code-thrift-identifier-type
+                              ^
+                              source-code-thrift-whitespace
+                               ^^
+                               source-code-thrift-identifier-property
+                                 ^
+                                 source-code-thrift-whitespace
+                                  ^
+                                  source-code-thrift-literal-number-integer-field-id
+                                   ^
+                                   source-code-thrift-punctuation-separator
+                                    ^
+                                    source-code-thrift-whitespace
+                                     ^^^
+                                     source-code-thrift-identifier-type-built-in
+                                        ^
+                                        source-code-thrift-whitespace
+                                         ^^^^
+                                         source-code-thrift-identifier-property
+                                             ^
+                                             source-code-thrift-punctuation
+                                              ^
+                                              source-code-thrift-whitespace
+                                               ^^^^
+                                               source-code-thrift-identifier-type-built-in
+                                                   ^
+                                                   source-code-thrift-punctuation
+                                                    ^^^^^^
+                                                    source-code-thrift-identifier-type-built-in
+                                                          ^
+                                                          source-code-thrift-punctuation
+                                                           ^
+                                                           source-code-thrift-whitespace
+                                                            ^^^^
+                                                            source-code-thrift-identifier-function
+                                                                ^
+                                                                source-code-thrift-punctuation
+                                                                 ^
+                                                                 source-code-thrift-punctuation
+}
+^
+source-code-thrift-punctuation

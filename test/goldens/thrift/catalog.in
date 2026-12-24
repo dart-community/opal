@@ -1,0 +1,31 @@
+# Types shared by the catalog and lending services.
+include "shared.thrift"
+
+namespace * library.catalog
+namespace java org.example.service.catalog
+namespace py.twisted Library.Catalog
+
+typedef i64 BookId
+typedef map<string, list<shared.Author>> AuthorIndex
+
+enum Availability {
+  Available = 1,
+  CheckedOut,
+  Lost (deprecated)
+}
+
+enum Format { Print Audio = 3 Video }
+
+/** A single edition of a book. */
+struct Book {
+  1: required BookId id,
+  2: string title,
+  3: optional list<shared.Author> authors = [],
+  4: Availability state = Availability.Available,
+  5: optional set<string> tags
+}
+
+union LookupKey {
+  1: BookId id;
+  2: string isbn;
+}

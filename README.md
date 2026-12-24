@@ -49,6 +49,7 @@ The following languages are currently supported with
 the specified default and alternative IDs:
 
 - ABNF (`abnf`)
+- Apache Thrift IDL (`thrift`)
 - Bash (`bash`, `shell`, `sh`, `zsh`)
 - BNF (`bnf`)
 - C (`c`)

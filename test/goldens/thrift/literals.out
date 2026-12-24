@@ -1,0 +1,410 @@
+/* Calibration settings for the first two probes.
+^^
+source-code-thrift-comment-block-comment-block-begin
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-thrift-comment-block-comment-block-content
+   Offsets are in degrees Celsius. */
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-thrift-comment-block-comment-block-content
+                                   ^^
+                                   source-code-thrift-comment-block-comment-block-end
+const i8 OFFSET = -3
+^^^^^
+source-code-thrift-keyword-declaration-const
+     ^
+     source-code-thrift-whitespace
+      ^^
+      source-code-thrift-identifier-type-built-in
+        ^
+        source-code-thrift-whitespace
+         ^^^^^^
+         source-code-thrift-identifier-special-constant
+               ^
+               source-code-thrift-whitespace
+                ^
+                source-code-thrift-keyword-operator
+                 ^
+                 source-code-thrift-whitespace
+                  ^^
+                  source-code-thrift-literal-number-integer
+const byte MASK = 0x7F
+^^^^^
+source-code-thrift-keyword-declaration-const
+     ^
+     source-code-thrift-whitespace
+      ^^^^
+      source-code-thrift-identifier-type-built-in
+          ^
+          source-code-thrift-whitespace
+           ^^^^
+           source-code-thrift-identifier-special-constant
+               ^
+               source-code-thrift-whitespace
+                ^
+                source-code-thrift-keyword-operator
+                 ^
+                 source-code-thrift-whitespace
+                  ^^^^
+                  source-code-thrift-literal-number-integer
+const list<double> SCALES = [.5, +1.25, -2.5e-3, 1E6]
+^^^^^
+source-code-thrift-keyword-declaration-const
+     ^
+     source-code-thrift-whitespace
+      ^^^^
+      source-code-thrift-identifier-type-built-in
+          ^
+          source-code-thrift-punctuation
+           ^^^^^^
+           source-code-thrift-identifier-type-built-in
+                 ^
+                 source-code-thrift-punctuation
+                  ^
+                  source-code-thrift-whitespace
+                   ^^^^^^
+                   source-code-thrift-identifier-special-constant
+                         ^
+                         source-code-thrift-whitespace
+                          ^
+                          source-code-thrift-keyword-operator
+                           ^
+                           source-code-thrift-whitespace
+                            ^
+                            source-code-thrift-punctuation
+                             ^^
+                             source-code-thrift-literal-number-float
+                               ^
+                               source-code-thrift-punctuation-separator
+                                ^
+                                source-code-thrift-whitespace
+                                 ^^^^^
+                                 source-code-thrift-literal-number-float
+                                      ^
+                                      source-code-thrift-punctuation-separator
+                                       ^
+                                       source-code-thrift-whitespace
+                                        ^^^^^^^
+                                        source-code-thrift-literal-number-float
+                                               ^
+                                               source-code-thrift-punctuation-separator
+                                                ^
+                                                source-code-thrift-whitespace
+                                                 ^^^
+                                                 source-code-thrift-literal-number-float
+                                                    ^
+                                                    source-code-thrift-punctuation
+const map<i16, bool> ENABLED = {1: true, 2: false}
+^^^^^
+source-code-thrift-keyword-declaration-const
+     ^
+     source-code-thrift-whitespace
+      ^^^
+      source-code-thrift-identifier-type-built-in
+         ^
+         source-code-thrift-punctuation
+          ^^^
+          source-code-thrift-identifier-type-built-in
+             ^
+             source-code-thrift-punctuation-separator
+              ^
+              source-code-thrift-whitespace
+               ^^^^
+               source-code-thrift-identifier-type-built-in
+                   ^
+                   source-code-thrift-punctuation
+                    ^
+                    source-code-thrift-whitespace
+                     ^^^^^^^
+                     source-code-thrift-identifier-special-constant
+                            ^
+                            source-code-thrift-whitespace
+                             ^
+                             source-code-thrift-keyword-operator
+                              ^
+                              source-code-thrift-whitespace
+                               ^
+                               source-code-thrift-punctuation
+                                ^
+                                source-code-thrift-literal-number-integer
+                                 ^
+                                 source-code-thrift-punctuation-separator
+                                  ^
+                                  source-code-thrift-whitespace
+                                   ^^^^
+                                   source-code-thrift-literal-boolean-true
+                                       ^
+                                       source-code-thrift-punctuation-separator
+                                        ^
+                                        source-code-thrift-whitespace
+                                         ^
+                                         source-code-thrift-literal-number-integer
+                                          ^
+                                          source-code-thrift-punctuation-separator
+                                           ^
+                                           source-code-thrift-whitespace
+                                            ^^^^^
+                                            source-code-thrift-literal-boolean-false
+                                                 ^
+                                                 source-code-thrift-punctuation
+const map<string, list<i32>> samples = {
+^^^^^
+source-code-thrift-keyword-declaration-const
+     ^
+     source-code-thrift-whitespace
+      ^^^
+      source-code-thrift-identifier-type-built-in
+         ^
+         source-code-thrift-punctuation
+          ^^^^^^
+          source-code-thrift-identifier-type-built-in
+                ^
+                source-code-thrift-punctuation-separator
+                 ^
+                 source-code-thrift-whitespace
+                  ^^^^
+                  source-code-thrift-identifier-type-built-in
+                      ^
+                      source-code-thrift-punctuation
+                       ^^^
+                       source-code-thrift-identifier-type-built-in
+                          ^
+                          source-code-thrift-punctuation
+                           ^
+                           source-code-thrift-punctuation
+                            ^
+                            source-code-thrift-whitespace
+                             ^^^^^^^
+                             source-code-thrift-identifier-special-constant
+                                    ^
+                                    source-code-thrift-whitespace
+                                     ^
+                                     source-code-thrift-keyword-operator
+                                      ^
+                                      source-code-thrift-whitespace
+                                       ^
+                                       source-code-thrift-punctuation
+  "inlet": [12, 14],
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+   ^^^^^
+   source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+        ^
+        source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+         ^
+         source-code-thrift-punctuation-separator
+          ^
+          source-code-thrift-whitespace
+           ^
+           source-code-thrift-punctuation
+            ^^
+            source-code-thrift-literal-number-integer
+              ^
+              source-code-thrift-punctuation-separator
+               ^
+               source-code-thrift-whitespace
+                ^^
+                source-code-thrift-literal-number-integer
+                  ^
+                  source-code-thrift-punctuation
+                   ^
+                   source-code-thrift-punctuation-separator
+  "outlet": [18, 20]
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+   ^^^^^^
+   source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+         ^
+         source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+          ^
+          source-code-thrift-punctuation-separator
+           ^
+           source-code-thrift-whitespace
+            ^
+            source-code-thrift-punctuation
+             ^^
+             source-code-thrift-literal-number-integer
+               ^
+               source-code-thrift-punctuation-separator
+                ^
+                source-code-thrift-whitespace
+                 ^^
+                 source-code-thrift-literal-number-integer
+                   ^
+                   source-code-thrift-punctuation
+}
+^
+source-code-thrift-punctuation
+
+const string HEADER = "Probe\t\"Room\"\r\n"
+^^^^^
+source-code-thrift-keyword-declaration-const
+     ^
+     source-code-thrift-whitespace
+      ^^^^^^
+      source-code-thrift-identifier-type-built-in
+            ^
+            source-code-thrift-whitespace
+             ^^^^^^
+             source-code-thrift-identifier-special-constant
+                   ^
+                   source-code-thrift-whitespace
+                    ^
+                    source-code-thrift-keyword-operator
+                     ^
+                     source-code-thrift-whitespace
+                      ^
+                      source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-begin
+                       ^^^^^
+                       source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                            ^^
+                            source-code-thrift-literal-string-quoted-double-literal-string-escape
+                              ^^
+                              source-code-thrift-literal-string-quoted-double-literal-string-escape
+                                ^^^^
+                                source-code-thrift-literal-string-quoted-double-literal-string-unquoted
+                                    ^^
+                                    source-code-thrift-literal-string-quoted-double-literal-string-escape
+                                      ^^
+                                      source-code-thrift-literal-string-quoted-double-literal-string-escape
+                                        ^^
+                                        source-code-thrift-literal-string-quoted-double-literal-string-escape
+                                          ^
+                                          source-code-thrift-literal-string-quoted-double-literal-string-quoted-double-end
+const string PATH = 'Lab\\Sam\'s probe'
+^^^^^
+source-code-thrift-keyword-declaration-const
+     ^
+     source-code-thrift-whitespace
+      ^^^^^^
+      source-code-thrift-identifier-type-built-in
+            ^
+            source-code-thrift-whitespace
+             ^^^^
+             source-code-thrift-identifier-special-constant
+                 ^
+                 source-code-thrift-whitespace
+                  ^
+                  source-code-thrift-keyword-operator
+                   ^
+                   source-code-thrift-whitespace
+                    ^
+                    source-code-thrift-literal-string-quoted-single-literal-string-quoted-single-begin
+                     ^^^
+                     source-code-thrift-literal-string-quoted-single-literal-string-unquoted
+                        ^^
+                        source-code-thrift-literal-string-quoted-single-literal-string-escape
+                          ^^^
+                          source-code-thrift-literal-string-quoted-single-literal-string-unquoted
+                             ^^
+                             source-code-thrift-literal-string-quoted-single-literal-string-escape
+                               ^^^^^^^
+                               source-code-thrift-literal-string-quoted-single-literal-string-unquoted
+                                      ^
+                                      source-code-thrift-literal-string-quoted-single-literal-string-quoted-single-end
+
+struct Probe {
+^^^^^^
+source-code-thrift-keyword-declaration-struct
+      ^
+      source-code-thrift-whitespace
+       ^^^^^
+       source-code-thrift-identifier-type
+            ^
+            source-code-thrift-whitespace
+             ^
+             source-code-thrift-punctuation
+  1: uuid id
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^
+     source-code-thrift-identifier-type-built-in
+         ^
+         source-code-thrift-whitespace
+          ^^
+          source-code-thrift-identifier-property
+  2: i8 offset = OFFSET
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^
+     source-code-thrift-identifier-type-built-in
+       ^
+       source-code-thrift-whitespace
+        ^^^^^^
+        source-code-thrift-identifier-property
+              ^
+              source-code-thrift-whitespace
+               ^
+               source-code-thrift-keyword-operator
+                ^
+                source-code-thrift-whitespace
+                 ^^^^^^
+                 source-code-thrift-identifier-special-constant
+  3: bool active = true // Set during installation.
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^
+     source-code-thrift-identifier-type-built-in
+         ^
+         source-code-thrift-whitespace
+          ^^^^^^
+          source-code-thrift-identifier-property
+                ^
+                source-code-thrift-whitespace
+                 ^
+                 source-code-thrift-keyword-operator
+                  ^
+                  source-code-thrift-whitespace
+                   ^^^^
+                   source-code-thrift-literal-boolean-true
+                       ^
+                       source-code-thrift-whitespace
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        source-code-thrift-comment-line
+  4: bool archived = false
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^
+     source-code-thrift-identifier-type-built-in
+         ^
+         source-code-thrift-whitespace
+          ^^^^^^^^
+          source-code-thrift-identifier-property
+                  ^
+                  source-code-thrift-whitespace
+                   ^
+                   source-code-thrift-keyword-operator
+                    ^
+                    source-code-thrift-whitespace
+                     ^^^^^
+                     source-code-thrift-literal-boolean-false
+}
+^
+source-code-thrift-punctuation

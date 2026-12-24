@@ -38,6 +38,7 @@ import 'language/scss.dart';
 import 'language/swift.dart';
 import 'language/text.dart';
 import 'language/text_proto.dart';
+import 'language/thrift.dart';
 import 'language/toml.dart';
 import 'language/typescript.dart';
 import 'language/xml.dart';
@@ -88,6 +89,7 @@ abstract final class BuiltInLanguages {
     swift,
     text,
     textProto,
+    thrift,
     toml,
     typescript,
     xml,
@@ -351,6 +353,13 @@ abstract final class BuiltInLanguages {
     name: 'textproto',
     grammar: const TextProtoGrammar(),
     baseTag: const Tag('textproto', parent: Tags.dataSource),
+  );
+
+  /// A tokenizing language implementation for Apache Thrift IDL files.
+  static final Language thrift = MatcherLanguage(
+    name: 'thrift',
+    grammar: const ThriftGrammar(),
+    baseTag: const Tag('thrift', parent: Tags.codeSource),
   );
 
   /// A tokenizing language implementation for the TOML 1.1 data format.

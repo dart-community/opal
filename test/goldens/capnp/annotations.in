@@ -1,0 +1,22 @@
+using Cxx = import "/capnp/c++.capnp";
+$Cxx.namespace("events::wire");
+
+annotation since @0xd3c921711a6ef842 (file, struct, field, enumerant) :UInt16;
+annotation deprecated(*) :Void;
+
+enum Source {
+  file @0;
+  network @1 $since(2);
+  stream @2;
+}
+
+struct Payload $since(2) {
+  union {
+    bytes @0 :Data $deprecated;
+    list @1 :AnyList;
+    struct @2 :AnyStruct $import "/capnp/compat/json.capnp".name("record");
+    other @3 :AnyPointer $since(3);
+  }
+  source @4 :Source = file;
+  fallbacks @5 :List(Source) = [stream, network, stream];
+}

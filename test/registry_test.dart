@@ -94,6 +94,14 @@ void main() {
         expect(BuiltInLanguages.all, contains(BuiltInLanguages.cSharp));
       });
 
+      test('includes Cap\'n Proto schemas and fallback', () {
+        for (final name in ['capnp', 'capnproto', 'CAPNP', ' CapnProto ']) {
+          expect(registry[name], same(BuiltInLanguages.capnProto));
+        }
+        expect(BuiltInLanguages.capnProto.name, 'capnp');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.capnProto));
+      });
+
       test('includes CMake and its listfile name', () {
         for (final name in [
           'cmake',

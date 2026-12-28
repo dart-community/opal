@@ -1,0 +1,24 @@
+using Log = import "shipments.capnp";
+using Log.Shipment;
+
+struct Page(Item) {
+  items @0 :List(Item);
+  cursor @1 :Data;
+}
+
+interface Feed(T) {
+  read @0 (limit :UInt16 = 50, cursor :Data) -> (page :Page(T));
+}
+
+interface DeliveryLog extends(Feed(Shipment)) {
+  track @0 (id :UInt64) -> (status :Shipment.Status);
+  void @1 (id :UInt64);
+  append @2 Log.Scan -> stream;
+  locate @3 import "geo.capnp".Query -> (place :import "geo.capnp".Place);
+  replay @4 .Page(Log.Scan) -> (last : .Page(Log.Scan));
+}
+
+interface FeedFactory {
+  open @0 [T] (seed :List(T), fallback :Feed(T) = null)
+      -> (feed :Feed(T));
+}

@@ -7,6 +7,7 @@ import 'language/bnf.dart';
 import 'language/c.dart';
 import 'language/c_plus_plus.dart';
 import 'language/c_sharp.dart';
+import 'language/capn_proto.dart';
 import 'language/cmake.dart';
 import 'language/css.dart';
 import 'language/dart.dart';
@@ -58,6 +59,7 @@ abstract final class BuiltInLanguages {
     c,
     cPlusPlus,
     cSharp,
+    capnProto,
     cmake,
     css,
     dart,
@@ -141,6 +143,13 @@ abstract final class BuiltInLanguages {
     name: 'csharp',
     grammar: const CSharpGrammar(),
     baseTag: const Tag('csharp', parent: Tags.codeSource),
+  );
+
+  /// A tokenizing language implementation for Cap'n Proto schemas (`.capnp`).
+  static final Language capnProto = MatcherLanguage(
+    name: 'capnp',
+    grammar: const CapnProtoGrammar(),
+    baseTag: const Tag('capnp', parent: Tags.codeSource),
   );
 
   /// A tokenizing language implementation for

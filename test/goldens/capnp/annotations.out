@@ -1,0 +1,386 @@
+using Cxx = import "/capnp/c++.capnp";
+^^^^^
+source-code-capnp-keyword-declaration-using
+     ^
+     source-code-capnp-whitespace
+      ^^^
+      source-code-capnp-identifier-type
+         ^
+         source-code-capnp-whitespace
+          ^
+          source-code-capnp-keyword-operator
+           ^
+           source-code-capnp-whitespace
+            ^^^^^^
+            source-code-capnp-keyword-declaration-import
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^^^^^^^^^^^^
+                    source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                                    ^
+                                    source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                                     ^
+                                     source-code-capnp-punctuation
+$Cxx.namespace("events::wire");
+^^^^^^^^^^^^^^
+source-code-capnp-metadata-annotation
+              ^
+              source-code-capnp-punctuation
+               ^
+               source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                ^^^^^^^^^^^^
+                source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                            ^
+                            source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                             ^
+                             source-code-capnp-punctuation
+                              ^
+                              source-code-capnp-punctuation
+
+annotation since @0xd3c921711a6ef842 (file, struct, field, enumerant) :UInt16;
+^^^^^^^^^^
+source-code-capnp-keyword-declaration-annotation
+          ^
+          source-code-capnp-whitespace
+           ^^^^^
+           source-code-capnp-metadata-annotation
+                ^
+                source-code-capnp-whitespace
+                 ^^^^^^^^^^^^^^^^^^^
+                 source-code-capnp-literal-number-integer-id
+                                    ^
+                                    source-code-capnp-whitespace
+                                     ^
+                                     source-code-capnp-punctuation
+                                      ^^^^
+                                      source-code-capnp-keyword-file
+                                          ^
+                                          source-code-capnp-punctuation-separator
+                                           ^
+                                           source-code-capnp-whitespace
+                                            ^^^^^^
+                                            source-code-capnp-keyword-declaration-struct
+                                                  ^
+                                                  source-code-capnp-punctuation-separator
+                                                   ^
+                                                   source-code-capnp-whitespace
+                                                    ^^^^^
+                                                    source-code-capnp-keyword-field
+                                                         ^
+                                                         source-code-capnp-punctuation-separator
+                                                          ^
+                                                          source-code-capnp-whitespace
+                                                           ^^^^^^^^^
+                                                           source-code-capnp-keyword-enumerant
+                                                                    ^
+                                                                    source-code-capnp-punctuation
+                                                                     ^
+                                                                     source-code-capnp-whitespace
+                                                                      ^
+                                                                      source-code-capnp-punctuation-separator
+                                                                       ^^^^^^
+                                                                       source-code-capnp-identifier-type-built-in
+                                                                             ^
+                                                                             source-code-capnp-punctuation
+annotation deprecated(*) :Void;
+^^^^^^^^^^
+source-code-capnp-keyword-declaration-annotation
+          ^
+          source-code-capnp-whitespace
+           ^^^^^^^^^^
+           source-code-capnp-metadata-annotation
+                     ^
+                     source-code-capnp-punctuation
+                      ^
+                      source-code-capnp-keyword-operator
+                       ^
+                       source-code-capnp-punctuation
+                        ^
+                        source-code-capnp-whitespace
+                         ^
+                         source-code-capnp-punctuation-separator
+                          ^^^^
+                          source-code-capnp-identifier-type-built-in
+                              ^
+                              source-code-capnp-punctuation
+
+enum Source {
+^^^^
+source-code-capnp-keyword-declaration-enum
+    ^
+    source-code-capnp-whitespace
+     ^^^^^^
+     source-code-capnp-identifier-type
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation
+  file @0;
+^^
+source-code-capnp-whitespace
+  ^^^^
+  source-code-capnp-identifier-special-constant
+      ^
+      source-code-capnp-whitespace
+       ^^
+       source-code-capnp-literal-number-integer-ordinal
+         ^
+         source-code-capnp-punctuation
+  network @1 $since(2);
+^^
+source-code-capnp-whitespace
+  ^^^^^^^
+  source-code-capnp-identifier-special-constant
+         ^
+         source-code-capnp-whitespace
+          ^^
+          source-code-capnp-literal-number-integer-ordinal
+            ^
+            source-code-capnp-whitespace
+             ^^^^^^
+             source-code-capnp-metadata-annotation
+                   ^
+                   source-code-capnp-punctuation
+                    ^
+                    source-code-capnp-literal-number-integer
+                     ^
+                     source-code-capnp-punctuation
+                      ^
+                      source-code-capnp-punctuation
+  stream @2;
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-special-constant
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation
+
+struct Payload $since(2) {
+^^^^^^
+source-code-capnp-keyword-declaration-struct
+      ^
+      source-code-capnp-whitespace
+       ^^^^^^^
+       source-code-capnp-identifier-type
+              ^
+              source-code-capnp-whitespace
+               ^^^^^^
+               source-code-capnp-metadata-annotation
+                     ^
+                     source-code-capnp-punctuation
+                      ^
+                      source-code-capnp-literal-number-integer
+                       ^
+                       source-code-capnp-punctuation
+                        ^
+                        source-code-capnp-whitespace
+                         ^
+                         source-code-capnp-punctuation
+  union {
+^^
+source-code-capnp-whitespace
+  ^^^^^
+  source-code-capnp-keyword-declaration-union
+       ^
+       source-code-capnp-whitespace
+        ^
+        source-code-capnp-punctuation
+    bytes @0 :Data $deprecated;
+^^^^
+source-code-capnp-whitespace
+    ^^^^^
+    source-code-capnp-identifier-property
+         ^
+         source-code-capnp-whitespace
+          ^^
+          source-code-capnp-literal-number-integer-ordinal
+            ^
+            source-code-capnp-whitespace
+             ^
+             source-code-capnp-punctuation-separator
+              ^^^^
+              source-code-capnp-identifier-type-built-in
+                  ^
+                  source-code-capnp-whitespace
+                   ^^^^^^^^^^^
+                   source-code-capnp-metadata-annotation
+                              ^
+                              source-code-capnp-punctuation
+    list @1 :AnyList;
+^^^^
+source-code-capnp-whitespace
+    ^^^^
+    source-code-capnp-identifier-property
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-separator
+             ^^^^^^^
+             source-code-capnp-identifier-type-built-in
+                    ^
+                    source-code-capnp-punctuation
+    struct @2 :AnyStruct $import "/capnp/compat/json.capnp".name("record");
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^
+    source-code-capnp-identifier-property
+          ^
+          source-code-capnp-whitespace
+           ^^
+           source-code-capnp-literal-number-integer-ordinal
+             ^
+             source-code-capnp-whitespace
+              ^
+              source-code-capnp-punctuation-separator
+               ^^^^^^^^^
+               source-code-capnp-identifier-type-built-in
+                        ^
+                        source-code-capnp-whitespace
+                         ^
+                         source-code-capnp-keyword-operator
+                          ^^^^^^
+                          source-code-capnp-keyword-declaration-import
+                                ^
+                                source-code-capnp-whitespace
+                                 ^
+                                 source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+                                  source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                                                          ^
+                                                          source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                                                           ^
+                                                           source-code-capnp-punctuation-accessor
+                                                            ^^^^
+                                                            source-code-capnp-metadata-annotation
+                                                                ^
+                                                                source-code-capnp-punctuation
+                                                                 ^
+                                                                 source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                                  ^^^^^^
+                                                                  source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                                                                        ^
+                                                                        source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                                                                         ^
+                                                                         source-code-capnp-punctuation
+                                                                          ^
+                                                                          source-code-capnp-punctuation
+    other @3 :AnyPointer $since(3);
+^^^^
+source-code-capnp-whitespace
+    ^^^^^
+    source-code-capnp-identifier-property
+         ^
+         source-code-capnp-whitespace
+          ^^
+          source-code-capnp-literal-number-integer-ordinal
+            ^
+            source-code-capnp-whitespace
+             ^
+             source-code-capnp-punctuation-separator
+              ^^^^^^^^^^
+              source-code-capnp-identifier-type-built-in
+                        ^
+                        source-code-capnp-whitespace
+                         ^^^^^^
+                         source-code-capnp-metadata-annotation
+                               ^
+                               source-code-capnp-punctuation
+                                ^
+                                source-code-capnp-literal-number-integer
+                                 ^
+                                 source-code-capnp-punctuation
+                                  ^
+                                  source-code-capnp-punctuation
+  }
+^^
+source-code-capnp-whitespace
+  ^
+  source-code-capnp-punctuation
+  source @4 :Source = file;
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-property
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-separator
+             ^^^^^^
+             source-code-capnp-identifier-type
+                   ^
+                   source-code-capnp-whitespace
+                    ^
+                    source-code-capnp-keyword-operator
+                     ^
+                     source-code-capnp-whitespace
+                      ^^^^
+                      source-code-capnp-identifier-special-constant
+                          ^
+                          source-code-capnp-punctuation
+  fallbacks @5 :List(Source) = [stream, network, stream];
+^^
+source-code-capnp-whitespace
+  ^^^^^^^^^
+  source-code-capnp-identifier-property
+           ^
+           source-code-capnp-whitespace
+            ^^
+            source-code-capnp-literal-number-integer-ordinal
+              ^
+              source-code-capnp-whitespace
+               ^
+               source-code-capnp-punctuation-separator
+                ^^^^
+                source-code-capnp-identifier-type-built-in
+                    ^
+                    source-code-capnp-punctuation
+                     ^^^^^^
+                     source-code-capnp-identifier-type
+                           ^
+                           source-code-capnp-punctuation
+                            ^
+                            source-code-capnp-whitespace
+                             ^
+                             source-code-capnp-keyword-operator
+                              ^
+                              source-code-capnp-whitespace
+                               ^
+                               source-code-capnp-punctuation
+                                ^^^^^^
+                                source-code-capnp-identifier-special-constant
+                                      ^
+                                      source-code-capnp-punctuation-separator
+                                       ^
+                                       source-code-capnp-whitespace
+                                        ^^^^^^^
+                                        source-code-capnp-identifier-special-constant
+                                               ^
+                                               source-code-capnp-punctuation-separator
+                                                ^
+                                                source-code-capnp-whitespace
+                                                 ^^^^^^
+                                                 source-code-capnp-identifier-special-constant
+                                                       ^
+                                                       source-code-capnp-punctuation
+                                                        ^
+                                                        source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation

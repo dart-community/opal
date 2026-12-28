@@ -1,0 +1,22 @@
+const magic :Data = 0x"50 52 4f 42 45 00";
+const header :Data = 0x"
+    c0 ff ee 01
+    4f 42";
+const manual :Text = embed "calibration.txt";
+const readings :List(Float64) = [-inf, -1.25e-6, 1E3, inf, nan];
+const label :Text = "Probe #1\t\"A\"\\inlet\x20\102\n";
+const help :Text =
+    `Use "auto" for probe #1.
+    `Separate fields with \t.
+    ;
+
+struct Probe {
+  # Each bit selects a channel.
+  const allChannels :UInt16 = 0xFFFF;
+  mask @0 :UInt16 = Probe.allChannels;
+  offset @1 :Int32 = -12;
+  name @2 :Text;
+  enabled @3 :Bool = true;
+}
+
+const spare :Probe = (name = .label, enabled = false);

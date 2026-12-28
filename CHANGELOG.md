@@ -6,6 +6,7 @@
 - Add support for FIDL (`fidl`).
 - Add support for FlatBuffers schemas (`flatbuffers`, `fbs`).
 - Add support for Apache Thrift IDL (`thrift`).
+- Add support for Cap'n Proto schemas (`capnp`, `capnproto`).
 
 ## 0.4.0
 

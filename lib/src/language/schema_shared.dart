@@ -3,10 +3,10 @@ import 'package:meta/meta.dart';
 import '../matcher.dart';
 import '../tag.dart';
 
-/// Lexical rules shared by FlatBuffers, Protocol Buffers, and Thrift.
+/// Lexical rules shared by grammars for schema languages, such as Thrift.
 @internal
 abstract final class SchemaTokens {
-  /// A tag for enum values, such as `UNAVAILABLE`.
+  /// Tag for constants and enum values, such as `UNAVAILABLE`.
   static const Tag constant = Tag('constant', parent: Tags.specialIdentifier);
 
   /// A single name, such as `user_id` or `SearchRequest`.

@@ -1,0 +1,34 @@
+@0xaf48e7391272b650;
+
+using import "address.capnp".Address;
+using Clock = import "time.capnp";
+using Timestamp = Clock.Instant;
+
+struct Shipment @0xd56a908bc2e41f37 {
+  id @0 :UInt64;
+  status @1 :Status = queued;
+  scans @2 :List(Scan);
+
+  enum Status {
+    queued @0;
+    inTransit @1;
+    delivered @2;
+  }
+
+  destination :union {
+    pickup @3 :Text;  # Name of the collection point.
+    courier :group {
+      address @4 :Address;
+      deliverBy @5 :Timestamp;
+    }
+  }
+}
+
+struct Scan {
+  time @0 :Timestamp;
+  union {
+    received @1 :Void = void;
+    rerouted @2 :Address;
+    failure @3 :Text;
+  }
+}

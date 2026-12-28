@@ -173,37 +173,29 @@ void main() {
         }
       });
 
-      test('builtInTypes creates OptionsMatcher with type matchers', () {
-        final types = ['int', 'double', 'String'];
-        final matcher = Matcher.builtInTypes(types);
+      test('builtInTypes creates PatternMatcher for all types', () {
+        final matcher = Matcher.builtInTypes(['int', 'double', 'String']);
 
-        expect(matcher, isA<OptionsMatcher>());
+        expect(matcher, isA<PatternMatcher>());
+        expect(matcher.tag, equals(Tags.builtInType));
 
-        final optionsMatcher = matcher as OptionsMatcher;
-        expect(optionsMatcher.matchers.length, equals(3));
-
-        for (var i = 0; i < types.length; i++) {
-          final typeMatcher = optionsMatcher.matchers[i];
-          expect(typeMatcher, isA<PatternMatcher>());
-
-          final pattern = (typeMatcher as PatternMatcher).pattern;
-          expect(pattern, isA<RegExp>());
-          expect((pattern as RegExp).pattern, equals('\\b${types[i]}\\b'));
-
-          expect(typeMatcher.tag, equals(Tags.builtInType));
-        }
+        final pattern = (matcher as PatternMatcher).pattern;
+        expect(pattern, isA<RegExp>());
+        expect(
+          (pattern as RegExp).pattern,
+          equals(r'\b(?:int|double|String)\b'),
+        );
       });
 
       test('builtInTypes uses custom tag', () {
-        final types = ['void', 'null'];
         const customTag = Tag('custom-type');
-        final matcher = Matcher.builtInTypes(types, tag: customTag);
+        final matcher = Matcher.builtInTypes(['void', 'null'], tag: customTag);
 
-        final optionsMatcher = matcher as OptionsMatcher;
+        expect(matcher.tag, equals(customTag));
+      });
 
-        for (final typeMatcher in optionsMatcher.matchers) {
-          expect(typeMatcher.tag, equals(customTag));
-        }
+      test('builtInTypes requires at least one type', () {
+        expect(() => Matcher.builtInTypes([]), throwsA(isA<AssertionError>()));
       });
     });
 

@@ -1,0 +1,234 @@
+; Each shipment has one destination.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-grammar-cddl-comment-line
+shipment = {
+^^^^^^^^
+source-code-grammar-cddl-identifier-function
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-keyword-operator
+          ^
+          source-code-grammar-cddl-whitespace
+           ^
+           source-code-grammar-cddl-punctuation
+  order-id: uint,
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^^^^
+  source-code-grammar-cddl-identifier-property
+          ^
+          source-code-grammar-cddl-punctuation-separator
+           ^
+           source-code-grammar-cddl-whitespace
+            ^^^^
+            source-code-grammar-cddl-identifier-type-built-in
+                ^
+                source-code-grammar-cddl-punctuation-separator
+  delivery,
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^^^^
+  source-code-grammar-cddl-identifier-variable
+          ^
+          source-code-grammar-cddl-punctuation-separator
+  ? time: time,
+^^
+source-code-grammar-cddl-whitespace
+  ^
+  source-code-grammar-cddl-keyword-operator
+   ^
+   source-code-grammar-cddl-whitespace
+    ^^^^
+    source-code-grammar-cddl-identifier-property
+        ^
+        source-code-grammar-cddl-punctuation-separator
+         ^
+         source-code-grammar-cddl-whitespace
+          ^^^^
+          source-code-grammar-cddl-identifier-type-built-in
+              ^
+              source-code-grammar-cddl-punctuation-separator
+  * $$shipment-option,
+^^
+source-code-grammar-cddl-whitespace
+  ^
+  source-code-grammar-cddl-keyword-operator
+   ^
+   source-code-grammar-cddl-whitespace
+    ^^^^^^^^^^^^^^^^^
+    source-code-grammar-cddl-identifier-variable
+                     ^
+                     source-code-grammar-cddl-punctuation-separator
+}
+^
+source-code-grammar-cddl-punctuation
+
+delivery = (
+^^^^^^^^
+source-code-grammar-cddl-identifier-function
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-keyword-operator
+          ^
+          source-code-grammar-cddl-whitespace
+           ^
+           source-code-grammar-cddl-punctuation
+  street: tstr, ? number: uint, city //
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^^
+  source-code-grammar-cddl-identifier-property
+        ^
+        source-code-grammar-cddl-punctuation-separator
+         ^
+         source-code-grammar-cddl-whitespace
+          ^^^^
+          source-code-grammar-cddl-identifier-type-built-in
+              ^
+              source-code-grammar-cddl-punctuation-separator
+               ^
+               source-code-grammar-cddl-whitespace
+                ^
+                source-code-grammar-cddl-keyword-operator
+                 ^
+                 source-code-grammar-cddl-whitespace
+                  ^^^^^^
+                  source-code-grammar-cddl-identifier-property
+                        ^
+                        source-code-grammar-cddl-punctuation-separator
+                         ^
+                         source-code-grammar-cddl-whitespace
+                          ^^^^
+                          source-code-grammar-cddl-identifier-type-built-in
+                              ^
+                              source-code-grammar-cddl-punctuation-separator
+                               ^
+                               source-code-grammar-cddl-whitespace
+                                ^^^^
+                                source-code-grammar-cddl-identifier-variable
+                                    ^
+                                    source-code-grammar-cddl-whitespace
+                                     ^^
+                                     source-code-grammar-cddl-keyword-operator
+  pickup: tstr, city
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^^
+  source-code-grammar-cddl-identifier-property
+        ^
+        source-code-grammar-cddl-punctuation-separator
+         ^
+         source-code-grammar-cddl-whitespace
+          ^^^^
+          source-code-grammar-cddl-identifier-type-built-in
+              ^
+              source-code-grammar-cddl-punctuation-separator
+               ^
+               source-code-grammar-cddl-whitespace
+                ^^^^
+                source-code-grammar-cddl-identifier-variable
+)
+^
+source-code-grammar-cddl-punctuation
+city = (name: text, zip-code: tstr .regexp "[0-9]{5}")
+^^^^
+source-code-grammar-cddl-identifier-function
+    ^
+    source-code-grammar-cddl-whitespace
+     ^
+     source-code-grammar-cddl-keyword-operator
+      ^
+      source-code-grammar-cddl-whitespace
+       ^
+       source-code-grammar-cddl-punctuation
+        ^^^^
+        source-code-grammar-cddl-identifier-property
+            ^
+            source-code-grammar-cddl-punctuation-separator
+             ^
+             source-code-grammar-cddl-whitespace
+              ^^^^
+              source-code-grammar-cddl-identifier-type-built-in
+                  ^
+                  source-code-grammar-cddl-punctuation-separator
+                   ^
+                   source-code-grammar-cddl-whitespace
+                    ^^^^^^^^
+                    source-code-grammar-cddl-identifier-property
+                            ^
+                            source-code-grammar-cddl-punctuation-separator
+                             ^
+                             source-code-grammar-cddl-whitespace
+                              ^^^^
+                              source-code-grammar-cddl-identifier-type-built-in
+                                  ^
+                                  source-code-grammar-cddl-whitespace
+                                   ^^^^^^^
+                                   source-code-grammar-cddl-keyword-operator
+                                          ^
+                                          source-code-grammar-cddl-whitespace
+                                           ^
+                                           source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+                                            ^^^^^^^^
+                                            source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                                                    ^
+                                                    source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-end
+                                                     ^
+                                                     source-code-grammar-cddl-punctuation
+
+delivery //= (lat: float, lon: float)
+^^^^^^^^
+source-code-grammar-cddl-identifier-function
+        ^
+        source-code-grammar-cddl-whitespace
+         ^^^
+         source-code-grammar-cddl-keyword-operator
+            ^
+            source-code-grammar-cddl-whitespace
+             ^
+             source-code-grammar-cddl-punctuation
+              ^^^
+              source-code-grammar-cddl-identifier-property
+                 ^
+                 source-code-grammar-cddl-punctuation-separator
+                  ^
+                  source-code-grammar-cddl-whitespace
+                   ^^^^^
+                   source-code-grammar-cddl-identifier-type-built-in
+                        ^
+                        source-code-grammar-cddl-punctuation-separator
+                         ^
+                         source-code-grammar-cddl-whitespace
+                          ^^^
+                          source-code-grammar-cddl-identifier-property
+                             ^
+                             source-code-grammar-cddl-punctuation-separator
+                              ^
+                              source-code-grammar-cddl-whitespace
+                               ^^^^^
+                               source-code-grammar-cddl-identifier-type-built-in
+                                    ^
+                                    source-code-grammar-cddl-punctuation
+$$shipment-option //= (signature: bool)
+^^^^^^^^^^^^^^^^^
+source-code-grammar-cddl-identifier-function
+                 ^
+                 source-code-grammar-cddl-whitespace
+                  ^^^
+                  source-code-grammar-cddl-keyword-operator
+                     ^
+                     source-code-grammar-cddl-whitespace
+                      ^
+                      source-code-grammar-cddl-punctuation
+                       ^^^^^^^^^
+                       source-code-grammar-cddl-identifier-property
+                                ^
+                                source-code-grammar-cddl-punctuation-separator
+                                 ^
+                                 source-code-grammar-cddl-whitespace
+                                  ^^^^
+                                  source-code-grammar-cddl-identifier-type-built-in
+                                      ^
+                                      source-code-grammar-cddl-punctuation

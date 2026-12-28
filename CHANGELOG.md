@@ -7,6 +7,7 @@
 - Add support for FlatBuffers schemas (`flatbuffers`, `fbs`).
 - Add support for Apache Thrift IDL (`thrift`).
 - Add support for Cap'n Proto schemas (`capnp`, `capnproto`).
+- Add support for CDDL (`cddl`).
 - Fix `defined?` in `ruby` being split into two tokens and
   names such as `define` being highlighted as keywords.
 

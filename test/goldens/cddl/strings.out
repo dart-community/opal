@@ -1,0 +1,257 @@
+header = [
+^^^^^^
+source-code-grammar-cddl-identifier-function
+      ^
+      source-code-grammar-cddl-whitespace
+       ^
+       source-code-grammar-cddl-keyword-operator
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-punctuation
+  label: "Room \"A\"; \u00B0C \u{1F321}", ; The unit is Celsius.
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^
+  source-code-grammar-cddl-identifier-property
+       ^
+       source-code-grammar-cddl-punctuation-separator
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^
+          source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+               ^^
+               source-code-grammar-cddl-literal-string-quoted-double-literal-string-escape
+                 ^
+                 source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                  ^^
+                  source-code-grammar-cddl-literal-string-quoted-double-literal-string-escape
+                    ^^
+                    source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                      ^^^^^^
+                      source-code-grammar-cddl-literal-string-quoted-double-literal-string-escape
+                            ^^
+                            source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                              ^^^^^^^^^
+                              source-code-grammar-cddl-literal-string-quoted-double-literal-string-escape
+                                       ^
+                                       source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-end
+                                        ^
+                                        source-code-grammar-cddl-punctuation-separator
+                                         ^
+                                         source-code-grammar-cddl-whitespace
+                                          ^^^^^^^^^^^^^^^^^^^^^^
+                                          source-code-grammar-cddl-comment-line
+  owner: 'Kai\'s sensor\u{0}',
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^
+  source-code-grammar-cddl-identifier-property
+       ^
+       source-code-grammar-cddl-punctuation-separator
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
+          ^^^
+          source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+             ^^
+             source-code-grammar-cddl-literal-string-quoted-single-literal-string-escape
+               ^^^^^^^^
+               source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+                       ^^^^^
+                       source-code-grammar-cddl-literal-string-quoted-single-literal-string-escape
+                            ^
+                            source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-end
+                             ^
+                             source-code-grammar-cddl-punctuation-separator
+  path: "logs\\today\t\uD83C\uDF21\n",
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^
+  source-code-grammar-cddl-identifier-property
+      ^
+      source-code-grammar-cddl-punctuation-separator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^
+        source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^
+         source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+             ^^
+             source-code-grammar-cddl-literal-string-quoted-double-literal-string-escape
+               ^^^^^
+               source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                    ^^
+                    source-code-grammar-cddl-literal-string-quoted-double-literal-string-escape
+                      ^^^^^^
+                      source-code-grammar-cddl-literal-string-quoted-double-literal-string-escape
+                            ^^^^^^
+                            source-code-grammar-cddl-literal-string-quoted-double-literal-string-escape
+                                  ^^
+                                  source-code-grammar-cddl-literal-string-quoted-double-literal-string-escape
+                                    ^
+                                    source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-end
+                                     ^
+                                     source-code-grammar-cddl-punctuation-separator
+  magic: h'4f 50 41 4c',
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^
+  source-code-grammar-cddl-identifier-property
+       ^
+       source-code-grammar-cddl-punctuation-separator
+        ^
+        source-code-grammar-cddl-whitespace
+         ^^
+         source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
+           ^^^^^^^^^^^
+           source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+                      ^
+                      source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-end
+                       ^
+                       source-code-grammar-cddl-punctuation-separator
+]
+^
+source-code-grammar-cddl-punctuation
+
+banner = 'first line
+^^^^^^
+source-code-grammar-cddl-identifier-function
+      ^
+      source-code-grammar-cddl-whitespace
+       ^
+       source-code-grammar-cddl-keyword-operator
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
+          ^^^^^^^^^^
+          source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+second line'
+^^^^^^^^^^^
+source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+           ^
+           source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-end
+
+stamp = text .abnf ("stamp" .det stamp-grammar)
+^^^^^
+source-code-grammar-cddl-identifier-function
+     ^
+     source-code-grammar-cddl-whitespace
+      ^
+      source-code-grammar-cddl-keyword-operator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^^^^
+        source-code-grammar-cddl-identifier-type-built-in
+            ^
+            source-code-grammar-cddl-whitespace
+             ^^^^^
+             source-code-grammar-cddl-keyword-operator
+                  ^
+                  source-code-grammar-cddl-whitespace
+                   ^
+                   source-code-grammar-cddl-punctuation
+                    ^
+                    source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+                     ^^^^^
+                     source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                          ^
+                          source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-end
+                           ^
+                           source-code-grammar-cddl-whitespace
+                            ^^^^
+                            source-code-grammar-cddl-keyword-operator
+                                ^
+                                source-code-grammar-cddl-whitespace
+                                 ^^^^^^^^^^^^^
+                                 source-code-grammar-cddl-identifier-variable
+                                              ^
+                                              source-code-grammar-cddl-punctuation
+stamp-grammar = '
+^^^^^^^^^^^^^
+source-code-grammar-cddl-identifier-function
+             ^
+             source-code-grammar-cddl-whitespace
+              ^
+              source-code-grammar-cddl-keyword-operator
+               ^
+               source-code-grammar-cddl-whitespace
+                ^
+                source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
+  stamp = date "T" hour ; Always in UTC.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+  date  = 4DIGIT 2DIGIT 2DIGIT
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+  hour  = 2DIGIT
+^^^^^^^^^^^^^^^^
+source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+' .det core-grammar
+^
+source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-end
+ ^
+ source-code-grammar-cddl-whitespace
+  ^^^^
+  source-code-grammar-cddl-keyword-operator
+      ^
+      source-code-grammar-cddl-whitespace
+       ^^^^^^^^^^^^
+       source-code-grammar-cddl-identifier-variable
+core-grammar = 'DIGIT = %x30-39'
+^^^^^^^^^^^^
+source-code-grammar-cddl-identifier-function
+            ^
+            source-code-grammar-cddl-whitespace
+             ^
+             source-code-grammar-cddl-keyword-operator
+              ^
+              source-code-grammar-cddl-whitespace
+               ^
+               source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
+                ^^^^^^^^^^^^^^^
+                source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+                               ^
+                               source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-end
+
+marker = h'
+^^^^^^
+source-code-grammar-cddl-identifier-function
+      ^
+      source-code-grammar-cddl-whitespace
+       ^
+       source-code-grammar-cddl-keyword-operator
+        ^
+        source-code-grammar-cddl-whitespace
+         ^^
+         source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
+  89 50 4e 47
+^^^^^^^^^^^^^
+source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+  0d 0a 1a 0a'
+^^^^^^^^^^^^^
+source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+             ^
+             source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-end
+token = b64'YWJj
+^^^^^
+source-code-grammar-cddl-identifier-function
+     ^
+     source-code-grammar-cddl-whitespace
+      ^
+      source-code-grammar-cddl-keyword-operator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^^^^
+        source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
+            ^^^^
+            source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+  ZGU='
+^^^^^^
+source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+      ^
+      source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-end

@@ -1,0 +1,12 @@
+envelope = #6.55799({
+  1: #6.1(number),
+  2: tagged<payload>,
+  ? "source": uri / null,
+  ? "raw" ^ => bstr .cbor payload,
+  * tstr => any,
+})
+
+tagged<data> = #6.<format-id>(data)
+format-id = 0x63740101..0x6374ffff
+payload = [+ (#0 / #1 / #7.25 / #7.<32..255> / undefined)]
+unknown-tag = #6(#)

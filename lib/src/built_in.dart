@@ -8,6 +8,7 @@ import 'language/c.dart';
 import 'language/c_plus_plus.dart';
 import 'language/c_sharp.dart';
 import 'language/capn_proto.dart';
+import 'language/cddl.dart';
 import 'language/cmake.dart';
 import 'language/css.dart';
 import 'language/dart.dart';
@@ -60,6 +61,7 @@ abstract final class BuiltInLanguages {
     cPlusPlus,
     cSharp,
     capnProto,
+    cddl,
     cmake,
     css,
     dart,
@@ -150,6 +152,14 @@ abstract final class BuiltInLanguages {
     name: 'capnp',
     grammar: const CapnProtoGrammar(),
     baseTag: const Tag('capnp', parent: Tags.codeSource),
+  );
+
+  /// A tokenizing language implementation for
+  /// CDDL (Concise Data Definition Language) schemas for CBOR and JSON data.
+  static final Language cddl = MatcherLanguage(
+    name: 'cddl',
+    grammar: const CddlGrammar(),
+    baseTag: const Tag('cddl', parent: Tags.grammarSource),
   );
 
   /// A tokenizing language implementation for

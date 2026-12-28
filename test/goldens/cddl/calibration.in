@@ -1,0 +1,18 @@
+calibration = {
+  @id: uri,
+  sensor.name: text,
+  offset: min..max,
+  ? gain: float16-32 .default 1.25e-3,
+  ? bias: float .default -0x1.8p-12,
+  voltage: -1.0...1.0,
+  rate: float .le 1E+6,
+  ? flags: flag-set .default 0b1010,
+  samples: [1*16 uint-count],
+  ? raw: encoded-cbor,
+}
+
+uint-count = uint .size 2
+flag-set = uint .bits &(outdoor: 1, inverted: 3)
+min..max = min .. max
+min = -128
+max = 0x7f

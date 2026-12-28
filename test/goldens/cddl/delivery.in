@@ -1,0 +1,16 @@
+; Each shipment has one destination.
+shipment = {
+  order-id: uint,
+  delivery,
+  ? time: time,
+  * $$shipment-option,
+}
+
+delivery = (
+  street: tstr, ? number: uint, city //
+  pickup: tstr, city
+)
+city = (name: text, zip-code: tstr .regexp "[0-9]{5}")
+
+delivery //= (lat: float, lon: float)
+$$shipment-option //= (signature: bool)

@@ -1,0 +1,312 @@
+calibration = {
+^^^^^^^^^^^
+source-code-grammar-cddl-identifier-function
+           ^
+           source-code-grammar-cddl-whitespace
+            ^
+            source-code-grammar-cddl-keyword-operator
+             ^
+             source-code-grammar-cddl-whitespace
+              ^
+              source-code-grammar-cddl-punctuation
+  @id: uri,
+^^
+source-code-grammar-cddl-whitespace
+  ^^^
+  source-code-grammar-cddl-identifier-property
+     ^
+     source-code-grammar-cddl-punctuation-separator
+      ^
+      source-code-grammar-cddl-whitespace
+       ^^^
+       source-code-grammar-cddl-identifier-type-built-in
+          ^
+          source-code-grammar-cddl-punctuation-separator
+  sensor.name: text,
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^^^^^^^
+  source-code-grammar-cddl-identifier-property
+             ^
+             source-code-grammar-cddl-punctuation-separator
+              ^
+              source-code-grammar-cddl-whitespace
+               ^^^^
+               source-code-grammar-cddl-identifier-type-built-in
+                   ^
+                   source-code-grammar-cddl-punctuation-separator
+  offset: min..max,
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^^
+  source-code-grammar-cddl-identifier-property
+        ^
+        source-code-grammar-cddl-punctuation-separator
+         ^
+         source-code-grammar-cddl-whitespace
+          ^^^^^^^^
+          source-code-grammar-cddl-identifier-variable
+                  ^
+                  source-code-grammar-cddl-punctuation-separator
+  ? gain: float16-32 .default 1.25e-3,
+^^
+source-code-grammar-cddl-whitespace
+  ^
+  source-code-grammar-cddl-keyword-operator
+   ^
+   source-code-grammar-cddl-whitespace
+    ^^^^
+    source-code-grammar-cddl-identifier-property
+        ^
+        source-code-grammar-cddl-punctuation-separator
+         ^
+         source-code-grammar-cddl-whitespace
+          ^^^^^^^^^^
+          source-code-grammar-cddl-identifier-type-built-in
+                    ^
+                    source-code-grammar-cddl-whitespace
+                     ^^^^^^^^
+                     source-code-grammar-cddl-keyword-operator
+                             ^
+                             source-code-grammar-cddl-whitespace
+                              ^^^^^^^
+                              source-code-grammar-cddl-literal-number-float
+                                     ^
+                                     source-code-grammar-cddl-punctuation-separator
+  ? bias: float .default -0x1.8p-12,
+^^
+source-code-grammar-cddl-whitespace
+  ^
+  source-code-grammar-cddl-keyword-operator
+   ^
+   source-code-grammar-cddl-whitespace
+    ^^^^
+    source-code-grammar-cddl-identifier-property
+        ^
+        source-code-grammar-cddl-punctuation-separator
+         ^
+         source-code-grammar-cddl-whitespace
+          ^^^^^
+          source-code-grammar-cddl-identifier-type-built-in
+               ^
+               source-code-grammar-cddl-whitespace
+                ^^^^^^^^
+                source-code-grammar-cddl-keyword-operator
+                        ^
+                        source-code-grammar-cddl-whitespace
+                         ^^^^^^^^^^
+                         source-code-grammar-cddl-literal-number-float
+                                   ^
+                                   source-code-grammar-cddl-punctuation-separator
+  voltage: -1.0...1.0,
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^^^
+  source-code-grammar-cddl-identifier-property
+         ^
+         source-code-grammar-cddl-punctuation-separator
+          ^
+          source-code-grammar-cddl-whitespace
+           ^^^^
+           source-code-grammar-cddl-literal-number-float
+               ^^^
+               source-code-grammar-cddl-keyword-operator
+                  ^^^
+                  source-code-grammar-cddl-literal-number-float
+                     ^
+                     source-code-grammar-cddl-punctuation-separator
+  rate: float .le 1E+6,
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^
+  source-code-grammar-cddl-identifier-property
+      ^
+      source-code-grammar-cddl-punctuation-separator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^^^^^
+        source-code-grammar-cddl-identifier-type-built-in
+             ^
+             source-code-grammar-cddl-whitespace
+              ^^^
+              source-code-grammar-cddl-keyword-operator
+                 ^
+                 source-code-grammar-cddl-whitespace
+                  ^^^^
+                  source-code-grammar-cddl-literal-number-float
+                      ^
+                      source-code-grammar-cddl-punctuation-separator
+  ? flags: flag-set .default 0b1010,
+^^
+source-code-grammar-cddl-whitespace
+  ^
+  source-code-grammar-cddl-keyword-operator
+   ^
+   source-code-grammar-cddl-whitespace
+    ^^^^^
+    source-code-grammar-cddl-identifier-property
+         ^
+         source-code-grammar-cddl-punctuation-separator
+          ^
+          source-code-grammar-cddl-whitespace
+           ^^^^^^^^
+           source-code-grammar-cddl-identifier-variable
+                   ^
+                   source-code-grammar-cddl-whitespace
+                    ^^^^^^^^
+                    source-code-grammar-cddl-keyword-operator
+                            ^
+                            source-code-grammar-cddl-whitespace
+                             ^^^^^^
+                             source-code-grammar-cddl-literal-number-integer
+                                   ^
+                                   source-code-grammar-cddl-punctuation-separator
+  samples: [1*16 uint-count],
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^^^
+  source-code-grammar-cddl-identifier-property
+         ^
+         source-code-grammar-cddl-punctuation-separator
+          ^
+          source-code-grammar-cddl-whitespace
+           ^
+           source-code-grammar-cddl-punctuation
+            ^
+            source-code-grammar-cddl-literal-number-integer
+             ^
+             source-code-grammar-cddl-keyword-operator
+              ^^
+              source-code-grammar-cddl-literal-number-integer
+                ^
+                source-code-grammar-cddl-whitespace
+                 ^^^^^^^^^^
+                 source-code-grammar-cddl-identifier-variable
+                           ^
+                           source-code-grammar-cddl-punctuation
+                            ^
+                            source-code-grammar-cddl-punctuation-separator
+  ? raw: encoded-cbor,
+^^
+source-code-grammar-cddl-whitespace
+  ^
+  source-code-grammar-cddl-keyword-operator
+   ^
+   source-code-grammar-cddl-whitespace
+    ^^^
+    source-code-grammar-cddl-identifier-property
+       ^
+       source-code-grammar-cddl-punctuation-separator
+        ^
+        source-code-grammar-cddl-whitespace
+         ^^^^^^^^^^^^
+         source-code-grammar-cddl-identifier-type-built-in
+                     ^
+                     source-code-grammar-cddl-punctuation-separator
+}
+^
+source-code-grammar-cddl-punctuation
+
+uint-count = uint .size 2
+^^^^^^^^^^
+source-code-grammar-cddl-identifier-function
+          ^
+          source-code-grammar-cddl-whitespace
+           ^
+           source-code-grammar-cddl-keyword-operator
+            ^
+            source-code-grammar-cddl-whitespace
+             ^^^^
+             source-code-grammar-cddl-identifier-type-built-in
+                 ^
+                 source-code-grammar-cddl-whitespace
+                  ^^^^^
+                  source-code-grammar-cddl-keyword-operator
+                       ^
+                       source-code-grammar-cddl-whitespace
+                        ^
+                        source-code-grammar-cddl-literal-number-integer
+flag-set = uint .bits &(outdoor: 1, inverted: 3)
+^^^^^^^^
+source-code-grammar-cddl-identifier-function
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-keyword-operator
+          ^
+          source-code-grammar-cddl-whitespace
+           ^^^^
+           source-code-grammar-cddl-identifier-type-built-in
+               ^
+               source-code-grammar-cddl-whitespace
+                ^^^^^
+                source-code-grammar-cddl-keyword-operator
+                     ^
+                     source-code-grammar-cddl-whitespace
+                      ^
+                      source-code-grammar-cddl-keyword-operator
+                       ^
+                       source-code-grammar-cddl-punctuation
+                        ^^^^^^^
+                        source-code-grammar-cddl-identifier-property
+                               ^
+                               source-code-grammar-cddl-punctuation-separator
+                                ^
+                                source-code-grammar-cddl-whitespace
+                                 ^
+                                 source-code-grammar-cddl-literal-number-integer
+                                  ^
+                                  source-code-grammar-cddl-punctuation-separator
+                                   ^
+                                   source-code-grammar-cddl-whitespace
+                                    ^^^^^^^^
+                                    source-code-grammar-cddl-identifier-property
+                                            ^
+                                            source-code-grammar-cddl-punctuation-separator
+                                             ^
+                                             source-code-grammar-cddl-whitespace
+                                              ^
+                                              source-code-grammar-cddl-literal-number-integer
+                                               ^
+                                               source-code-grammar-cddl-punctuation
+min..max = min .. max
+^^^^^^^^
+source-code-grammar-cddl-identifier-function
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-keyword-operator
+          ^
+          source-code-grammar-cddl-whitespace
+           ^^^
+           source-code-grammar-cddl-identifier-variable
+              ^
+              source-code-grammar-cddl-whitespace
+               ^^
+               source-code-grammar-cddl-keyword-operator
+                 ^
+                 source-code-grammar-cddl-whitespace
+                  ^^^
+                  source-code-grammar-cddl-identifier-variable
+min = -128
+^^^
+source-code-grammar-cddl-identifier-function
+   ^
+   source-code-grammar-cddl-whitespace
+    ^
+    source-code-grammar-cddl-keyword-operator
+     ^
+     source-code-grammar-cddl-whitespace
+      ^^^^
+      source-code-grammar-cddl-literal-number-integer
+max = 0x7f
+^^^
+source-code-grammar-cddl-identifier-function
+   ^
+   source-code-grammar-cddl-whitespace
+    ^
+    source-code-grammar-cddl-keyword-operator
+     ^
+     source-code-grammar-cddl-whitespace
+      ^^^^
+      source-code-grammar-cddl-literal-number-integer

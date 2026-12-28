@@ -102,6 +102,14 @@ void main() {
         expect(BuiltInLanguages.all, contains(BuiltInLanguages.capnProto));
       });
 
+      test('includes CDDL', () {
+        for (final name in ['cddl', 'CDDL', ' cddl ']) {
+          expect(registry[name], same(BuiltInLanguages.cddl));
+        }
+        expect(BuiltInLanguages.cddl.name, 'cddl');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.cddl));
+      });
+
       test('includes CMake and its listfile name', () {
         for (final name in [
           'cmake',

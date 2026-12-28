@@ -1,0 +1,13 @@
+request = command<"ping", nil> / command<"move", move> / $command
+command<kind, data> = {
+  type: kind,
+  value: data,
+  ? retry: bool .default false,
+}
+$command /= command<"path", [2*8 point]>
+
+point = [x: int, y: int]
+move = [~point, speed: 1..100]
+
+reply = [code: &status, * tstr]
+status = (ok: 0, busy: 1, failed: 2)

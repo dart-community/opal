@@ -530,6 +530,50 @@ end
 ^^^
 source-code-ruby-keyword-end
 
+# Checking for definitions
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-ruby-comment-line
+puts "Configured" if defined?(config)
+^^^^
+source-code-ruby-identifier-function
+    ^
+    source-code-ruby-whitespace
+     ^
+     source-code-ruby-literal-string-literal-string-begin
+      ^^^^^^^^^^
+      source-code-ruby-literal-string-literal-string-unquoted-literal-string-unquoted
+                ^
+                source-code-ruby-literal-string-literal-string-end
+                 ^
+                 source-code-ruby-whitespace
+                  ^^
+                  source-code-ruby-keyword-if
+                    ^
+                    source-code-ruby-whitespace
+                     ^^^^^^^^
+                     source-code-ruby-keyword-defined?
+                             ^
+                             source-code-ruby-punctuation
+                              ^^^^^^
+                              source-code-ruby-identifier
+                                    ^
+                                    source-code-ruby-punctuation
+defined = defined? CONSTANT
+^^^^^^^
+source-code-ruby-identifier
+       ^
+       source-code-ruby-whitespace
+        ^
+        source-code-ruby-keyword-operator
+         ^
+         source-code-ruby-whitespace
+          ^^^^^^^^
+          source-code-ruby-keyword-defined?
+                  ^
+                  source-code-ruby-whitespace
+                   ^^^^^^^^
+                   source-code-ruby-identifier-type
+
 # Case/when
 ^^^^^^^^^^^
 source-code-ruby-comment-line

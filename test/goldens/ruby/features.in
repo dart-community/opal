@@ -66,6 +66,10 @@ unless result.nil?
   puts "Has result"
 end
 
+# Checking for definitions
+puts "Configured" if defined?(config)
+defined = defined? CONSTANT
+
 # Case/when
 case status
 when :active

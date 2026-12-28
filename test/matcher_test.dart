@@ -136,41 +136,40 @@ void main() {
         expect(matcher.tag, isNull);
       });
 
-      test('keywords creates OptionsMatcher with keyword matchers', () {
-        final keywords = ['if', 'else', 'while'];
+      test('keywords creates SelectMatcher for all keywords', () {
+        final keywords = ['if', 'else', 'defined?'];
         final matcher = Matcher.keywords(keywords);
 
-        expect(matcher, isA<OptionsMatcher>());
+        expect(matcher, isA<SelectMatcher>());
 
-        final optionsMatcher = matcher as OptionsMatcher;
-        expect(optionsMatcher.matchers.length, equals(3));
+        final SelectMatcher(:pattern, :select) = matcher as SelectMatcher;
+        expect(pattern.pattern, equals(r'\b(?:if|else|defined\?)(?!\w)'));
 
-        for (var i = 0; i < keywords.length; i++) {
-          final keywordMatcher = optionsMatcher.matchers[i];
+        for (final keyword in keywords) {
+          final keywordMatcher = select(pattern.matchAsPrefix(keyword)!);
           expect(keywordMatcher, isA<PatternMatcher>());
-
-          final pattern = (keywordMatcher as PatternMatcher).pattern;
-          expect(pattern, isA<RegExp>());
-          expect((pattern as RegExp).pattern, equals('\\b${keywords[i]}\\b'));
-
-          expect(keywordMatcher.tag, isA<Tag>());
-          expect(keywordMatcher.tag!.id, equals(keywords[i]));
-          expect(keywordMatcher.tag!.parent, equals(Tags.keyword));
+          expect((keywordMatcher as PatternMatcher).pattern, equals(keyword));
+          expect(
+            keywordMatcher.tag,
+            equals(Tag(keyword, parent: Tags.keyword)),
+          );
         }
       });
 
       test('keywords uses custom baseTag', () {
-        final keywords = ['true', 'false'];
         final matcher = Matcher.keywords(
-          keywords,
+          ['true', 'false'],
           baseTag: Tags.booleanLiteral,
         );
 
-        final optionsMatcher = matcher as OptionsMatcher;
+        final SelectMatcher(:pattern, :select) = matcher as SelectMatcher;
+        final keywordMatcher = select(pattern.matchAsPrefix('false')!);
 
-        for (final keywordMatcher in optionsMatcher.matchers) {
-          expect(keywordMatcher.tag!.parent, equals(Tags.booleanLiteral));
-        }
+        expect(keywordMatcher.tag!.parent, equals(Tags.booleanLiteral));
+      });
+
+      test('keywords requires at least one keyword', () {
+        expect(() => Matcher.keywords([]), throwsA(isA<AssertionError>()));
       });
 
       test('builtInTypes creates PatternMatcher for all types', () {

@@ -269,6 +269,9 @@ sealed class Matcher {
   ///
   /// Each keyword in the list is matched as a whole word and
   /// tagged with a tag of the keyword name and [baseTag] as the parent.
+  /// Keywords are matched literally, not as regular expressions.
+  ///
+  /// The [keywords] list must not be empty.
   ///
   /// Usage example:
   ///
@@ -281,15 +284,21 @@ sealed class Matcher {
   factory Matcher.keywords(
     List<String> keywords, {
     Tag baseTag = Tags.keyword,
-  }) => OptionsMatcher._(
-    matchers: [
+  }) {
+    // Without any keywords, the pattern would match an empty string.
+    assert(keywords.isNotEmpty, 'At least one keyword is required.');
+    final matchers = {
       for (final keyword in keywords)
-        Matcher.regex(
-          '\\b$keyword\\b',
-          tag: Tag(keyword, parent: baseTag),
-        ),
-    ],
-  );
+        keyword: Matcher.verbatim(keyword, tag: Tag(keyword, parent: baseTag)),
+    };
+    // A single regular expression rules out other names in one attempt.
+    // It ends with a lookahead rather than `\b` to support keywords that
+    // end with punctuation, such as Ruby's `defined?`.
+    return Matcher.select(
+      '\\b(?:${keywords.map(RegExp.escape).join('|')})(?!\\w)',
+      (match) => matchers[match[0]]!,
+    );
+  }
 
   /// Creates a matcher for a list of built-in type names.
   ///

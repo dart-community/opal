@@ -1,0 +1,410 @@
+@0xaf48e7391272b650;
+^^^^^^^^^^^^^^^^^^^
+source-code-capnp-literal-number-integer-id
+                   ^
+                   source-code-capnp-punctuation
+
+using import "address.capnp".Address;
+^^^^^
+source-code-capnp-keyword-declaration-using
+     ^
+     source-code-capnp-whitespace
+      ^^^^^^
+      source-code-capnp-keyword-declaration-import
+            ^
+            source-code-capnp-whitespace
+             ^
+             source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+              ^^^^^^^^^^^^^
+              source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                           ^
+                           source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                            ^
+                            source-code-capnp-punctuation-accessor
+                             ^^^^^^^
+                             source-code-capnp-identifier-type
+                                    ^
+                                    source-code-capnp-punctuation
+using Clock = import "time.capnp";
+^^^^^
+source-code-capnp-keyword-declaration-using
+     ^
+     source-code-capnp-whitespace
+      ^^^^^
+      source-code-capnp-identifier-type
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-keyword-operator
+             ^
+             source-code-capnp-whitespace
+              ^^^^^^
+              source-code-capnp-keyword-declaration-import
+                    ^
+                    source-code-capnp-whitespace
+                     ^
+                     source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                      ^^^^^^^^^^
+                      source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                                ^
+                                source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                                 ^
+                                 source-code-capnp-punctuation
+using Timestamp = Clock.Instant;
+^^^^^
+source-code-capnp-keyword-declaration-using
+     ^
+     source-code-capnp-whitespace
+      ^^^^^^^^^
+      source-code-capnp-identifier-type
+               ^
+               source-code-capnp-whitespace
+                ^
+                source-code-capnp-keyword-operator
+                 ^
+                 source-code-capnp-whitespace
+                  ^^^^^
+                  source-code-capnp-identifier-type
+                       ^
+                       source-code-capnp-punctuation-accessor
+                        ^^^^^^^
+                        source-code-capnp-identifier-type
+                               ^
+                               source-code-capnp-punctuation
+
+struct Shipment @0xd56a908bc2e41f37 {
+^^^^^^
+source-code-capnp-keyword-declaration-struct
+      ^
+      source-code-capnp-whitespace
+       ^^^^^^^^
+       source-code-capnp-identifier-type
+               ^
+               source-code-capnp-whitespace
+                ^^^^^^^^^^^^^^^^^^^
+                source-code-capnp-literal-number-integer-id
+                                   ^
+                                   source-code-capnp-whitespace
+                                    ^
+                                    source-code-capnp-punctuation
+  id @0 :UInt64;
+^^
+source-code-capnp-whitespace
+  ^^
+  source-code-capnp-identifier-property
+    ^
+    source-code-capnp-whitespace
+     ^^
+     source-code-capnp-literal-number-integer-ordinal
+       ^
+       source-code-capnp-whitespace
+        ^
+        source-code-capnp-punctuation-separator
+         ^^^^^^
+         source-code-capnp-identifier-type-built-in
+               ^
+               source-code-capnp-punctuation
+  status @1 :Status = queued;
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-property
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-separator
+             ^^^^^^
+             source-code-capnp-identifier-type
+                   ^
+                   source-code-capnp-whitespace
+                    ^
+                    source-code-capnp-keyword-operator
+                     ^
+                     source-code-capnp-whitespace
+                      ^^^^^^
+                      source-code-capnp-identifier-special-constant
+                            ^
+                            source-code-capnp-punctuation
+  scans @2 :List(Scan);
+^^
+source-code-capnp-whitespace
+  ^^^^^
+  source-code-capnp-identifier-property
+       ^
+       source-code-capnp-whitespace
+        ^^
+        source-code-capnp-literal-number-integer-ordinal
+          ^
+          source-code-capnp-whitespace
+           ^
+           source-code-capnp-punctuation-separator
+            ^^^^
+            source-code-capnp-identifier-type-built-in
+                ^
+                source-code-capnp-punctuation
+                 ^^^^
+                 source-code-capnp-identifier-type
+                     ^
+                     source-code-capnp-punctuation
+                      ^
+                      source-code-capnp-punctuation
+
+  enum Status {
+^^
+source-code-capnp-whitespace
+  ^^^^
+  source-code-capnp-keyword-declaration-enum
+      ^
+      source-code-capnp-whitespace
+       ^^^^^^
+       source-code-capnp-identifier-type
+             ^
+             source-code-capnp-whitespace
+              ^
+              source-code-capnp-punctuation
+    queued @0;
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^
+    source-code-capnp-identifier-special-constant
+          ^
+          source-code-capnp-whitespace
+           ^^
+           source-code-capnp-literal-number-integer-ordinal
+             ^
+             source-code-capnp-punctuation
+    inTransit @1;
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^^^^
+    source-code-capnp-identifier-special-constant
+             ^
+             source-code-capnp-whitespace
+              ^^
+              source-code-capnp-literal-number-integer-ordinal
+                ^
+                source-code-capnp-punctuation
+    delivered @2;
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^^^^
+    source-code-capnp-identifier-special-constant
+             ^
+             source-code-capnp-whitespace
+              ^^
+              source-code-capnp-literal-number-integer-ordinal
+                ^
+                source-code-capnp-punctuation
+  }
+^^
+source-code-capnp-whitespace
+  ^
+  source-code-capnp-punctuation
+
+  destination :union {
+^^
+source-code-capnp-whitespace
+  ^^^^^^^^^^^
+  source-code-capnp-identifier-property
+             ^
+             source-code-capnp-whitespace
+              ^
+              source-code-capnp-punctuation-separator
+               ^^^^^
+               source-code-capnp-keyword-declaration-union
+                    ^
+                    source-code-capnp-whitespace
+                     ^
+                     source-code-capnp-punctuation
+    pickup @3 :Text;  # Name of the collection point.
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^
+    source-code-capnp-identifier-property
+          ^
+          source-code-capnp-whitespace
+           ^^
+           source-code-capnp-literal-number-integer-ordinal
+             ^
+             source-code-capnp-whitespace
+              ^
+              source-code-capnp-punctuation-separator
+               ^^^^
+               source-code-capnp-identifier-type-built-in
+                   ^
+                   source-code-capnp-punctuation
+                    ^^
+                    source-code-capnp-whitespace
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      source-code-capnp-comment-line
+    courier :group {
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^^
+    source-code-capnp-identifier-property
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-separator
+             ^^^^^
+             source-code-capnp-keyword-declaration-group
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-punctuation
+      address @4 :Address;
+^^^^^^
+source-code-capnp-whitespace
+      ^^^^^^^
+      source-code-capnp-identifier-property
+             ^
+             source-code-capnp-whitespace
+              ^^
+              source-code-capnp-literal-number-integer-ordinal
+                ^
+                source-code-capnp-whitespace
+                 ^
+                 source-code-capnp-punctuation-separator
+                  ^^^^^^^
+                  source-code-capnp-identifier-type
+                         ^
+                         source-code-capnp-punctuation
+      deliverBy @5 :Timestamp;
+^^^^^^
+source-code-capnp-whitespace
+      ^^^^^^^^^
+      source-code-capnp-identifier-property
+               ^
+               source-code-capnp-whitespace
+                ^^
+                source-code-capnp-literal-number-integer-ordinal
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-punctuation-separator
+                    ^^^^^^^^^
+                    source-code-capnp-identifier-type
+                             ^
+                             source-code-capnp-punctuation
+    }
+^^^^
+source-code-capnp-whitespace
+    ^
+    source-code-capnp-punctuation
+  }
+^^
+source-code-capnp-whitespace
+  ^
+  source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation
+
+struct Scan {
+^^^^^^
+source-code-capnp-keyword-declaration-struct
+      ^
+      source-code-capnp-whitespace
+       ^^^^
+       source-code-capnp-identifier-type
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation
+  time @0 :Timestamp;
+^^
+source-code-capnp-whitespace
+  ^^^^
+  source-code-capnp-identifier-property
+      ^
+      source-code-capnp-whitespace
+       ^^
+       source-code-capnp-literal-number-integer-ordinal
+         ^
+         source-code-capnp-whitespace
+          ^
+          source-code-capnp-punctuation-separator
+           ^^^^^^^^^
+           source-code-capnp-identifier-type
+                    ^
+                    source-code-capnp-punctuation
+  union {
+^^
+source-code-capnp-whitespace
+  ^^^^^
+  source-code-capnp-keyword-declaration-union
+       ^
+       source-code-capnp-whitespace
+        ^
+        source-code-capnp-punctuation
+    received @1 :Void = void;
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^^^
+    source-code-capnp-identifier-property
+            ^
+            source-code-capnp-whitespace
+             ^^
+             source-code-capnp-literal-number-integer-ordinal
+               ^
+               source-code-capnp-whitespace
+                ^
+                source-code-capnp-punctuation-separator
+                 ^^^^
+                 source-code-capnp-identifier-type-built-in
+                     ^
+                     source-code-capnp-whitespace
+                      ^
+                      source-code-capnp-keyword-operator
+                       ^
+                       source-code-capnp-whitespace
+                        ^^^^
+                        source-code-capnp-literal-void
+                            ^
+                            source-code-capnp-punctuation
+    rerouted @2 :Address;
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^^^
+    source-code-capnp-identifier-property
+            ^
+            source-code-capnp-whitespace
+             ^^
+             source-code-capnp-literal-number-integer-ordinal
+               ^
+               source-code-capnp-whitespace
+                ^
+                source-code-capnp-punctuation-separator
+                 ^^^^^^^
+                 source-code-capnp-identifier-type
+                        ^
+                        source-code-capnp-punctuation
+    failure @3 :Text;
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^^
+    source-code-capnp-identifier-property
+           ^
+           source-code-capnp-whitespace
+            ^^
+            source-code-capnp-literal-number-integer-ordinal
+              ^
+              source-code-capnp-whitespace
+               ^
+               source-code-capnp-punctuation-separator
+                ^^^^
+                source-code-capnp-identifier-type-built-in
+                    ^
+                    source-code-capnp-punctuation
+  }
+^^
+source-code-capnp-whitespace
+  ^
+  source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation

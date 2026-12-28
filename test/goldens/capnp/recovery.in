@@ -1,0 +1,13 @@
+using Notes = import "notes.capnp\
+struct Draft {
+  title @0 :Text = "Untitled
+  prefix @1 :Data = 0x"c0 ff
+  tags @2 :List(Text
+  author @ :Text $label("Who
+  published @3 :Bool = false;
+}
+
+interface Editor {
+  save @0 (draft :Draft
+  reset @1 ();
+}

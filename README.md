@@ -55,6 +55,7 @@ the specified default and alternative IDs:
 - C (`c`)
 - C++ (`cpp`)
 - C# (`csharp`, `cs`, `c#`, `c-sharp`)
+- Cap'n Proto schemas (`capnp`, `capnproto`)
 - CMake (`cmake`, `CMakeLists.txt`)
 - CSS (`css`)
 - Dart (`dart`)

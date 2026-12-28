@@ -1,0 +1,207 @@
+using Notes = import "notes.capnp\
+^^^^^
+source-code-capnp-keyword-declaration-using
+     ^
+     source-code-capnp-whitespace
+      ^^^^^
+      source-code-capnp-identifier-type
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-keyword-operator
+             ^
+             source-code-capnp-whitespace
+              ^^^^^^
+              source-code-capnp-keyword-declaration-import
+                    ^
+                    source-code-capnp-whitespace
+                     ^
+                     source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                      ^^^^^^^^^^^
+                      source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                                 ^
+                                 source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+struct Draft {
+^^^^^^
+source-code-capnp-keyword-declaration-struct
+      ^
+      source-code-capnp-whitespace
+       ^^^^^
+       source-code-capnp-identifier-type
+            ^
+            source-code-capnp-whitespace
+             ^
+             source-code-capnp-punctuation
+  title @0 :Text = "Untitled
+^^
+source-code-capnp-whitespace
+  ^^^^^
+  source-code-capnp-identifier-property
+       ^
+       source-code-capnp-whitespace
+        ^^
+        source-code-capnp-literal-number-integer-ordinal
+          ^
+          source-code-capnp-whitespace
+           ^
+           source-code-capnp-punctuation-separator
+            ^^^^
+            source-code-capnp-identifier-type-built-in
+                ^
+                source-code-capnp-whitespace
+                 ^
+                 source-code-capnp-keyword-operator
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^^^^
+                    source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+  prefix @1 :Data = 0x"c0 ff
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-property
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-separator
+             ^^^^
+             source-code-capnp-identifier-type-built-in
+                 ^
+                 source-code-capnp-whitespace
+                  ^
+                  source-code-capnp-keyword-operator
+                   ^
+                   source-code-capnp-whitespace
+                    ^^^^^^^^
+                    source-code-capnp-literal-string-data
+  tags @2 :List(Text
+^^
+source-code-capnp-whitespace
+  ^^^^
+  source-code-capnp-identifier-property
+      ^
+      source-code-capnp-whitespace
+       ^^
+       source-code-capnp-literal-number-integer-ordinal
+         ^
+         source-code-capnp-whitespace
+          ^
+          source-code-capnp-punctuation-separator
+           ^^^^
+           source-code-capnp-identifier-type-built-in
+               ^
+               source-code-capnp-punctuation
+                ^^^^
+                source-code-capnp-identifier-type-built-in
+  author @ :Text $label("Who
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-property
+        ^
+        source-code-capnp-whitespace
+         ^
+         source-code-capnp-keyword-operator
+          ^
+          source-code-capnp-whitespace
+           ^
+           source-code-capnp-punctuation-separator
+            ^^^^
+            source-code-capnp-identifier-type-built-in
+                ^
+                source-code-capnp-whitespace
+                 ^^^^^^
+                 source-code-capnp-metadata-annotation
+                       ^
+                       source-code-capnp-punctuation
+                        ^
+                        source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                         ^^^
+                         source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+  published @3 :Bool = false;
+^^
+source-code-capnp-whitespace
+  ^^^^^^^^^
+  source-code-capnp-identifier-property
+           ^
+           source-code-capnp-whitespace
+            ^^
+            source-code-capnp-literal-number-integer-ordinal
+              ^
+              source-code-capnp-whitespace
+               ^
+               source-code-capnp-punctuation-separator
+                ^^^^
+                source-code-capnp-identifier-type-built-in
+                    ^
+                    source-code-capnp-whitespace
+                     ^
+                     source-code-capnp-keyword-operator
+                      ^
+                      source-code-capnp-whitespace
+                       ^^^^^
+                       source-code-capnp-literal-boolean-false
+                            ^
+                            source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation
+
+interface Editor {
+^^^^^^^^^
+source-code-capnp-keyword-declaration-interface
+         ^
+         source-code-capnp-whitespace
+          ^^^^^^
+          source-code-capnp-identifier-type
+                ^
+                source-code-capnp-whitespace
+                 ^
+                 source-code-capnp-punctuation
+  save @0 (draft :Draft
+^^
+source-code-capnp-whitespace
+  ^^^^
+  source-code-capnp-identifier-function
+      ^
+      source-code-capnp-whitespace
+       ^^
+       source-code-capnp-literal-number-integer-ordinal
+         ^
+         source-code-capnp-whitespace
+          ^
+          source-code-capnp-punctuation
+           ^^^^^
+           source-code-capnp-identifier-variable-parameter
+                ^
+                source-code-capnp-whitespace
+                 ^
+                 source-code-capnp-punctuation-separator
+                  ^^^^^
+                  source-code-capnp-identifier-type
+  reset @1 ();
+^^
+source-code-capnp-whitespace
+  ^^^^^
+  source-code-capnp-identifier-function
+       ^
+       source-code-capnp-whitespace
+        ^^
+        source-code-capnp-literal-number-integer-ordinal
+          ^
+          source-code-capnp-whitespace
+           ^
+           source-code-capnp-punctuation
+            ^
+            source-code-capnp-punctuation
+             ^
+             source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation

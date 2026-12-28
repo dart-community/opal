@@ -1,0 +1,414 @@
+const magic :Data = 0x"50 52 4f 42 45 00";
+^^^^^
+source-code-capnp-keyword-declaration-const
+     ^
+     source-code-capnp-whitespace
+      ^^^^^
+      source-code-capnp-identifier-special-constant
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-separator
+             ^^^^
+             source-code-capnp-identifier-type-built-in
+                 ^
+                 source-code-capnp-whitespace
+                  ^
+                  source-code-capnp-keyword-operator
+                   ^
+                   source-code-capnp-whitespace
+                    ^^^^^^^^^^^^^^^^^^^^
+                    source-code-capnp-literal-string-data
+                                        ^
+                                        source-code-capnp-literal-string-data
+                                         ^
+                                         source-code-capnp-punctuation
+const header :Data = 0x"
+^^^^^
+source-code-capnp-keyword-declaration-const
+     ^
+     source-code-capnp-whitespace
+      ^^^^^^
+      source-code-capnp-identifier-special-constant
+            ^
+            source-code-capnp-whitespace
+             ^
+             source-code-capnp-punctuation-separator
+              ^^^^
+              source-code-capnp-identifier-type-built-in
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-keyword-operator
+                    ^
+                    source-code-capnp-whitespace
+                     ^^^
+                     source-code-capnp-literal-string-data
+    c0 ff ee 01
+^^^^^^^^^^^^^^^
+source-code-capnp-literal-string-data
+    4f 42";
+^^^^^^^^^
+source-code-capnp-literal-string-data
+         ^
+         source-code-capnp-literal-string-data
+          ^
+          source-code-capnp-punctuation
+const manual :Text = embed "calibration.txt";
+^^^^^
+source-code-capnp-keyword-declaration-const
+     ^
+     source-code-capnp-whitespace
+      ^^^^^^
+      source-code-capnp-identifier-special-constant
+            ^
+            source-code-capnp-whitespace
+             ^
+             source-code-capnp-punctuation-separator
+              ^^^^
+              source-code-capnp-identifier-type-built-in
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-keyword-operator
+                    ^
+                    source-code-capnp-whitespace
+                     ^^^^^
+                     source-code-capnp-keyword-embed
+                          ^
+                          source-code-capnp-whitespace
+                           ^
+                           source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                            ^^^^^^^^^^^^^^^
+                            source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                                           ^
+                                           source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                                            ^
+                                            source-code-capnp-punctuation
+const readings :List(Float64) = [-inf, -1.25e-6, 1E3, inf, nan];
+^^^^^
+source-code-capnp-keyword-declaration-const
+     ^
+     source-code-capnp-whitespace
+      ^^^^^^^^
+      source-code-capnp-identifier-special-constant
+              ^
+              source-code-capnp-whitespace
+               ^
+               source-code-capnp-punctuation-separator
+                ^^^^
+                source-code-capnp-identifier-type-built-in
+                    ^
+                    source-code-capnp-punctuation
+                     ^^^^^^^
+                     source-code-capnp-identifier-type-built-in
+                            ^
+                            source-code-capnp-punctuation
+                             ^
+                             source-code-capnp-whitespace
+                              ^
+                              source-code-capnp-keyword-operator
+                               ^
+                               source-code-capnp-whitespace
+                                ^
+                                source-code-capnp-punctuation
+                                 ^^^^
+                                 source-code-capnp-literal-number-float
+                                     ^
+                                     source-code-capnp-punctuation-separator
+                                      ^
+                                      source-code-capnp-whitespace
+                                       ^^^^^^^^
+                                       source-code-capnp-literal-number-float
+                                               ^
+                                               source-code-capnp-punctuation-separator
+                                                ^
+                                                source-code-capnp-whitespace
+                                                 ^^^
+                                                 source-code-capnp-literal-number-float
+                                                    ^
+                                                    source-code-capnp-punctuation-separator
+                                                     ^
+                                                     source-code-capnp-whitespace
+                                                      ^^^
+                                                      source-code-capnp-literal-number-float
+                                                         ^
+                                                         source-code-capnp-punctuation-separator
+                                                          ^
+                                                          source-code-capnp-whitespace
+                                                           ^^^
+                                                           source-code-capnp-literal-number-float
+                                                              ^
+                                                              source-code-capnp-punctuation
+                                                               ^
+                                                               source-code-capnp-punctuation
+const label :Text = "Probe #1\t\"A\"\\inlet\x20\102\n";
+^^^^^
+source-code-capnp-keyword-declaration-const
+     ^
+     source-code-capnp-whitespace
+      ^^^^^
+      source-code-capnp-identifier-special-constant
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-separator
+             ^^^^
+             source-code-capnp-identifier-type-built-in
+                 ^
+                 source-code-capnp-whitespace
+                  ^
+                  source-code-capnp-keyword-operator
+                   ^
+                   source-code-capnp-whitespace
+                    ^
+                    source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                     ^^^^^^^^
+                     source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                             ^^
+                             source-code-capnp-literal-string-quoted-double-literal-string-escape
+                               ^^
+                               source-code-capnp-literal-string-quoted-double-literal-string-escape
+                                 ^
+                                 source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                                  ^^
+                                  source-code-capnp-literal-string-quoted-double-literal-string-escape
+                                    ^^
+                                    source-code-capnp-literal-string-quoted-double-literal-string-escape
+                                      ^^^^^
+                                      source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                                           ^^^^
+                                           source-code-capnp-literal-string-quoted-double-literal-string-escape
+                                               ^^^^
+                                               source-code-capnp-literal-string-quoted-double-literal-string-escape
+                                                   ^^
+                                                   source-code-capnp-literal-string-quoted-double-literal-string-escape
+                                                     ^
+                                                     source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                                                      ^
+                                                      source-code-capnp-punctuation
+const help :Text =
+^^^^^
+source-code-capnp-keyword-declaration-const
+     ^
+     source-code-capnp-whitespace
+      ^^^^
+      source-code-capnp-identifier-special-constant
+          ^
+          source-code-capnp-whitespace
+           ^
+           source-code-capnp-punctuation-separator
+            ^^^^
+            source-code-capnp-identifier-type-built-in
+                ^
+                source-code-capnp-whitespace
+                 ^
+                 source-code-capnp-keyword-operator
+    `Use "auto" for probe #1.
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    source-code-capnp-literal-string-raw
+    `Separate fields with \t.
+^^^^
+source-code-capnp-whitespace
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+    source-code-capnp-literal-string-raw
+    ;
+^^^^
+source-code-capnp-whitespace
+    ^
+    source-code-capnp-punctuation
+
+struct Probe {
+^^^^^^
+source-code-capnp-keyword-declaration-struct
+      ^
+      source-code-capnp-whitespace
+       ^^^^^
+       source-code-capnp-identifier-type
+            ^
+            source-code-capnp-whitespace
+             ^
+             source-code-capnp-punctuation
+  # Each bit selects a channel.
+^^
+source-code-capnp-whitespace
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-capnp-comment-line
+  const allChannels :UInt16 = 0xFFFF;
+^^
+source-code-capnp-whitespace
+  ^^^^^
+  source-code-capnp-keyword-declaration-const
+       ^
+       source-code-capnp-whitespace
+        ^^^^^^^^^^^
+        source-code-capnp-identifier-special-constant
+                   ^
+                   source-code-capnp-whitespace
+                    ^
+                    source-code-capnp-punctuation-separator
+                     ^^^^^^
+                     source-code-capnp-identifier-type-built-in
+                           ^
+                           source-code-capnp-whitespace
+                            ^
+                            source-code-capnp-keyword-operator
+                             ^
+                             source-code-capnp-whitespace
+                              ^^^^^^
+                              source-code-capnp-literal-number-integer
+                                    ^
+                                    source-code-capnp-punctuation
+  mask @0 :UInt16 = Probe.allChannels;
+^^
+source-code-capnp-whitespace
+  ^^^^
+  source-code-capnp-identifier-property
+      ^
+      source-code-capnp-whitespace
+       ^^
+       source-code-capnp-literal-number-integer-ordinal
+         ^
+         source-code-capnp-whitespace
+          ^
+          source-code-capnp-punctuation-separator
+           ^^^^^^
+           source-code-capnp-identifier-type-built-in
+                 ^
+                 source-code-capnp-whitespace
+                  ^
+                  source-code-capnp-keyword-operator
+                   ^
+                   source-code-capnp-whitespace
+                    ^^^^^
+                    source-code-capnp-identifier-type
+                         ^
+                         source-code-capnp-punctuation-accessor
+                          ^^^^^^^^^^^
+                          source-code-capnp-identifier-special-constant
+                                     ^
+                                     source-code-capnp-punctuation
+  offset @1 :Int32 = -12;
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-property
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-separator
+             ^^^^^
+             source-code-capnp-identifier-type-built-in
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-keyword-operator
+                    ^
+                    source-code-capnp-whitespace
+                     ^^^
+                     source-code-capnp-literal-number-integer
+                        ^
+                        source-code-capnp-punctuation
+  name @2 :Text;
+^^
+source-code-capnp-whitespace
+  ^^^^
+  source-code-capnp-identifier-property
+      ^
+      source-code-capnp-whitespace
+       ^^
+       source-code-capnp-literal-number-integer-ordinal
+         ^
+         source-code-capnp-whitespace
+          ^
+          source-code-capnp-punctuation-separator
+           ^^^^
+           source-code-capnp-identifier-type-built-in
+               ^
+               source-code-capnp-punctuation
+  enabled @3 :Bool = true;
+^^
+source-code-capnp-whitespace
+  ^^^^^^^
+  source-code-capnp-identifier-property
+         ^
+         source-code-capnp-whitespace
+          ^^
+          source-code-capnp-literal-number-integer-ordinal
+            ^
+            source-code-capnp-whitespace
+             ^
+             source-code-capnp-punctuation-separator
+              ^^^^
+              source-code-capnp-identifier-type-built-in
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-keyword-operator
+                    ^
+                    source-code-capnp-whitespace
+                     ^^^^
+                     source-code-capnp-literal-boolean-true
+                         ^
+                         source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation
+
+const spare :Probe = (name = .label, enabled = false);
+^^^^^
+source-code-capnp-keyword-declaration-const
+     ^
+     source-code-capnp-whitespace
+      ^^^^^
+      source-code-capnp-identifier-special-constant
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-separator
+             ^^^^^
+             source-code-capnp-identifier-type
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-keyword-operator
+                    ^
+                    source-code-capnp-whitespace
+                     ^
+                     source-code-capnp-punctuation
+                      ^^^^
+                      source-code-capnp-identifier-property
+                          ^
+                          source-code-capnp-whitespace
+                           ^
+                           source-code-capnp-keyword-operator
+                            ^
+                            source-code-capnp-whitespace
+                             ^
+                             source-code-capnp-punctuation-accessor
+                              ^^^^^
+                              source-code-capnp-identifier-special-constant
+                                   ^
+                                   source-code-capnp-punctuation-separator
+                                    ^
+                                    source-code-capnp-whitespace
+                                     ^^^^^^^
+                                     source-code-capnp-identifier-property
+                                            ^
+                                            source-code-capnp-whitespace
+                                             ^
+                                             source-code-capnp-keyword-operator
+                                              ^
+                                              source-code-capnp-whitespace
+                                               ^^^^^
+                                               source-code-capnp-literal-boolean-false
+                                                    ^
+                                                    source-code-capnp-punctuation
+                                                     ^
+                                                     source-code-capnp-punctuation

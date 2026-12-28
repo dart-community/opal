@@ -1,0 +1,540 @@
+using Log = import "shipments.capnp";
+^^^^^
+source-code-capnp-keyword-declaration-using
+     ^
+     source-code-capnp-whitespace
+      ^^^
+      source-code-capnp-identifier-type
+         ^
+         source-code-capnp-whitespace
+          ^
+          source-code-capnp-keyword-operator
+           ^
+           source-code-capnp-whitespace
+            ^^^^^^
+            source-code-capnp-keyword-declaration-import
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^^^^^^^^^^^
+                    source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                                   ^
+                                   source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                                    ^
+                                    source-code-capnp-punctuation
+using Log.Shipment;
+^^^^^
+source-code-capnp-keyword-declaration-using
+     ^
+     source-code-capnp-whitespace
+      ^^^
+      source-code-capnp-identifier-type
+         ^
+         source-code-capnp-punctuation-accessor
+          ^^^^^^^^
+          source-code-capnp-identifier-type
+                  ^
+                  source-code-capnp-punctuation
+
+struct Page(Item) {
+^^^^^^
+source-code-capnp-keyword-declaration-struct
+      ^
+      source-code-capnp-whitespace
+       ^^^^
+       source-code-capnp-identifier-type
+           ^
+           source-code-capnp-punctuation
+            ^^^^
+            source-code-capnp-identifier-type
+                ^
+                source-code-capnp-punctuation
+                 ^
+                 source-code-capnp-whitespace
+                  ^
+                  source-code-capnp-punctuation
+  items @0 :List(Item);
+^^
+source-code-capnp-whitespace
+  ^^^^^
+  source-code-capnp-identifier-property
+       ^
+       source-code-capnp-whitespace
+        ^^
+        source-code-capnp-literal-number-integer-ordinal
+          ^
+          source-code-capnp-whitespace
+           ^
+           source-code-capnp-punctuation-separator
+            ^^^^
+            source-code-capnp-identifier-type-built-in
+                ^
+                source-code-capnp-punctuation
+                 ^^^^
+                 source-code-capnp-identifier-type
+                     ^
+                     source-code-capnp-punctuation
+                      ^
+                      source-code-capnp-punctuation
+  cursor @1 :Data;
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-property
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-separator
+             ^^^^
+             source-code-capnp-identifier-type-built-in
+                 ^
+                 source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation
+
+interface Feed(T) {
+^^^^^^^^^
+source-code-capnp-keyword-declaration-interface
+         ^
+         source-code-capnp-whitespace
+          ^^^^
+          source-code-capnp-identifier-type
+              ^
+              source-code-capnp-punctuation
+               ^
+               source-code-capnp-identifier-type
+                ^
+                source-code-capnp-punctuation
+                 ^
+                 source-code-capnp-whitespace
+                  ^
+                  source-code-capnp-punctuation
+  read @0 (limit :UInt16 = 50, cursor :Data) -> (page :Page(T));
+^^
+source-code-capnp-whitespace
+  ^^^^
+  source-code-capnp-identifier-function
+      ^
+      source-code-capnp-whitespace
+       ^^
+       source-code-capnp-literal-number-integer-ordinal
+         ^
+         source-code-capnp-whitespace
+          ^
+          source-code-capnp-punctuation
+           ^^^^^
+           source-code-capnp-identifier-variable-parameter
+                ^
+                source-code-capnp-whitespace
+                 ^
+                 source-code-capnp-punctuation-separator
+                  ^^^^^^
+                  source-code-capnp-identifier-type-built-in
+                        ^
+                        source-code-capnp-whitespace
+                         ^
+                         source-code-capnp-keyword-operator
+                          ^
+                          source-code-capnp-whitespace
+                           ^^
+                           source-code-capnp-literal-number-integer
+                             ^
+                             source-code-capnp-punctuation-separator
+                              ^
+                              source-code-capnp-whitespace
+                               ^^^^^^
+                               source-code-capnp-identifier-variable-parameter
+                                     ^
+                                     source-code-capnp-whitespace
+                                      ^
+                                      source-code-capnp-punctuation-separator
+                                       ^^^^
+                                       source-code-capnp-identifier-type-built-in
+                                           ^
+                                           source-code-capnp-punctuation
+                                            ^
+                                            source-code-capnp-whitespace
+                                             ^^
+                                             source-code-capnp-keyword-operator
+                                               ^
+                                               source-code-capnp-whitespace
+                                                ^
+                                                source-code-capnp-punctuation
+                                                 ^^^^
+                                                 source-code-capnp-identifier-variable-parameter
+                                                     ^
+                                                     source-code-capnp-whitespace
+                                                      ^
+                                                      source-code-capnp-punctuation-separator
+                                                       ^^^^
+                                                       source-code-capnp-identifier-type
+                                                           ^
+                                                           source-code-capnp-punctuation
+                                                            ^
+                                                            source-code-capnp-identifier-type
+                                                             ^
+                                                             source-code-capnp-punctuation
+                                                              ^
+                                                              source-code-capnp-punctuation
+                                                               ^
+                                                               source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation
+
+interface DeliveryLog extends(Feed(Shipment)) {
+^^^^^^^^^
+source-code-capnp-keyword-declaration-interface
+         ^
+         source-code-capnp-whitespace
+          ^^^^^^^^^^^
+          source-code-capnp-identifier-type
+                     ^
+                     source-code-capnp-whitespace
+                      ^^^^^^^
+                      source-code-capnp-keyword-extends
+                             ^
+                             source-code-capnp-punctuation
+                              ^^^^
+                              source-code-capnp-identifier-type
+                                  ^
+                                  source-code-capnp-punctuation
+                                   ^^^^^^^^
+                                   source-code-capnp-identifier-type
+                                           ^
+                                           source-code-capnp-punctuation
+                                            ^
+                                            source-code-capnp-punctuation
+                                             ^
+                                             source-code-capnp-whitespace
+                                              ^
+                                              source-code-capnp-punctuation
+  track @0 (id :UInt64) -> (status :Shipment.Status);
+^^
+source-code-capnp-whitespace
+  ^^^^^
+  source-code-capnp-identifier-function
+       ^
+       source-code-capnp-whitespace
+        ^^
+        source-code-capnp-literal-number-integer-ordinal
+          ^
+          source-code-capnp-whitespace
+           ^
+           source-code-capnp-punctuation
+            ^^
+            source-code-capnp-identifier-variable-parameter
+              ^
+              source-code-capnp-whitespace
+               ^
+               source-code-capnp-punctuation-separator
+                ^^^^^^
+                source-code-capnp-identifier-type-built-in
+                      ^
+                      source-code-capnp-punctuation
+                       ^
+                       source-code-capnp-whitespace
+                        ^^
+                        source-code-capnp-keyword-operator
+                          ^
+                          source-code-capnp-whitespace
+                           ^
+                           source-code-capnp-punctuation
+                            ^^^^^^
+                            source-code-capnp-identifier-variable-parameter
+                                  ^
+                                  source-code-capnp-whitespace
+                                   ^
+                                   source-code-capnp-punctuation-separator
+                                    ^^^^^^^^
+                                    source-code-capnp-identifier-type
+                                            ^
+                                            source-code-capnp-punctuation-accessor
+                                             ^^^^^^
+                                             source-code-capnp-identifier-type
+                                                   ^
+                                                   source-code-capnp-punctuation
+                                                    ^
+                                                    source-code-capnp-punctuation
+  void @1 (id :UInt64);
+^^
+source-code-capnp-whitespace
+  ^^^^
+  source-code-capnp-identifier-function
+      ^
+      source-code-capnp-whitespace
+       ^^
+       source-code-capnp-literal-number-integer-ordinal
+         ^
+         source-code-capnp-whitespace
+          ^
+          source-code-capnp-punctuation
+           ^^
+           source-code-capnp-identifier-variable-parameter
+             ^
+             source-code-capnp-whitespace
+              ^
+              source-code-capnp-punctuation-separator
+               ^^^^^^
+               source-code-capnp-identifier-type-built-in
+                     ^
+                     source-code-capnp-punctuation
+                      ^
+                      source-code-capnp-punctuation
+  append @2 Log.Scan -> stream;
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-function
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-whitespace
+            ^^^
+            source-code-capnp-identifier-type
+               ^
+               source-code-capnp-punctuation-accessor
+                ^^^^
+                source-code-capnp-identifier-type
+                    ^
+                    source-code-capnp-whitespace
+                     ^^
+                     source-code-capnp-keyword-operator
+                       ^
+                       source-code-capnp-whitespace
+                        ^^^^^^
+                        source-code-capnp-keyword-stream
+                              ^
+                              source-code-capnp-punctuation
+  locate @3 import "geo.capnp".Query -> (place :import "geo.capnp".Place);
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-function
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-whitespace
+            ^^^^^^
+            source-code-capnp-keyword-declaration-import
+                  ^
+                  source-code-capnp-whitespace
+                   ^
+                   source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^^^^^
+                    source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                             ^
+                             source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                              ^
+                              source-code-capnp-punctuation-accessor
+                               ^^^^^
+                               source-code-capnp-identifier-type
+                                    ^
+                                    source-code-capnp-whitespace
+                                     ^^
+                                     source-code-capnp-keyword-operator
+                                       ^
+                                       source-code-capnp-whitespace
+                                        ^
+                                        source-code-capnp-punctuation
+                                         ^^^^^
+                                         source-code-capnp-identifier-variable-parameter
+                                              ^
+                                              source-code-capnp-whitespace
+                                               ^
+                                               source-code-capnp-punctuation-separator
+                                                ^^^^^^
+                                                source-code-capnp-keyword-declaration-import
+                                                      ^
+                                                      source-code-capnp-whitespace
+                                                       ^
+                                                       source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                        ^^^^^^^^^
+                                                        source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                                                                 ^
+                                                                 source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                                                                  ^
+                                                                  source-code-capnp-punctuation-accessor
+                                                                   ^^^^^
+                                                                   source-code-capnp-identifier-type
+                                                                        ^
+                                                                        source-code-capnp-punctuation
+                                                                         ^
+                                                                         source-code-capnp-punctuation
+  replay @4 .Page(Log.Scan) -> (last : .Page(Log.Scan));
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-function
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-whitespace
+            ^
+            source-code-capnp-punctuation-accessor
+             ^^^^
+             source-code-capnp-identifier-type
+                 ^
+                 source-code-capnp-punctuation
+                  ^^^
+                  source-code-capnp-identifier-type
+                     ^
+                     source-code-capnp-punctuation-accessor
+                      ^^^^
+                      source-code-capnp-identifier-type
+                          ^
+                          source-code-capnp-punctuation
+                           ^
+                           source-code-capnp-whitespace
+                            ^^
+                            source-code-capnp-keyword-operator
+                              ^
+                              source-code-capnp-whitespace
+                               ^
+                               source-code-capnp-punctuation
+                                ^^^^
+                                source-code-capnp-identifier-variable-parameter
+                                    ^
+                                    source-code-capnp-whitespace
+                                     ^
+                                     source-code-capnp-punctuation-separator
+                                      ^
+                                      source-code-capnp-whitespace
+                                       ^
+                                       source-code-capnp-punctuation-accessor
+                                        ^^^^
+                                        source-code-capnp-identifier-type
+                                            ^
+                                            source-code-capnp-punctuation
+                                             ^^^
+                                             source-code-capnp-identifier-type
+                                                ^
+                                                source-code-capnp-punctuation-accessor
+                                                 ^^^^
+                                                 source-code-capnp-identifier-type
+                                                     ^
+                                                     source-code-capnp-punctuation
+                                                      ^
+                                                      source-code-capnp-punctuation
+                                                       ^
+                                                       source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation
+
+interface FeedFactory {
+^^^^^^^^^
+source-code-capnp-keyword-declaration-interface
+         ^
+         source-code-capnp-whitespace
+          ^^^^^^^^^^^
+          source-code-capnp-identifier-type
+                     ^
+                     source-code-capnp-whitespace
+                      ^
+                      source-code-capnp-punctuation
+  open @0 [T] (seed :List(T), fallback :Feed(T) = null)
+^^
+source-code-capnp-whitespace
+  ^^^^
+  source-code-capnp-identifier-function
+      ^
+      source-code-capnp-whitespace
+       ^^
+       source-code-capnp-literal-number-integer-ordinal
+         ^
+         source-code-capnp-whitespace
+          ^
+          source-code-capnp-punctuation
+           ^
+           source-code-capnp-identifier-type
+            ^
+            source-code-capnp-punctuation
+             ^
+             source-code-capnp-whitespace
+              ^
+              source-code-capnp-punctuation
+               ^^^^
+               source-code-capnp-identifier-variable-parameter
+                   ^
+                   source-code-capnp-whitespace
+                    ^
+                    source-code-capnp-punctuation-separator
+                     ^^^^
+                     source-code-capnp-identifier-type-built-in
+                         ^
+                         source-code-capnp-punctuation
+                          ^
+                          source-code-capnp-identifier-type
+                           ^
+                           source-code-capnp-punctuation
+                            ^
+                            source-code-capnp-punctuation-separator
+                             ^
+                             source-code-capnp-whitespace
+                              ^^^^^^^^
+                              source-code-capnp-identifier-variable-parameter
+                                      ^
+                                      source-code-capnp-whitespace
+                                       ^
+                                       source-code-capnp-punctuation-separator
+                                        ^^^^
+                                        source-code-capnp-identifier-type
+                                            ^
+                                            source-code-capnp-punctuation
+                                             ^
+                                             source-code-capnp-identifier-type
+                                              ^
+                                              source-code-capnp-punctuation
+                                               ^
+                                               source-code-capnp-whitespace
+                                                ^
+                                                source-code-capnp-keyword-operator
+                                                 ^
+                                                 source-code-capnp-whitespace
+                                                  ^^^^
+                                                  source-code-capnp-literal-null
+                                                      ^
+                                                      source-code-capnp-punctuation
+      -> (feed :Feed(T));
+^^^^^^
+source-code-capnp-whitespace
+      ^^
+      source-code-capnp-keyword-operator
+        ^
+        source-code-capnp-whitespace
+         ^
+         source-code-capnp-punctuation
+          ^^^^
+          source-code-capnp-identifier-variable-parameter
+              ^
+              source-code-capnp-whitespace
+               ^
+               source-code-capnp-punctuation-separator
+                ^^^^
+                source-code-capnp-identifier-type
+                    ^
+                    source-code-capnp-punctuation
+                     ^
+                     source-code-capnp-identifier-type
+                      ^
+                      source-code-capnp-punctuation
+                       ^
+                       source-code-capnp-punctuation
+                        ^
+                        source-code-capnp-punctuation
+}
+^
+source-code-capnp-punctuation

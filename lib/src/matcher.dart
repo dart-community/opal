@@ -293,9 +293,12 @@ sealed class Matcher {
 
   /// Creates a matcher for a list of built-in type names.
   ///
-  /// Each type name in is matched as a whole word and
+  /// Each type name is matched as a whole word and
   /// tagged with [Tags.builtInType] or the specified [tag].
-  /// Unlike [Matcher.keywords], all types share the same tag.
+  /// Unlike [Matcher.keywords], all types share the same tag,
+  /// so a single regular expression matches all of them.
+  ///
+  /// The [builtInTypes] list must not be empty.
   ///
   /// Usage example:
   ///
@@ -308,15 +311,11 @@ sealed class Matcher {
   factory Matcher.builtInTypes(
     List<String> builtInTypes, {
     Tag tag = Tags.builtInType,
-  }) => OptionsMatcher._(
-    matchers: [
-      for (final builtInType in builtInTypes)
-        Matcher.regex(
-          '\\b$builtInType\\b',
-          tag: tag,
-        ),
-    ],
-  );
+  }) {
+    // Without any names, the pattern would match an empty string.
+    assert(builtInTypes.isNotEmpty, 'At least one type name is required.');
+    return Matcher.regex('\\b(?:${builtInTypes.join('|')})\\b', tag: tag);
+  }
 }
 
 @internal

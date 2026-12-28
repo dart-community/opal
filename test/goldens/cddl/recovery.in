@@ -1,0 +1,11 @@
+draft = {
+  title: "unfinished
+  path: "trailing \
+  note: "bad \q and \u{123",
+  prefix: h'ca fe
+  enabled: true,
+}
+
+request = command<"save", [* draft
+token = b64'YWJj
+revision = uint .size 4 ; A new rule starts here.

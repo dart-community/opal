@@ -1,0 +1,161 @@
+draft = {
+^^^^^
+source-code-grammar-cddl-identifier-function
+     ^
+     source-code-grammar-cddl-whitespace
+      ^
+      source-code-grammar-cddl-keyword-operator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^
+        source-code-grammar-cddl-punctuation
+  title: "unfinished
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^
+  source-code-grammar-cddl-identifier-property
+       ^
+       source-code-grammar-cddl-punctuation-separator
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^^^^^^
+          source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+  path: "trailing \
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^
+  source-code-grammar-cddl-identifier-property
+      ^
+      source-code-grammar-cddl-punctuation-separator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^
+        source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^^^^^^
+         source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                  ^
+                  source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+  note: "bad \q and \u{123",
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^
+  source-code-grammar-cddl-identifier-property
+      ^
+      source-code-grammar-cddl-punctuation-separator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^
+        source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^
+         source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+             ^
+             source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+              ^^^^^^
+              source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                    ^
+                    source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                     ^^^^^
+                     source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                          ^
+                          source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-end
+                           ^
+                           source-code-grammar-cddl-punctuation-separator
+  prefix: h'ca fe
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^^
+  source-code-grammar-cddl-identifier-property
+        ^
+        source-code-grammar-cddl-punctuation-separator
+         ^
+         source-code-grammar-cddl-whitespace
+          ^^
+          source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
+            ^^^^^
+            source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+  enabled: true,
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^^^
+  source-code-grammar-cddl-identifier-property
+         ^
+         source-code-grammar-cddl-punctuation-separator
+          ^
+          source-code-grammar-cddl-whitespace
+           ^^^^
+           source-code-grammar-cddl-literal-boolean-true
+               ^
+               source-code-grammar-cddl-punctuation-separator
+}
+^
+source-code-grammar-cddl-punctuation
+
+request = command<"save", [* draft
+^^^^^^^
+source-code-grammar-cddl-identifier-function
+       ^
+       source-code-grammar-cddl-whitespace
+        ^
+        source-code-grammar-cddl-keyword-operator
+         ^
+         source-code-grammar-cddl-whitespace
+          ^^^^^^^
+          source-code-grammar-cddl-identifier-variable
+                 ^
+                 source-code-grammar-cddl-punctuation
+                  ^
+                  source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+                   ^^^^
+                   source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                       ^
+                       source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-end
+                        ^
+                        source-code-grammar-cddl-punctuation-separator
+                         ^
+                         source-code-grammar-cddl-whitespace
+                          ^
+                          source-code-grammar-cddl-punctuation
+                           ^
+                           source-code-grammar-cddl-keyword-operator
+                            ^
+                            source-code-grammar-cddl-whitespace
+                             ^^^^^
+                             source-code-grammar-cddl-identifier-variable
+token = b64'YWJj
+^^^^^
+source-code-grammar-cddl-identifier-function
+     ^
+     source-code-grammar-cddl-whitespace
+      ^
+      source-code-grammar-cddl-keyword-operator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^^^^
+        source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
+            ^^^^
+            source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+revision = uint .size 4 ; A new rule starts here.
+^^^^^^^^
+source-code-grammar-cddl-identifier-function
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-keyword-operator
+          ^
+          source-code-grammar-cddl-whitespace
+           ^^^^
+           source-code-grammar-cddl-identifier-type-built-in
+               ^
+               source-code-grammar-cddl-whitespace
+                ^^^^^
+                source-code-grammar-cddl-keyword-operator
+                     ^
+                     source-code-grammar-cddl-whitespace
+                      ^
+                      source-code-grammar-cddl-literal-number-integer
+                       ^
+                       source-code-grammar-cddl-whitespace
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+                        source-code-grammar-cddl-comment-line

@@ -1,0 +1,23 @@
+header = [
+  label: "Room \"A\"; \u00B0C \u{1F321}", ; The unit is Celsius.
+  owner: 'Kai\'s sensor\u{0}',
+  path: "logs\\today\t\uD83C\uDF21\n",
+  magic: h'4f 50 41 4c',
+]
+
+banner = 'first line
+second line'
+
+stamp = text .abnf ("stamp" .det stamp-grammar)
+stamp-grammar = '
+  stamp = date "T" hour ; Always in UTC.
+  date  = 4DIGIT 2DIGIT 2DIGIT
+  hour  = 2DIGIT
+' .det core-grammar
+core-grammar = 'DIGIT = %x30-39'
+
+marker = h'
+  89 50 4e 47
+  0d 0a 1a 0a'
+token = b64'YWJj
+  ZGU='

@@ -1,0 +1,321 @@
+request = command<"ping", nil> / command<"move", move> / $command
+^^^^^^^
+source-code-grammar-cddl-identifier-function
+       ^
+       source-code-grammar-cddl-whitespace
+        ^
+        source-code-grammar-cddl-keyword-operator
+         ^
+         source-code-grammar-cddl-whitespace
+          ^^^^^^^
+          source-code-grammar-cddl-identifier-variable
+                 ^
+                 source-code-grammar-cddl-punctuation
+                  ^
+                  source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+                   ^^^^
+                   source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                       ^
+                       source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-end
+                        ^
+                        source-code-grammar-cddl-punctuation-separator
+                         ^
+                         source-code-grammar-cddl-whitespace
+                          ^^^
+                          source-code-grammar-cddl-literal-null
+                             ^
+                             source-code-grammar-cddl-punctuation
+                              ^
+                              source-code-grammar-cddl-whitespace
+                               ^
+                               source-code-grammar-cddl-keyword-operator
+                                ^
+                                source-code-grammar-cddl-whitespace
+                                 ^^^^^^^
+                                 source-code-grammar-cddl-identifier-variable
+                                        ^
+                                        source-code-grammar-cddl-punctuation
+                                         ^
+                                         source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+                                          ^^^^
+                                          source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                                              ^
+                                              source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-end
+                                               ^
+                                               source-code-grammar-cddl-punctuation-separator
+                                                ^
+                                                source-code-grammar-cddl-whitespace
+                                                 ^^^^
+                                                 source-code-grammar-cddl-identifier-variable
+                                                     ^
+                                                     source-code-grammar-cddl-punctuation
+                                                      ^
+                                                      source-code-grammar-cddl-whitespace
+                                                       ^
+                                                       source-code-grammar-cddl-keyword-operator
+                                                        ^
+                                                        source-code-grammar-cddl-whitespace
+                                                         ^^^^^^^^
+                                                         source-code-grammar-cddl-identifier-variable
+command<kind, data> = {
+^^^^^^^
+source-code-grammar-cddl-identifier-function
+       ^
+       source-code-grammar-cddl-punctuation
+        ^^^^
+        source-code-grammar-cddl-identifier-variable
+            ^
+            source-code-grammar-cddl-punctuation-separator
+             ^
+             source-code-grammar-cddl-whitespace
+              ^^^^
+              source-code-grammar-cddl-identifier-variable
+                  ^
+                  source-code-grammar-cddl-punctuation
+                   ^
+                   source-code-grammar-cddl-whitespace
+                    ^
+                    source-code-grammar-cddl-keyword-operator
+                     ^
+                     source-code-grammar-cddl-whitespace
+                      ^
+                      source-code-grammar-cddl-punctuation
+  type: kind,
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^
+  source-code-grammar-cddl-identifier-property
+      ^
+      source-code-grammar-cddl-punctuation-separator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^^^^
+        source-code-grammar-cddl-identifier-variable
+            ^
+            source-code-grammar-cddl-punctuation-separator
+  value: data,
+^^
+source-code-grammar-cddl-whitespace
+  ^^^^^
+  source-code-grammar-cddl-identifier-property
+       ^
+       source-code-grammar-cddl-punctuation-separator
+        ^
+        source-code-grammar-cddl-whitespace
+         ^^^^
+         source-code-grammar-cddl-identifier-variable
+             ^
+             source-code-grammar-cddl-punctuation-separator
+  ? retry: bool .default false,
+^^
+source-code-grammar-cddl-whitespace
+  ^
+  source-code-grammar-cddl-keyword-operator
+   ^
+   source-code-grammar-cddl-whitespace
+    ^^^^^
+    source-code-grammar-cddl-identifier-property
+         ^
+         source-code-grammar-cddl-punctuation-separator
+          ^
+          source-code-grammar-cddl-whitespace
+           ^^^^
+           source-code-grammar-cddl-identifier-type-built-in
+               ^
+               source-code-grammar-cddl-whitespace
+                ^^^^^^^^
+                source-code-grammar-cddl-keyword-operator
+                        ^
+                        source-code-grammar-cddl-whitespace
+                         ^^^^^
+                         source-code-grammar-cddl-literal-boolean-false
+                              ^
+                              source-code-grammar-cddl-punctuation-separator
+}
+^
+source-code-grammar-cddl-punctuation
+$command /= command<"path", [2*8 point]>
+^^^^^^^^
+source-code-grammar-cddl-identifier-function
+        ^
+        source-code-grammar-cddl-whitespace
+         ^^
+         source-code-grammar-cddl-keyword-operator
+           ^
+           source-code-grammar-cddl-whitespace
+            ^^^^^^^
+            source-code-grammar-cddl-identifier-variable
+                   ^
+                   source-code-grammar-cddl-punctuation
+                    ^
+                    source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-begin
+                     ^^^^
+                     source-code-grammar-cddl-literal-string-quoted-double-literal-string-unquoted
+                         ^
+                         source-code-grammar-cddl-literal-string-quoted-double-literal-string-quoted-double-end
+                          ^
+                          source-code-grammar-cddl-punctuation-separator
+                           ^
+                           source-code-grammar-cddl-whitespace
+                            ^
+                            source-code-grammar-cddl-punctuation
+                             ^
+                             source-code-grammar-cddl-literal-number-integer
+                              ^
+                              source-code-grammar-cddl-keyword-operator
+                               ^
+                               source-code-grammar-cddl-literal-number-integer
+                                ^
+                                source-code-grammar-cddl-whitespace
+                                 ^^^^^
+                                 source-code-grammar-cddl-identifier-variable
+                                      ^
+                                      source-code-grammar-cddl-punctuation
+                                       ^
+                                       source-code-grammar-cddl-punctuation
+
+point = [x: int, y: int]
+^^^^^
+source-code-grammar-cddl-identifier-function
+     ^
+     source-code-grammar-cddl-whitespace
+      ^
+      source-code-grammar-cddl-keyword-operator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^
+        source-code-grammar-cddl-punctuation
+         ^
+         source-code-grammar-cddl-identifier-property
+          ^
+          source-code-grammar-cddl-punctuation-separator
+           ^
+           source-code-grammar-cddl-whitespace
+            ^^^
+            source-code-grammar-cddl-identifier-type-built-in
+               ^
+               source-code-grammar-cddl-punctuation-separator
+                ^
+                source-code-grammar-cddl-whitespace
+                 ^
+                 source-code-grammar-cddl-identifier-property
+                  ^
+                  source-code-grammar-cddl-punctuation-separator
+                   ^
+                   source-code-grammar-cddl-whitespace
+                    ^^^
+                    source-code-grammar-cddl-identifier-type-built-in
+                       ^
+                       source-code-grammar-cddl-punctuation
+move = [~point, speed: 1..100]
+^^^^
+source-code-grammar-cddl-identifier-function
+    ^
+    source-code-grammar-cddl-whitespace
+     ^
+     source-code-grammar-cddl-keyword-operator
+      ^
+      source-code-grammar-cddl-whitespace
+       ^
+       source-code-grammar-cddl-punctuation
+        ^
+        source-code-grammar-cddl-keyword-operator
+         ^^^^^
+         source-code-grammar-cddl-identifier-variable
+              ^
+              source-code-grammar-cddl-punctuation-separator
+               ^
+               source-code-grammar-cddl-whitespace
+                ^^^^^
+                source-code-grammar-cddl-identifier-property
+                     ^
+                     source-code-grammar-cddl-punctuation-separator
+                      ^
+                      source-code-grammar-cddl-whitespace
+                       ^
+                       source-code-grammar-cddl-literal-number-integer
+                        ^^
+                        source-code-grammar-cddl-keyword-operator
+                          ^^^
+                          source-code-grammar-cddl-literal-number-integer
+                             ^
+                             source-code-grammar-cddl-punctuation
+
+reply = [code: &status, * tstr]
+^^^^^
+source-code-grammar-cddl-identifier-function
+     ^
+     source-code-grammar-cddl-whitespace
+      ^
+      source-code-grammar-cddl-keyword-operator
+       ^
+       source-code-grammar-cddl-whitespace
+        ^
+        source-code-grammar-cddl-punctuation
+         ^^^^
+         source-code-grammar-cddl-identifier-property
+             ^
+             source-code-grammar-cddl-punctuation-separator
+              ^
+              source-code-grammar-cddl-whitespace
+               ^
+               source-code-grammar-cddl-keyword-operator
+                ^^^^^^
+                source-code-grammar-cddl-identifier-variable
+                      ^
+                      source-code-grammar-cddl-punctuation-separator
+                       ^
+                       source-code-grammar-cddl-whitespace
+                        ^
+                        source-code-grammar-cddl-keyword-operator
+                         ^
+                         source-code-grammar-cddl-whitespace
+                          ^^^^
+                          source-code-grammar-cddl-identifier-type-built-in
+                              ^
+                              source-code-grammar-cddl-punctuation
+status = (ok: 0, busy: 1, failed: 2)
+^^^^^^
+source-code-grammar-cddl-identifier-function
+      ^
+      source-code-grammar-cddl-whitespace
+       ^
+       source-code-grammar-cddl-keyword-operator
+        ^
+        source-code-grammar-cddl-whitespace
+         ^
+         source-code-grammar-cddl-punctuation
+          ^^
+          source-code-grammar-cddl-identifier-property
+            ^
+            source-code-grammar-cddl-punctuation-separator
+             ^
+             source-code-grammar-cddl-whitespace
+              ^
+              source-code-grammar-cddl-literal-number-integer
+               ^
+               source-code-grammar-cddl-punctuation-separator
+                ^
+                source-code-grammar-cddl-whitespace
+                 ^^^^
+                 source-code-grammar-cddl-identifier-property
+                     ^
+                     source-code-grammar-cddl-punctuation-separator
+                      ^
+                      source-code-grammar-cddl-whitespace
+                       ^
+                       source-code-grammar-cddl-literal-number-integer
+                        ^
+                        source-code-grammar-cddl-punctuation-separator
+                         ^
+                         source-code-grammar-cddl-whitespace
+                          ^^^^^^
+                          source-code-grammar-cddl-identifier-property
+                                ^
+                                source-code-grammar-cddl-punctuation-separator
+                                 ^
+                                 source-code-grammar-cddl-whitespace
+                                  ^
+                                  source-code-grammar-cddl-literal-number-integer
+                                   ^
+                                   source-code-grammar-cddl-punctuation

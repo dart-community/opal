@@ -51,6 +51,7 @@ the specified default and alternative IDs:
 - ABNF (`abnf`)
 - Android Interface Definition Language (`aidl`)
 - Apache Thrift IDL (`thrift`)
+- ASN.1 (`asn1`, `asn`)
 - Bash (`bash`, `shell`, `sh`, `zsh`)
 - BNF (`bnf`)
 - C (`c`)

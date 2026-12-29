@@ -1,0 +1,224 @@
+Observatory-Schedule
+^^^^^^^^^^^^^^^^^^^^
+source-code-grammar-asn1-identifier-module
+  { iso(1) member-body(2) example(999) schedule(5) }
+^^
+source-code-grammar-asn1-whitespace
+  ^
+  source-code-grammar-asn1-punctuation
+   ^
+   source-code-grammar-asn1-whitespace
+    ^^^
+    source-code-grammar-asn1-identifier-special-constant
+       ^
+       source-code-grammar-asn1-punctuation
+        ^
+        source-code-grammar-asn1-literal-number-integer
+         ^
+         source-code-grammar-asn1-punctuation
+          ^
+          source-code-grammar-asn1-whitespace
+           ^^^^^^^^^^^
+           source-code-grammar-asn1-identifier-special-constant
+                      ^
+                      source-code-grammar-asn1-punctuation
+                       ^
+                       source-code-grammar-asn1-literal-number-integer
+                        ^
+                        source-code-grammar-asn1-punctuation
+                         ^
+                         source-code-grammar-asn1-whitespace
+                          ^^^^^^^
+                          source-code-grammar-asn1-identifier-special-constant
+                                 ^
+                                 source-code-grammar-asn1-punctuation
+                                  ^^^
+                                  source-code-grammar-asn1-literal-number-integer
+                                     ^
+                                     source-code-grammar-asn1-punctuation
+                                      ^
+                                      source-code-grammar-asn1-whitespace
+                                       ^^^^^^^^
+                                       source-code-grammar-asn1-identifier-special-constant
+                                               ^
+                                               source-code-grammar-asn1-punctuation
+                                                ^
+                                                source-code-grammar-asn1-literal-number-integer
+                                                 ^
+                                                 source-code-grammar-asn1-punctuation
+                                                  ^
+                                                  source-code-grammar-asn1-whitespace
+                                                   ^
+                                                   source-code-grammar-asn1-punctuation
+DEFINITIONS EXPLICIT TAGS ::=
+^^^^^^^^^^^
+source-code-grammar-asn1-keyword-declaration-DEFINITIONS
+           ^
+           source-code-grammar-asn1-whitespace
+            ^^^^^^^^
+            source-code-grammar-asn1-keyword-modifier-EXPLICIT
+                    ^
+                    source-code-grammar-asn1-whitespace
+                     ^^^^
+                     source-code-grammar-asn1-keyword-modifier-TAGS
+                         ^
+                         source-code-grammar-asn1-whitespace
+                          ^^^
+                          source-code-grammar-asn1-keyword-operator
+BEGIN
+^^^^^
+source-code-grammar-asn1-keyword-declaration-BEGIN
+
+id-observatory OBJECT IDENTIFIER ::=
+^^^^^^^^^^^^^^
+source-code-grammar-asn1-identifier-special-constant
+              ^
+              source-code-grammar-asn1-whitespace
+               ^^^^^^
+               source-code-grammar-asn1-identifier-type-built-in
+                     ^
+                     source-code-grammar-asn1-whitespace
+                      ^^^^^^^^^^
+                      source-code-grammar-asn1-identifier-type-built-in
+                                ^
+                                source-code-grammar-asn1-whitespace
+                                 ^^^
+                                 source-code-grammar-asn1-keyword-operator
+  { iso member-body(2) example(999) 8 }
+^^
+source-code-grammar-asn1-whitespace
+  ^
+  source-code-grammar-asn1-punctuation
+   ^
+   source-code-grammar-asn1-whitespace
+    ^^^
+    source-code-grammar-asn1-identifier-special-constant
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^^^^^^^^^
+        source-code-grammar-asn1-identifier-special-constant
+                   ^
+                   source-code-grammar-asn1-punctuation
+                    ^
+                    source-code-grammar-asn1-literal-number-integer
+                     ^
+                     source-code-grammar-asn1-punctuation
+                      ^
+                      source-code-grammar-asn1-whitespace
+                       ^^^^^^^
+                       source-code-grammar-asn1-identifier-special-constant
+                              ^
+                              source-code-grammar-asn1-punctuation
+                               ^^^
+                               source-code-grammar-asn1-literal-number-integer
+                                  ^
+                                  source-code-grammar-asn1-punctuation
+                                   ^
+                                   source-code-grammar-asn1-whitespace
+                                    ^
+                                    source-code-grammar-asn1-literal-number-integer
+                                     ^
+                                     source-code-grammar-asn1-whitespace
+                                      ^
+                                      source-code-grammar-asn1-punctuation
+id-dome OBJECT IDENTIFIER ::=
+^^^^^^^
+source-code-grammar-asn1-identifier-special-constant
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^^^^
+        source-code-grammar-asn1-identifier-type-built-in
+              ^
+              source-code-grammar-asn1-whitespace
+               ^^^^^^^^^^
+               source-code-grammar-asn1-identifier-type-built-in
+                         ^
+                         source-code-grammar-asn1-whitespace
+                          ^^^
+                          source-code-grammar-asn1-keyword-operator
+  { id-observatory 3 }
+^^
+source-code-grammar-asn1-whitespace
+  ^
+  source-code-grammar-asn1-punctuation
+   ^
+   source-code-grammar-asn1-whitespace
+    ^^^^^^^^^^^^^^
+    source-code-grammar-asn1-identifier-special-constant
+                  ^
+                  source-code-grammar-asn1-whitespace
+                   ^
+                   source-code-grammar-asn1-literal-number-integer
+                    ^
+                    source-code-grammar-asn1-whitespace
+                     ^
+                     source-code-grammar-asn1-punctuation
+
+-----
+^^^^^
+source-code-grammar-asn1-comment-line
+Exposure ::= SEQUENCE {
+^^^^^^^^
+source-code-grammar-asn1-identifier-type
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^
+         source-code-grammar-asn1-keyword-operator
+            ^
+            source-code-grammar-asn1-whitespace
+             ^^^^^^^^
+             source-code-grammar-asn1-identifier-type-built-in
+                     ^
+                     source-code-grammar-asn1-whitespace
+                      ^
+                      source-code-grammar-asn1-punctuation
+  seconds INTEGER (1..maxSeconds EXCEPT 13), -- Seconds ::= INTEGER
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^^
+  source-code-grammar-asn1-identifier-property
+         ^
+         source-code-grammar-asn1-whitespace
+          ^^^^^^^
+          source-code-grammar-asn1-identifier-type-built-in
+                 ^
+                 source-code-grammar-asn1-whitespace
+                  ^
+                  source-code-grammar-asn1-punctuation
+                   ^
+                   source-code-grammar-asn1-literal-number-integer
+                    ^^
+                    source-code-grammar-asn1-keyword-operator
+                      ^^^^^^^^^^
+                      source-code-grammar-asn1-identifier-special-constant
+                                ^
+                                source-code-grammar-asn1-whitespace
+                                 ^^^^^^
+                                 source-code-grammar-asn1-keyword-EXCEPT
+                                       ^
+                                       source-code-grammar-asn1-whitespace
+                                        ^^
+                                        source-code-grammar-asn1-literal-number-integer
+                                          ^
+                                          source-code-grammar-asn1-punctuation
+                                           ^
+                                           source-code-grammar-asn1-punctuation-separator
+                                            ^
+                                            source-code-grammar-asn1-whitespace
+                                             ^^^^^^^^^^^^^^^^^^^^^^
+                                             source-code-grammar-asn1-comment-line
+  filter Filter
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^
+  source-code-grammar-asn1-identifier-property
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^^^^
+         source-code-grammar-asn1-identifier-type
+}
+^
+source-code-grammar-asn1-punctuation
+END
+^^^
+source-code-grammar-asn1-keyword-declaration-END

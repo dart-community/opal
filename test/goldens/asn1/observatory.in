@@ -1,0 +1,16 @@
+Observatory-Schedule
+  { iso(1) member-body(2) example(999) schedule(5) }
+DEFINITIONS EXPLICIT TAGS ::=
+BEGIN
+
+id-observatory OBJECT IDENTIFIER ::=
+  { iso member-body(2) example(999) 8 }
+id-dome OBJECT IDENTIFIER ::=
+  { id-observatory 3 }
+
+-----
+Exposure ::= SEQUENCE {
+  seconds INTEGER (1..maxSeconds EXCEPT 13), -- Seconds ::= INTEGER
+  filter Filter
+}
+END

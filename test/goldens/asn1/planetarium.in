@@ -1,0 +1,36 @@
+Dome-Scripts { 2 999 planetarium(27) scripts(4) }
+DEFINITIONS IMPLICIT TAGS ::= BEGIN
+
+EXPORTS ALL;
+IMPORTS FrameNumber, ProjectorId
+  FROM Dome-Hardware { 2 999 planetarium(27) equipment(2) };
+
+id-shows OBJECT IDENTIFIER ::= { 2 999 planetarium(27) shows(6) }
+id-lunarTour OBJECT IDENTIFIER ::= { id-shows 14 }
+
+Show ::= SEQUENCE {
+  program OBJECT IDENTIFIER,
+  title UTF8String,
+  cues SEQUENCE SIZE (1..MAX) OF Cue
+}
+
+-- Cues on different projectors can start on the same frame. --
+Cue ::= SEQUENCE {
+  startFrame FrameNumber,
+  projector ProjectorId,
+  transition Transition DEFAULT cut,
+  image Projection,
+  holdFrames [0] INTEGER (1..3600) OPTIONAL
+}
+
+Projection ::= CHOICE {
+  starMap [0] OBJECT IDENTIFIER,
+  panorama [1] IA5String,
+  caption [2] UTF8String,
+  pixelMask [3] OCTET STRING
+}
+
+Transition ::= ENUMERATED {
+  cut(0), crossFade(4), irisOpen(7), irisClose(8)
+}
+END

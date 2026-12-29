@@ -94,6 +94,7 @@ final Map<String, Language> _defaultLanguages = {
 /// A mapping of alternative names for languages to
 /// the standardized names used in [_defaultLanguages].
 final Map<String, String> _defaultFallbackLanguageNames = {
+  'asn': BuiltInLanguages.asn1.name,
   'shell': BuiltInLanguages.bash.name,
   'sh': BuiltInLanguages.bash.name,
   'zsh': BuiltInLanguages.bash.name,

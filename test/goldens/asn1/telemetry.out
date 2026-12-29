@@ -1,0 +1,480 @@
+Sensor-Readings DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+^^^^^^^^^^^^^^^
+source-code-grammar-asn1-identifier-module
+               ^
+               source-code-grammar-asn1-whitespace
+                ^^^^^^^^^^^
+                source-code-grammar-asn1-keyword-declaration-DEFINITIONS
+                           ^
+                           source-code-grammar-asn1-whitespace
+                            ^^^^^^^^^
+                            source-code-grammar-asn1-keyword-modifier-AUTOMATIC
+                                     ^
+                                     source-code-grammar-asn1-whitespace
+                                      ^^^^
+                                      source-code-grammar-asn1-keyword-modifier-TAGS
+                                          ^
+                                          source-code-grammar-asn1-whitespace
+                                           ^^^
+                                           source-code-grammar-asn1-keyword-operator
+                                              ^
+                                              source-code-grammar-asn1-whitespace
+                                               ^^^^^
+                                               source-code-grammar-asn1-keyword-declaration-BEGIN
+EXPORTS Reading, Reports, id-readings;
+^^^^^^^
+source-code-grammar-asn1-keyword-declaration-EXPORTS
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^^^^^
+        source-code-grammar-asn1-identifier-type
+               ^
+               source-code-grammar-asn1-punctuation-separator
+                ^
+                source-code-grammar-asn1-whitespace
+                 ^^^^^^^
+                 source-code-grammar-asn1-identifier-type
+                        ^
+                        source-code-grammar-asn1-punctuation-separator
+                         ^
+                         source-code-grammar-asn1-whitespace
+                          ^^^^^^^^^^^
+                          source-code-grammar-asn1-identifier-special-constant
+                                     ^
+                                     source-code-grammar-asn1-punctuation
+IMPORTS SensorId, id-sensors FROM Inventory;
+^^^^^^^
+source-code-grammar-asn1-keyword-declaration-IMPORTS
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^^^^^^
+        source-code-grammar-asn1-identifier-type
+                ^
+                source-code-grammar-asn1-punctuation-separator
+                 ^
+                 source-code-grammar-asn1-whitespace
+                  ^^^^^^^^^^
+                  source-code-grammar-asn1-identifier-special-constant
+                            ^
+                            source-code-grammar-asn1-whitespace
+                             ^^^^
+                             source-code-grammar-asn1-keyword-FROM
+                                 ^
+                                 source-code-grammar-asn1-whitespace
+                                  ^^^^^^^^^
+                                  source-code-grammar-asn1-identifier-module
+                                           ^
+                                           source-code-grammar-asn1-punctuation
+
+id-readings OBJECT IDENTIFIER ::= { id-sensors 4 }
+^^^^^^^^^^^
+source-code-grammar-asn1-identifier-special-constant
+           ^
+           source-code-grammar-asn1-whitespace
+            ^^^^^^
+            source-code-grammar-asn1-identifier-type-built-in
+                  ^
+                  source-code-grammar-asn1-whitespace
+                   ^^^^^^^^^^
+                   source-code-grammar-asn1-identifier-type-built-in
+                             ^
+                             source-code-grammar-asn1-whitespace
+                              ^^^
+                              source-code-grammar-asn1-keyword-operator
+                                 ^
+                                 source-code-grammar-asn1-whitespace
+                                  ^
+                                  source-code-grammar-asn1-punctuation
+                                   ^
+                                   source-code-grammar-asn1-whitespace
+                                    ^^^^^^^^^^
+                                    source-code-grammar-asn1-identifier-special-constant
+                                              ^
+                                              source-code-grammar-asn1-whitespace
+                                               ^
+                                               source-code-grammar-asn1-literal-number-integer
+                                                ^
+                                                source-code-grammar-asn1-whitespace
+                                                 ^
+                                                 source-code-grammar-asn1-punctuation
+Status ::= ENUMERATED { idle, sampling, ..., offline(7) }
+^^^^^^
+source-code-grammar-asn1-identifier-type
+      ^
+      source-code-grammar-asn1-whitespace
+       ^^^
+       source-code-grammar-asn1-keyword-operator
+          ^
+          source-code-grammar-asn1-whitespace
+           ^^^^^^^^^^
+           source-code-grammar-asn1-identifier-type-built-in
+                     ^
+                     source-code-grammar-asn1-whitespace
+                      ^
+                      source-code-grammar-asn1-punctuation
+                       ^
+                       source-code-grammar-asn1-whitespace
+                        ^^^^
+                        source-code-grammar-asn1-identifier-special-constant
+                            ^
+                            source-code-grammar-asn1-punctuation-separator
+                             ^
+                             source-code-grammar-asn1-whitespace
+                              ^^^^^^^^
+                              source-code-grammar-asn1-identifier-special-constant
+                                      ^
+                                      source-code-grammar-asn1-punctuation-separator
+                                       ^
+                                       source-code-grammar-asn1-whitespace
+                                        ^^^
+                                        source-code-grammar-asn1-keyword-operator
+                                           ^
+                                           source-code-grammar-asn1-punctuation-separator
+                                            ^
+                                            source-code-grammar-asn1-whitespace
+                                             ^^^^^^^
+                                             source-code-grammar-asn1-identifier-special-constant
+                                                    ^
+                                                    source-code-grammar-asn1-punctuation
+                                                     ^
+                                                     source-code-grammar-asn1-literal-number-integer
+                                                      ^
+                                                      source-code-grammar-asn1-punctuation
+                                                       ^
+                                                       source-code-grammar-asn1-whitespace
+                                                        ^
+                                                        source-code-grammar-asn1-punctuation
+Priority ::= INTEGER { low(0), normal(1), high(2) }
+^^^^^^^^
+source-code-grammar-asn1-identifier-type
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^
+         source-code-grammar-asn1-keyword-operator
+            ^
+            source-code-grammar-asn1-whitespace
+             ^^^^^^^
+             source-code-grammar-asn1-identifier-type-built-in
+                    ^
+                    source-code-grammar-asn1-whitespace
+                     ^
+                     source-code-grammar-asn1-punctuation
+                      ^
+                      source-code-grammar-asn1-whitespace
+                       ^^^
+                       source-code-grammar-asn1-identifier-special-constant
+                          ^
+                          source-code-grammar-asn1-punctuation
+                           ^
+                           source-code-grammar-asn1-literal-number-integer
+                            ^
+                            source-code-grammar-asn1-punctuation
+                             ^
+                             source-code-grammar-asn1-punctuation-separator
+                              ^
+                              source-code-grammar-asn1-whitespace
+                               ^^^^^^
+                               source-code-grammar-asn1-identifier-special-constant
+                                     ^
+                                     source-code-grammar-asn1-punctuation
+                                      ^
+                                      source-code-grammar-asn1-literal-number-integer
+                                       ^
+                                       source-code-grammar-asn1-punctuation
+                                        ^
+                                        source-code-grammar-asn1-punctuation-separator
+                                         ^
+                                         source-code-grammar-asn1-whitespace
+                                          ^^^^
+                                          source-code-grammar-asn1-identifier-special-constant
+                                              ^
+                                              source-code-grammar-asn1-punctuation
+                                               ^
+                                               source-code-grammar-asn1-literal-number-integer
+                                                ^
+                                                source-code-grammar-asn1-punctuation
+                                                 ^
+                                                 source-code-grammar-asn1-whitespace
+                                                  ^
+                                                  source-code-grammar-asn1-punctuation
+Flags ::= BIT STRING { calibrated(0), estimated(1) }
+^^^^^
+source-code-grammar-asn1-identifier-type
+     ^
+     source-code-grammar-asn1-whitespace
+      ^^^
+      source-code-grammar-asn1-keyword-operator
+         ^
+         source-code-grammar-asn1-whitespace
+          ^^^
+          source-code-grammar-asn1-identifier-type-built-in
+             ^
+             source-code-grammar-asn1-whitespace
+              ^^^^^^
+              source-code-grammar-asn1-identifier-type-built-in
+                    ^
+                    source-code-grammar-asn1-whitespace
+                     ^
+                     source-code-grammar-asn1-punctuation
+                      ^
+                      source-code-grammar-asn1-whitespace
+                       ^^^^^^^^^^
+                       source-code-grammar-asn1-identifier-special-constant
+                                 ^
+                                 source-code-grammar-asn1-punctuation
+                                  ^
+                                  source-code-grammar-asn1-literal-number-integer
+                                   ^
+                                   source-code-grammar-asn1-punctuation
+                                    ^
+                                    source-code-grammar-asn1-punctuation-separator
+                                     ^
+                                     source-code-grammar-asn1-whitespace
+                                      ^^^^^^^^^
+                                      source-code-grammar-asn1-identifier-special-constant
+                                               ^
+                                               source-code-grammar-asn1-punctuation
+                                                ^
+                                                source-code-grammar-asn1-literal-number-integer
+                                                 ^
+                                                 source-code-grammar-asn1-punctuation
+                                                  ^
+                                                  source-code-grammar-asn1-whitespace
+                                                   ^
+                                                   source-code-grammar-asn1-punctuation
+
+Reading ::= [APPLICATION 3] IMPLICIT SEQUENCE {
+^^^^^^^
+source-code-grammar-asn1-identifier-type
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^
+        source-code-grammar-asn1-keyword-operator
+           ^
+           source-code-grammar-asn1-whitespace
+            ^^^^^^^^^^^^^^^
+            source-code-grammar-asn1-metadata-annotation
+                           ^
+                           source-code-grammar-asn1-whitespace
+                            ^^^^^^^^
+                            source-code-grammar-asn1-keyword-modifier-IMPLICIT
+                                    ^
+                                    source-code-grammar-asn1-whitespace
+                                     ^^^^^^^^
+                                     source-code-grammar-asn1-identifier-type-built-in
+                                             ^
+                                             source-code-grammar-asn1-whitespace
+                                              ^
+                                              source-code-grammar-asn1-punctuation
+  sensor-id SensorId,
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^^^^
+  source-code-grammar-asn1-identifier-property
+           ^
+           source-code-grammar-asn1-whitespace
+            ^^^^^^^^
+            source-code-grammar-asn1-identifier-type
+                    ^
+                    source-code-grammar-asn1-punctuation-separator
+  time GeneralizedTime,
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^
+  source-code-grammar-asn1-identifier-property
+      ^
+      source-code-grammar-asn1-whitespace
+       ^^^^^^^^^^^^^^^
+       source-code-grammar-asn1-identifier-type-built-in
+                      ^
+                      source-code-grammar-asn1-punctuation-separator
+  status Status DEFAULT idle,
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^
+  source-code-grammar-asn1-identifier-property
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^^^^
+         source-code-grammar-asn1-identifier-type
+               ^
+               source-code-grammar-asn1-whitespace
+                ^^^^^^^
+                source-code-grammar-asn1-keyword-modifier-DEFAULT
+                       ^
+                       source-code-grammar-asn1-whitespace
+                        ^^^^
+                        source-code-grammar-asn1-identifier-special-constant
+                            ^
+                            source-code-grammar-asn1-punctuation-separator
+  flags Flags OPTIONAL,
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^
+  source-code-grammar-asn1-identifier-property
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^^^
+        source-code-grammar-asn1-identifier-type
+             ^
+             source-code-grammar-asn1-whitespace
+              ^^^^^^^^
+              source-code-grammar-asn1-keyword-modifier-OPTIONAL
+                      ^
+                      source-code-grammar-asn1-punctuation-separator
+  result CHOICE { sample REAL, error UTF8String, missing NULL },
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^
+  source-code-grammar-asn1-identifier-property
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^^^^
+         source-code-grammar-asn1-identifier-type-built-in
+               ^
+               source-code-grammar-asn1-whitespace
+                ^
+                source-code-grammar-asn1-punctuation
+                 ^
+                 source-code-grammar-asn1-whitespace
+                  ^^^^^^
+                  source-code-grammar-asn1-identifier-property
+                        ^
+                        source-code-grammar-asn1-whitespace
+                         ^^^^
+                         source-code-grammar-asn1-identifier-type-built-in
+                             ^
+                             source-code-grammar-asn1-punctuation-separator
+                              ^
+                              source-code-grammar-asn1-whitespace
+                               ^^^^^
+                               source-code-grammar-asn1-identifier-property
+                                    ^
+                                    source-code-grammar-asn1-whitespace
+                                     ^^^^^^^^^^
+                                     source-code-grammar-asn1-identifier-type-built-in
+                                               ^
+                                               source-code-grammar-asn1-punctuation-separator
+                                                ^
+                                                source-code-grammar-asn1-whitespace
+                                                 ^^^^^^^
+                                                 source-code-grammar-asn1-identifier-property
+                                                        ^
+                                                        source-code-grammar-asn1-whitespace
+                                                         ^^^^
+                                                         source-code-grammar-asn1-identifier-type-built-in
+                                                             ^
+                                                             source-code-grammar-asn1-whitespace
+                                                              ^
+                                                              source-code-grammar-asn1-punctuation
+                                                               ^
+                                                               source-code-grammar-asn1-punctuation-separator
+  ...,
+^^
+source-code-grammar-asn1-whitespace
+  ^^^
+  source-code-grammar-asn1-keyword-operator
+     ^
+     source-code-grammar-asn1-punctuation-separator
+  [[2: priority Priority DEFAULT normal, verified BOOLEAN DEFAULT FALSE]]
+^^
+source-code-grammar-asn1-whitespace
+  ^^
+  source-code-grammar-asn1-punctuation
+    ^
+    source-code-grammar-asn1-literal-number-integer
+     ^
+     source-code-grammar-asn1-punctuation-separator
+      ^
+      source-code-grammar-asn1-whitespace
+       ^^^^^^^^
+       source-code-grammar-asn1-identifier-property
+               ^
+               source-code-grammar-asn1-whitespace
+                ^^^^^^^^
+                source-code-grammar-asn1-identifier-type
+                        ^
+                        source-code-grammar-asn1-whitespace
+                         ^^^^^^^
+                         source-code-grammar-asn1-keyword-modifier-DEFAULT
+                                ^
+                                source-code-grammar-asn1-whitespace
+                                 ^^^^^^
+                                 source-code-grammar-asn1-identifier-special-constant
+                                       ^
+                                       source-code-grammar-asn1-punctuation-separator
+                                        ^
+                                        source-code-grammar-asn1-whitespace
+                                         ^^^^^^^^
+                                         source-code-grammar-asn1-identifier-property
+                                                 ^
+                                                 source-code-grammar-asn1-whitespace
+                                                  ^^^^^^^
+                                                  source-code-grammar-asn1-identifier-type-built-in
+                                                         ^
+                                                         source-code-grammar-asn1-whitespace
+                                                          ^^^^^^^
+                                                          source-code-grammar-asn1-keyword-modifier-DEFAULT
+                                                                 ^
+                                                                 source-code-grammar-asn1-whitespace
+                                                                  ^^^^^
+                                                                  source-code-grammar-asn1-literal-boolean-false
+                                                                       ^^
+                                                                       source-code-grammar-asn1-punctuation
+}
+^
+source-code-grammar-asn1-punctuation
+
+Reports ::= SET SIZE (1..100) OF Reading
+^^^^^^^
+source-code-grammar-asn1-identifier-type
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^
+        source-code-grammar-asn1-keyword-operator
+           ^
+           source-code-grammar-asn1-whitespace
+            ^^^
+            source-code-grammar-asn1-identifier-type-built-in
+               ^
+               source-code-grammar-asn1-whitespace
+                ^^^^
+                source-code-grammar-asn1-keyword-SIZE
+                    ^
+                    source-code-grammar-asn1-whitespace
+                     ^
+                     source-code-grammar-asn1-punctuation
+                      ^
+                      source-code-grammar-asn1-literal-number-integer
+                       ^^
+                       source-code-grammar-asn1-keyword-operator
+                         ^^^
+                         source-code-grammar-asn1-literal-number-integer
+                            ^
+                            source-code-grammar-asn1-punctuation
+                             ^
+                             source-code-grammar-asn1-whitespace
+                              ^^
+                              source-code-grammar-asn1-keyword-OF
+                                ^
+                                source-code-grammar-asn1-whitespace
+                                 ^^^^^^^
+                                 source-code-grammar-asn1-identifier-type
+Origin ::= Inventory.Location
+^^^^^^
+source-code-grammar-asn1-identifier-type
+      ^
+      source-code-grammar-asn1-whitespace
+       ^^^
+       source-code-grammar-asn1-keyword-operator
+          ^
+          source-code-grammar-asn1-whitespace
+           ^^^^^^^^^
+           source-code-grammar-asn1-identifier-module
+                    ^
+                    source-code-grammar-asn1-punctuation-accessor
+                     ^^^^^^^^
+                     source-code-grammar-asn1-identifier-type
+END
+^^^
+source-code-grammar-asn1-keyword-declaration-END

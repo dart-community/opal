@@ -1,0 +1,10 @@
+Draft ::= SEQUENCE {
+  title UTF8String,
+  payload [1 OCTET STRING OPTIONAL
+  -- Missing the closing brace.
+revision INTEGER ::= 2
+
+mask BIT STRING ::= '0110
+Next ::= INTEGER (-5..5)
+prefix OCTET STRING ::= 'AB CD
+  valid BOOLEAN ::= FALSE

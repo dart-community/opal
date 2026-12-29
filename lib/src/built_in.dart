@@ -30,6 +30,7 @@ import 'language/kotlin.dart';
 import 'language/llvm.dart';
 import 'language/markdown.dart';
 import 'language/mermaid.dart';
+import 'language/mojom.dart';
 import 'language/objective_c.dart';
 import 'language/properties.dart';
 import 'language/protobuf.dart';
@@ -85,6 +86,7 @@ abstract final class BuiltInLanguages {
     llvm,
     markdown,
     mermaid,
+    mojom,
     objectiveC,
     properties,
     protobuf,
@@ -308,6 +310,14 @@ abstract final class BuiltInLanguages {
     name: 'mermaid',
     grammar: const MermaidGrammar(),
     baseTag: const Tag('mermaid', parent: Tags.markupSource),
+  );
+
+  /// A tokenizing language implementation for Mojom,
+  /// the language that Chromium uses to define its Mojo IPC interfaces.
+  static final Language mojom = MatcherLanguage(
+    name: 'mojom',
+    grammar: const MojomGrammar(),
+    baseTag: const Tag('mojom', parent: Tags.codeSource),
   );
 
   /// A tokenizing language implementation for Objective-C.

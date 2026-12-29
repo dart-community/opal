@@ -1,0 +1,16 @@
+module editor.mojom;
+
+import "mojo/public/mojom/base/string16.mojom";
+import "sandbox/policy/mojom/context.mojom";
+
+struct StyledText {
+  mojo_base.mojom.String16 string;
+  string? feature;
+};
+
+[RequireContext=
+    sandbox.mojom.Context.kBrowser]
+interface Editor {
+  SetStyles(map<string, string> styles);
+  GetSelection() => (StyledText? string, uint32 offset);
+};

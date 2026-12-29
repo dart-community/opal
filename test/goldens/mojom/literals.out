@@ -1,0 +1,320 @@
+[JavaPackage="org.example.sensors"]
+^
+source-code-mojom-punctuation
+ ^^^^^^^^^^^
+ source-code-mojom-metadata-annotation
+            ^
+            source-code-mojom-keyword-operator
+             ^
+             source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-begin
+              ^^^^^^^^^^^^^^^^^^^
+              source-code-mojom-literal-string-quoted-double-literal-string-unquoted
+                                 ^
+                                 source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-end
+                                  ^
+                                  source-code-mojom-punctuation
+module sensors.mojom;
+^^^^^^
+source-code-mojom-keyword-declaration-module
+      ^
+      source-code-mojom-whitespace
+       ^^^^^^^
+       source-code-mojom-identifier
+              ^
+              source-code-mojom-punctuation-accessor
+               ^^^^^
+               source-code-mojom-identifier
+                    ^
+                    source-code-mojom-punctuation
+
+feature kSensorReports {
+^^^^^^^
+source-code-mojom-keyword-declaration-feature
+       ^
+       source-code-mojom-whitespace
+        ^^^^^^^^^^^^^^
+        source-code-mojom-identifier-special-constant
+                      ^
+                      source-code-mojom-whitespace
+                       ^
+                       source-code-mojom-punctuation
+  const string name = "SensorReports";
+^^
+source-code-mojom-whitespace
+  ^^^^^
+  source-code-mojom-keyword-declaration-const
+       ^
+       source-code-mojom-whitespace
+        ^^^^^^
+        source-code-mojom-identifier-type-built-in
+              ^
+              source-code-mojom-whitespace
+               ^^^^
+               source-code-mojom-identifier-special-constant
+                   ^
+                   source-code-mojom-whitespace
+                    ^
+                    source-code-mojom-keyword-operator
+                     ^
+                     source-code-mojom-whitespace
+                      ^
+                      source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-begin
+                       ^^^^^^^^^^^^^
+                       source-code-mojom-literal-string-quoted-double-literal-string-unquoted
+                                    ^
+                                    source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-end
+                                     ^
+                                     source-code-mojom-punctuation
+  const bool default_state = true;
+^^
+source-code-mojom-whitespace
+  ^^^^^
+  source-code-mojom-keyword-declaration-const
+       ^
+       source-code-mojom-whitespace
+        ^^^^
+        source-code-mojom-identifier-type-built-in
+            ^
+            source-code-mojom-whitespace
+             ^^^^^^^^^^^^^
+             source-code-mojom-identifier-special-constant
+                          ^
+                          source-code-mojom-whitespace
+                           ^
+                           source-code-mojom-keyword-operator
+                            ^
+                            source-code-mojom-whitespace
+                             ^^^^
+                             source-code-mojom-literal-boolean-true
+                                 ^
+                                 source-code-mojom-punctuation
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation
+
+/* The first line names each reading.
+^^
+source-code-mojom-comment-block-comment-block-begin
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-mojom-comment-block-comment-block-content
+   Values use the same order as the header. */
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-mojom-comment-block-comment-block-content
+                                            ^^
+                                            source-code-mojom-comment-block-comment-block-end
+const string kHeader = "\"sensor\"\tvalue (C)\r\n";
+^^^^^
+source-code-mojom-keyword-declaration-const
+     ^
+     source-code-mojom-whitespace
+      ^^^^^^
+      source-code-mojom-identifier-type-built-in
+            ^
+            source-code-mojom-whitespace
+             ^^^^^^^
+             source-code-mojom-identifier-special-constant
+                    ^
+                    source-code-mojom-whitespace
+                     ^
+                     source-code-mojom-keyword-operator
+                      ^
+                      source-code-mojom-whitespace
+                       ^
+                       source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-begin
+                        ^^
+                        source-code-mojom-literal-string-quoted-double-literal-string-escape
+                          ^^^^^^
+                          source-code-mojom-literal-string-quoted-double-literal-string-unquoted
+                                ^^
+                                source-code-mojom-literal-string-quoted-double-literal-string-escape
+                                  ^^
+                                  source-code-mojom-literal-string-quoted-double-literal-string-escape
+                                    ^^^^^^^^^
+                                    source-code-mojom-literal-string-quoted-double-literal-string-unquoted
+                                             ^^
+                                             source-code-mojom-literal-string-quoted-double-literal-string-escape
+                                               ^^
+                                               source-code-mojom-literal-string-quoted-double-literal-string-escape
+                                                 ^
+                                                 source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-end
+                                                  ^
+                                                  source-code-mojom-punctuation
+const string kPrefix = "lab\\north//";
+^^^^^
+source-code-mojom-keyword-declaration-const
+     ^
+     source-code-mojom-whitespace
+      ^^^^^^
+      source-code-mojom-identifier-type-built-in
+            ^
+            source-code-mojom-whitespace
+             ^^^^^^^
+             source-code-mojom-identifier-special-constant
+                    ^
+                    source-code-mojom-whitespace
+                     ^
+                     source-code-mojom-keyword-operator
+                      ^
+                      source-code-mojom-whitespace
+                       ^
+                       source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-begin
+                        ^^^
+                        source-code-mojom-literal-string-quoted-double-literal-string-unquoted
+                           ^^
+                           source-code-mojom-literal-string-quoted-double-literal-string-escape
+                             ^^^^^^^
+                             source-code-mojom-literal-string-quoted-double-literal-string-unquoted
+                                    ^
+                                    source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-end
+                                     ^
+                                     source-code-mojom-punctuation
+const double kNoReading = double.NAN;
+^^^^^
+source-code-mojom-keyword-declaration-const
+     ^
+     source-code-mojom-whitespace
+      ^^^^^^
+      source-code-mojom-identifier-type-built-in
+            ^
+            source-code-mojom-whitespace
+             ^^^^^^^^^^
+             source-code-mojom-identifier-special-constant
+                       ^
+                       source-code-mojom-whitespace
+                        ^
+                        source-code-mojom-keyword-operator
+                         ^
+                         source-code-mojom-whitespace
+                          ^^^^^^^^^^
+                          source-code-mojom-literal-number-float
+                                    ^
+                                    source-code-mojom-punctuation
+const float kTolerance = 1.25e-6;
+^^^^^
+source-code-mojom-keyword-declaration-const
+     ^
+     source-code-mojom-whitespace
+      ^^^^^
+      source-code-mojom-identifier-type-built-in
+           ^
+           source-code-mojom-whitespace
+            ^^^^^^^^^^
+            source-code-mojom-identifier-special-constant
+                      ^
+                      source-code-mojom-whitespace
+                       ^
+                       source-code-mojom-keyword-operator
+                        ^
+                        source-code-mojom-whitespace
+                         ^^^^^^^
+                         source-code-mojom-literal-number-float
+                                ^
+                                source-code-mojom-punctuation
+const int32 kDisconnected = -1;
+^^^^^
+source-code-mojom-keyword-declaration-const
+     ^
+     source-code-mojom-whitespace
+      ^^^^^
+      source-code-mojom-identifier-type-built-in
+           ^
+           source-code-mojom-whitespace
+            ^^^^^^^^^^^^^
+            source-code-mojom-identifier-special-constant
+                         ^
+                         source-code-mojom-whitespace
+                          ^
+                          source-code-mojom-keyword-operator
+                           ^
+                           source-code-mojom-whitespace
+                            ^^
+                            source-code-mojom-literal-number-integer
+                              ^
+                              source-code-mojom-punctuation
+
+[EnableIf=is_linux|is_chromeos, RuntimeFeature=kSensorReports]
+^
+source-code-mojom-punctuation
+ ^^^^^^^^
+ source-code-mojom-metadata-annotation
+         ^
+         source-code-mojom-keyword-operator
+          ^^^^^^^^
+          source-code-mojom-identifier
+                  ^
+                  source-code-mojom-keyword-operator
+                   ^^^^^^^^^^^
+                   source-code-mojom-identifier
+                              ^
+                              source-code-mojom-punctuation-separator
+                               ^
+                               source-code-mojom-whitespace
+                                ^^^^^^^^^^^^^^
+                                source-code-mojom-metadata-annotation
+                                              ^
+                                              source-code-mojom-keyword-operator
+                                               ^^^^^^^^^^^^^^
+                                               source-code-mojom-identifier-special-constant
+                                                             ^
+                                                             source-code-mojom-punctuation
+interface Reports {
+^^^^^^^^^
+source-code-mojom-keyword-declaration-interface
+         ^
+         source-code-mojom-whitespace
+          ^^^^^^^
+          source-code-mojom-identifier-type
+                 ^
+                 source-code-mojom-whitespace
+                  ^
+                  source-code-mojom-punctuation
+  GetReading(string feature) => (double value, bool available);
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^^^
+  source-code-mojom-identifier-function
+            ^
+            source-code-mojom-punctuation
+             ^^^^^^
+             source-code-mojom-identifier-type-built-in
+                   ^
+                   source-code-mojom-whitespace
+                    ^^^^^^^
+                    source-code-mojom-identifier-variable-parameter
+                           ^
+                           source-code-mojom-punctuation
+                            ^
+                            source-code-mojom-whitespace
+                             ^^
+                             source-code-mojom-keyword-operator
+                               ^
+                               source-code-mojom-whitespace
+                                ^
+                                source-code-mojom-punctuation
+                                 ^^^^^^
+                                 source-code-mojom-identifier-type-built-in
+                                       ^
+                                       source-code-mojom-whitespace
+                                        ^^^^^
+                                        source-code-mojom-identifier-variable-parameter
+                                             ^
+                                             source-code-mojom-punctuation-separator
+                                              ^
+                                              source-code-mojom-whitespace
+                                               ^^^^
+                                               source-code-mojom-identifier-type-built-in
+                                                   ^
+                                                   source-code-mojom-whitespace
+                                                    ^^^^^^^^^
+                                                    source-code-mojom-identifier-variable-parameter
+                                                             ^
+                                                             source-code-mojom-punctuation
+                                                              ^
+                                                              source-code-mojom-punctuation
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation

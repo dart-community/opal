@@ -1,0 +1,615 @@
+module storage.mojom;
+^^^^^^
+source-code-mojom-keyword-declaration-module
+      ^
+      source-code-mojom-whitespace
+       ^^^^^^^
+       source-code-mojom-identifier
+              ^
+              source-code-mojom-punctuation-accessor
+               ^^^^^
+               source-code-mojom-identifier
+                    ^
+                    source-code-mojom-punctuation
+
+import "mojo/public/mojom/base/unguessable_token.mojom";
+^^^^^^
+source-code-mojom-keyword-declaration-import
+      ^
+      source-code-mojom-whitespace
+       ^
+       source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        source-code-mojom-literal-string-quoted-double-literal-string-unquoted
+                                                      ^
+                                                      source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-end
+                                                       ^
+                                                       source-code-mojom-punctuation
+
+[Extensible]
+^
+source-code-mojom-punctuation
+ ^^^^^^^^^^
+ source-code-mojom-metadata-annotation
+           ^
+           source-code-mojom-punctuation
+enum State {
+^^^^
+source-code-mojom-keyword-declaration-enum
+    ^
+    source-code-mojom-whitespace
+     ^^^^^
+     source-code-mojom-identifier-type
+          ^
+          source-code-mojom-whitespace
+           ^
+           source-code-mojom-punctuation
+  [Default] kUnknown = -1,
+^^
+source-code-mojom-whitespace
+  ^
+  source-code-mojom-punctuation
+   ^^^^^^^
+   source-code-mojom-metadata-annotation
+          ^
+          source-code-mojom-punctuation
+           ^
+           source-code-mojom-whitespace
+            ^^^^^^^^
+            source-code-mojom-identifier-special-constant
+                    ^
+                    source-code-mojom-whitespace
+                     ^
+                     source-code-mojom-keyword-operator
+                      ^
+                      source-code-mojom-whitespace
+                       ^^
+                       source-code-mojom-literal-number-integer
+                         ^
+                         source-code-mojom-punctuation-separator
+  kPending = 0,
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^
+  source-code-mojom-identifier-special-constant
+          ^
+          source-code-mojom-whitespace
+           ^
+           source-code-mojom-keyword-operator
+            ^
+            source-code-mojom-whitespace
+             ^
+             source-code-mojom-literal-number-integer
+              ^
+              source-code-mojom-punctuation-separator
+  kReady,
+^^
+source-code-mojom-whitespace
+  ^^^^^^
+  source-code-mojom-identifier-special-constant
+        ^
+        source-code-mojom-punctuation-separator
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation
+
+enum Speed {
+^^^^
+source-code-mojom-keyword-declaration-enum
+    ^
+    source-code-mojom-whitespace
+     ^^^^^
+     source-code-mojom-identifier-type
+          ^
+          source-code-mojom-whitespace
+           ^
+           source-code-mojom-punctuation
+  k1_5Mbps,
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^
+  source-code-mojom-identifier-special-constant
+          ^
+          source-code-mojom-punctuation-separator
+  k480Mbps,
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^
+  source-code-mojom-identifier-special-constant
+          ^
+          source-code-mojom-punctuation-separator
+  k5Gbps = 5,
+^^
+source-code-mojom-whitespace
+  ^^^^^^
+  source-code-mojom-identifier-special-constant
+        ^
+        source-code-mojom-whitespace
+         ^
+         source-code-mojom-keyword-operator
+          ^
+          source-code-mojom-whitespace
+           ^
+           source-code-mojom-literal-number-integer
+            ^
+            source-code-mojom-punctuation-separator
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation
+
+struct LensDistortion {
+^^^^^^
+source-code-mojom-keyword-declaration-struct
+      ^
+      source-code-mojom-whitespace
+       ^^^^^^^^^^^^^^
+       source-code-mojom-identifier-type
+                     ^
+                     source-code-mojom-whitespace
+                      ^
+                      source-code-mojom-punctuation
+  float k1;
+^^
+source-code-mojom-whitespace
+  ^^^^^
+  source-code-mojom-identifier-type-built-in
+       ^
+       source-code-mojom-whitespace
+        ^^
+        source-code-mojom-identifier-property
+          ^
+          source-code-mojom-punctuation
+  float? k2;
+^^
+source-code-mojom-whitespace
+  ^^^^^
+  source-code-mojom-identifier-type-built-in
+       ^
+       source-code-mojom-keyword-operator
+        ^
+        source-code-mojom-whitespace
+         ^^
+         source-code-mojom-identifier-property
+           ^
+           source-code-mojom-punctuation
+  double k3 = 0.5;
+^^
+source-code-mojom-whitespace
+  ^^^^^^
+  source-code-mojom-identifier-type-built-in
+        ^
+        source-code-mojom-whitespace
+         ^^
+         source-code-mojom-identifier-property
+           ^
+           source-code-mojom-whitespace
+            ^
+            source-code-mojom-keyword-operator
+             ^
+             source-code-mojom-whitespace
+              ^^^
+              source-code-mojom-literal-number-float
+                 ^
+                 source-code-mojom-punctuation
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation
+
+struct Options {
+^^^^^^
+source-code-mojom-keyword-declaration-struct
+      ^
+      source-code-mojom-whitespace
+       ^^^^^^^
+       source-code-mojom-identifier-type
+              ^
+              source-code-mojom-whitespace
+               ^
+               source-code-mojom-punctuation
+  enum Access {
+^^
+source-code-mojom-whitespace
+  ^^^^
+  source-code-mojom-keyword-declaration-enum
+      ^
+      source-code-mojom-whitespace
+       ^^^^^^
+       source-code-mojom-identifier-type
+             ^
+             source-code-mojom-whitespace
+              ^
+              source-code-mojom-punctuation
+    READ_ONLY,
+^^^^
+source-code-mojom-whitespace
+    ^^^^^^^^^
+    source-code-mojom-identifier-special-constant
+             ^
+             source-code-mojom-punctuation-separator
+    READ_WRITE,
+^^^^
+source-code-mojom-whitespace
+    ^^^^^^^^^^
+    source-code-mojom-identifier-special-constant
+              ^
+              source-code-mojom-punctuation-separator
+  };
+^^
+source-code-mojom-whitespace
+  ^
+  source-code-mojom-punctuation
+   ^
+   source-code-mojom-punctuation
+
+  const uint32 kMaxSize = 0x10000;
+^^
+source-code-mojom-whitespace
+  ^^^^^
+  source-code-mojom-keyword-declaration-const
+       ^
+       source-code-mojom-whitespace
+        ^^^^^^
+        source-code-mojom-identifier-type-built-in
+              ^
+              source-code-mojom-whitespace
+               ^^^^^^^^
+               source-code-mojom-identifier-special-constant
+                       ^
+                       source-code-mojom-whitespace
+                        ^
+                        source-code-mojom-keyword-operator
+                         ^
+                         source-code-mojom-whitespace
+                          ^^^^^^^
+                          source-code-mojom-literal-number-integer
+                                 ^
+                                 source-code-mojom-punctuation
+  uint32 limit = kMaxSize;
+^^
+source-code-mojom-whitespace
+  ^^^^^^
+  source-code-mojom-identifier-type-built-in
+        ^
+        source-code-mojom-whitespace
+         ^^^^^
+         source-code-mojom-identifier-property
+              ^
+              source-code-mojom-whitespace
+               ^
+               source-code-mojom-keyword-operator
+                ^
+                source-code-mojom-whitespace
+                 ^^^^^^^^
+                 source-code-mojom-identifier-special-constant
+                         ^
+                         source-code-mojom-punctuation
+  Access access = Access.READ_ONLY;
+^^
+source-code-mojom-whitespace
+  ^^^^^^
+  source-code-mojom-identifier-type
+        ^
+        source-code-mojom-whitespace
+         ^^^^^^
+         source-code-mojom-identifier-property
+               ^
+               source-code-mojom-whitespace
+                ^
+                source-code-mojom-keyword-operator
+                 ^
+                 source-code-mojom-whitespace
+                  ^^^^^^
+                  source-code-mojom-identifier-type
+                        ^
+                        source-code-mojom-punctuation-accessor
+                         ^^^^^^^^^
+                         source-code-mojom-identifier-special-constant
+                                  ^
+                                  source-code-mojom-punctuation
+  bool preload = false;
+^^
+source-code-mojom-whitespace
+  ^^^^
+  source-code-mojom-identifier-type-built-in
+      ^
+      source-code-mojom-whitespace
+       ^^^^^^^
+       source-code-mojom-identifier-property
+              ^
+              source-code-mojom-whitespace
+               ^
+               source-code-mojom-keyword-operator
+                ^
+                source-code-mojom-whitespace
+                 ^^^^^
+                 source-code-mojom-literal-boolean-false
+                      ^
+                      source-code-mojom-punctuation
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation
+
+union Payload {
+^^^^^
+source-code-mojom-keyword-declaration-union
+     ^
+     source-code-mojom-whitespace
+      ^^^^^^^
+      source-code-mojom-identifier-type
+             ^
+             source-code-mojom-whitespace
+              ^
+              source-code-mojom-punctuation
+  array<uint8> bytes;
+^^
+source-code-mojom-whitespace
+  ^^^^^
+  source-code-mojom-identifier-type-built-in
+       ^
+       source-code-mojom-punctuation
+        ^^^^^
+        source-code-mojom-identifier-type-built-in
+             ^
+             source-code-mojom-punctuation
+              ^
+              source-code-mojom-whitespace
+               ^^^^^
+               source-code-mojom-identifier-property
+                    ^
+                    source-code-mojom-punctuation
+  handle<shared_buffer> shared_memory;
+^^
+source-code-mojom-whitespace
+  ^^^^^^
+  source-code-mojom-identifier-type-built-in
+        ^
+        source-code-mojom-punctuation
+         ^^^^^^^^^^^^^
+         source-code-mojom-identifier-type-built-in
+                      ^
+                      source-code-mojom-punctuation
+                       ^
+                       source-code-mojom-whitespace
+                        ^^^^^^^^^^^^^
+                        source-code-mojom-identifier-property
+                                     ^
+                                     source-code-mojom-punctuation
+  handle<platform> file;
+^^
+source-code-mojom-whitespace
+  ^^^^^^
+  source-code-mojom-identifier-type-built-in
+        ^
+        source-code-mojom-punctuation
+         ^^^^^^^^
+         source-code-mojom-identifier-type-built-in
+                 ^
+                 source-code-mojom-punctuation
+                  ^
+                  source-code-mojom-whitespace
+                   ^^^^
+                   source-code-mojom-identifier-property
+                       ^
+                       source-code-mojom-punctuation
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation
+
+struct Entry {
+^^^^^^
+source-code-mojom-keyword-declaration-struct
+      ^
+      source-code-mojom-whitespace
+       ^^^^^
+       source-code-mojom-identifier-type
+            ^
+            source-code-mojom-whitespace
+             ^
+             source-code-mojom-punctuation
+  mojo_base.mojom.UnguessableToken id@0;
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^^
+  source-code-mojom-identifier
+           ^
+           source-code-mojom-punctuation-accessor
+            ^^^^^
+            source-code-mojom-identifier
+                 ^
+                 source-code-mojom-punctuation-accessor
+                  ^^^^^^^^^^^^^^^^
+                  source-code-mojom-identifier-type
+                                  ^
+                                  source-code-mojom-whitespace
+                                   ^^
+                                   source-code-mojom-identifier-property
+                                     ^^
+                                     source-code-mojom-literal-number-integer-ordinal
+                                       ^
+                                       source-code-mojom-punctuation
+  State state@1 = State.kPending;
+^^
+source-code-mojom-whitespace
+  ^^^^^
+  source-code-mojom-identifier-type
+       ^
+       source-code-mojom-whitespace
+        ^^^^^
+        source-code-mojom-identifier-property
+             ^^
+             source-code-mojom-literal-number-integer-ordinal
+               ^
+               source-code-mojom-whitespace
+                ^
+                source-code-mojom-keyword-operator
+                 ^
+                 source-code-mojom-whitespace
+                  ^^^^^
+                  source-code-mojom-identifier-type
+                       ^
+                       source-code-mojom-punctuation-accessor
+                        ^^^^^^^^
+                        source-code-mojom-identifier-special-constant
+                                ^
+                                source-code-mojom-punctuation
+  Options options@2 = default;
+^^
+source-code-mojom-whitespace
+  ^^^^^^^
+  source-code-mojom-identifier-type
+         ^
+         source-code-mojom-whitespace
+          ^^^^^^^
+          source-code-mojom-identifier-property
+                 ^^
+                 source-code-mojom-literal-number-integer-ordinal
+                   ^
+                   source-code-mojom-whitespace
+                    ^
+                    source-code-mojom-keyword-operator
+                     ^
+                     source-code-mojom-whitespace
+                      ^^^^^^^
+                      source-code-mojom-literal-default
+                             ^
+                             source-code-mojom-punctuation
+  Payload? payload@3;
+^^
+source-code-mojom-whitespace
+  ^^^^^^^
+  source-code-mojom-identifier-type
+         ^
+         source-code-mojom-keyword-operator
+          ^
+          source-code-mojom-whitespace
+           ^^^^^^^
+           source-code-mojom-identifier-property
+                  ^^
+                  source-code-mojom-literal-number-integer-ordinal
+                    ^
+                    source-code-mojom-punctuation
+  map<string, array<string?>> headers@4;
+^^
+source-code-mojom-whitespace
+  ^^^
+  source-code-mojom-identifier-type-built-in
+     ^
+     source-code-mojom-punctuation
+      ^^^^^^
+      source-code-mojom-identifier-type-built-in
+            ^
+            source-code-mojom-punctuation-separator
+             ^
+             source-code-mojom-whitespace
+              ^^^^^
+              source-code-mojom-identifier-type-built-in
+                   ^
+                   source-code-mojom-punctuation
+                    ^^^^^^
+                    source-code-mojom-identifier-type-built-in
+                          ^
+                          source-code-mojom-keyword-operator
+                           ^
+                           source-code-mojom-punctuation
+                            ^
+                            source-code-mojom-punctuation
+                             ^
+                             source-code-mojom-whitespace
+                              ^^^^^^^
+                              source-code-mojom-identifier-property
+                                     ^^
+                                     source-code-mojom-literal-number-integer-ordinal
+                                       ^
+                                       source-code-mojom-punctuation
+  array<uint8, 32> digest@5;
+^^
+source-code-mojom-whitespace
+  ^^^^^
+  source-code-mojom-identifier-type-built-in
+       ^
+       source-code-mojom-punctuation
+        ^^^^^
+        source-code-mojom-identifier-type-built-in
+             ^
+             source-code-mojom-punctuation-separator
+              ^
+              source-code-mojom-whitespace
+               ^^
+               source-code-mojom-literal-number-integer
+                 ^
+                 source-code-mojom-punctuation
+                  ^
+                  source-code-mojom-whitespace
+                   ^^^^^^
+                   source-code-mojom-identifier-property
+                         ^^
+                         source-code-mojom-literal-number-integer-ordinal
+                           ^
+                           source-code-mojom-punctuation
+  map<UUID, URL> sources@6;
+^^
+source-code-mojom-whitespace
+  ^^^
+  source-code-mojom-identifier-type-built-in
+     ^
+     source-code-mojom-punctuation
+      ^^^^
+      source-code-mojom-identifier-type
+          ^
+          source-code-mojom-punctuation-separator
+           ^
+           source-code-mojom-whitespace
+            ^^^
+            source-code-mojom-identifier-type
+               ^
+               source-code-mojom-punctuation
+                ^
+                source-code-mojom-whitespace
+                 ^^^^^^^
+                 source-code-mojom-identifier-property
+                        ^^
+                        source-code-mojom-literal-number-integer-ordinal
+                          ^
+                          source-code-mojom-punctuation
+  [MinVersion=1] uint64? expires_at@7;
+^^
+source-code-mojom-whitespace
+  ^
+  source-code-mojom-punctuation
+   ^^^^^^^^^^
+   source-code-mojom-metadata-annotation
+             ^
+             source-code-mojom-keyword-operator
+              ^
+              source-code-mojom-literal-number-integer
+               ^
+               source-code-mojom-punctuation
+                ^
+                source-code-mojom-whitespace
+                 ^^^^^^
+                 source-code-mojom-identifier-type-built-in
+                       ^
+                       source-code-mojom-keyword-operator
+                        ^
+                        source-code-mojom-whitespace
+                         ^^^^^^^^^^
+                         source-code-mojom-identifier-property
+                                   ^^
+                                   source-code-mojom-literal-number-integer-ordinal
+                                     ^
+                                     source-code-mojom-punctuation
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation

@@ -1,0 +1,20 @@
+[JavaPackage="org.example.sensors"]
+module sensors.mojom;
+
+feature kSensorReports {
+  const string name = "SensorReports";
+  const bool default_state = true;
+};
+
+/* The first line names each reading.
+   Values use the same order as the header. */
+const string kHeader = "\"sensor\"\tvalue (C)\r\n";
+const string kPrefix = "lab\\north//";
+const double kNoReading = double.NAN;
+const float kTolerance = 1.25e-6;
+const int32 kDisconnected = -1;
+
+[EnableIf=is_linux|is_chromeos, RuntimeFeature=kSensorReports]
+interface Reports {
+  GetReading(string feature) => (double value, bool available);
+};

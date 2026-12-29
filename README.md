@@ -79,6 +79,7 @@ the specified default and alternative IDs:
 - LLVM IR (`llvm`, `ll`, `llvm-ir`; textual `.ll` format, excluding binary bitcode)
 - Markdown (`markdown`, `md`)
 - Mermaid (`mermaid`, `mmd`)
+- Mojom Interface Definition Language (`mojom`)
 - Objective-C (`objective-c`, `objectivec`, `obj-c`, `objc`)
 - Protocol Buffers schemas (`protobuf`, `proto`)
 - Protobuf Text Format (`textproto`, `txtpb`, `pbtxt`, `textpb`)

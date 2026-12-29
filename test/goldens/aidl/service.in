@@ -1,0 +1,17 @@
+package com.example.capture;
+
+import android.os.ParcelFileDescriptor;
+import com.example.capture.SessionConfig;
+import com.example.media.UUID;
+
+/** Controls the active recording. */
+interface ICaptureSession {
+    @UnsupportedAppUsage(maxTargetSdk = 30)
+    void start(in SessionConfig config,
+               in @nullable ParcelFileDescriptor sink) = 1;
+
+    int readFrames(out byte[] buffer, inout FrameInfo info) = 2;
+    List<SessionConfig.Format> getFormats() = 3;
+    oneway void stop() = 4;
+    List<UUID> getDeviceIds() = 5;
+}

@@ -1,0 +1,356 @@
+@JavaDerive(equals = true, toString = true)
+^^^^^^^^^^^
+source-code-aidl-metadata-annotation
+           ^
+           source-code-aidl-punctuation
+            ^^^^^^
+            source-code-aidl-identifier-property
+                  ^
+                  source-code-aidl-whitespace
+                   ^
+                   source-code-aidl-keyword-operator
+                    ^
+                    source-code-aidl-whitespace
+                     ^^^^
+                     source-code-aidl-literal-boolean-true
+                         ^
+                         source-code-aidl-punctuation-separator
+                          ^
+                          source-code-aidl-whitespace
+                           ^^^^^^^^
+                           source-code-aidl-identifier-property
+                                   ^
+                                   source-code-aidl-whitespace
+                                    ^
+                                    source-code-aidl-keyword-operator
+                                     ^
+                                     source-code-aidl-whitespace
+                                      ^^^^
+                                      source-code-aidl-literal-boolean-true
+                                          ^
+                                          source-code-aidl-punctuation
+@RustDerive(Clone=true, PartialEq=true)
+^^^^^^^^^^^
+source-code-aidl-metadata-annotation
+           ^
+           source-code-aidl-punctuation
+            ^^^^^
+            source-code-aidl-identifier-property
+                 ^
+                 source-code-aidl-keyword-operator
+                  ^^^^
+                  source-code-aidl-literal-boolean-true
+                      ^
+                      source-code-aidl-punctuation-separator
+                       ^
+                       source-code-aidl-whitespace
+                        ^^^^^^^^^
+                        source-code-aidl-identifier-property
+                                 ^
+                                 source-code-aidl-keyword-operator
+                                  ^^^^
+                                  source-code-aidl-literal-boolean-true
+                                      ^
+                                      source-code-aidl-punctuation
+parcelable SessionConfig {
+^^^^^^^^^^
+source-code-aidl-keyword-declaration-parcelable
+          ^
+          source-code-aidl-whitespace
+           ^^^^^^^^^^^^^
+           source-code-aidl-identifier-type
+                        ^
+                        source-code-aidl-whitespace
+                         ^
+                         source-code-aidl-punctuation
+    @Backing(type="int")
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^^
+    source-code-aidl-metadata-annotation
+            ^
+            source-code-aidl-punctuation
+             ^^^^
+             source-code-aidl-identifier-property
+                 ^
+                 source-code-aidl-keyword-operator
+                  ^
+                  source-code-aidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                   ^^^
+                   source-code-aidl-literal-string-quoted-double-literal-string-unquoted
+                      ^
+                      source-code-aidl-literal-string-quoted-double-literal-string-quoted-double-end
+                       ^
+                       source-code-aidl-punctuation
+    enum Format {
+^^^^
+source-code-aidl-whitespace
+    ^^^^
+    source-code-aidl-keyword-declaration-enum
+        ^
+        source-code-aidl-whitespace
+         ^^^^^^
+         source-code-aidl-identifier-type
+               ^
+               source-code-aidl-whitespace
+                ^
+                source-code-aidl-punctuation
+        PCM = 0,
+^^^^^^^^
+source-code-aidl-whitespace
+        ^^^
+        source-code-aidl-identifier-special-constant
+           ^
+           source-code-aidl-whitespace
+            ^
+            source-code-aidl-keyword-operator
+             ^
+             source-code-aidl-whitespace
+              ^
+              source-code-aidl-literal-number-integer
+               ^
+               source-code-aidl-punctuation-separator
+        AAC,
+^^^^^^^^
+source-code-aidl-whitespace
+        ^^^
+        source-code-aidl-identifier-special-constant
+           ^
+           source-code-aidl-punctuation-separator
+        OPUS,
+^^^^^^^^
+source-code-aidl-whitespace
+        ^^^^
+        source-code-aidl-identifier-special-constant
+            ^
+            source-code-aidl-punctuation-separator
+    }
+^^^^
+source-code-aidl-whitespace
+    ^
+    source-code-aidl-punctuation
+
+    Format format = Format.PCM;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^
+    source-code-aidl-identifier-type
+          ^
+          source-code-aidl-whitespace
+           ^^^^^^
+           source-code-aidl-identifier-property
+                 ^
+                 source-code-aidl-whitespace
+                  ^
+                  source-code-aidl-keyword-operator
+                   ^
+                   source-code-aidl-whitespace
+                    ^^^^^^
+                    source-code-aidl-identifier-type
+                          ^
+                          source-code-aidl-punctuation-accessor
+                           ^^^
+                           source-code-aidl-identifier-special-constant
+                              ^
+                              source-code-aidl-punctuation
+    @utf8InCpp String name;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^^^^
+    source-code-aidl-metadata-annotation
+              ^
+              source-code-aidl-whitespace
+               ^^^^^^
+               source-code-aidl-identifier-type-built-in
+                     ^
+                     source-code-aidl-whitespace
+                      ^^^^
+                      source-code-aidl-identifier-property
+                          ^
+                          source-code-aidl-punctuation
+    int[2] channels = {0, 1};
+^^^^
+source-code-aidl-whitespace
+    ^^^
+    source-code-aidl-identifier-type-built-in
+       ^
+       source-code-aidl-punctuation
+        ^
+        source-code-aidl-literal-number-integer
+         ^
+         source-code-aidl-punctuation
+          ^
+          source-code-aidl-whitespace
+           ^^^^^^^^
+           source-code-aidl-identifier-property
+                   ^
+                   source-code-aidl-whitespace
+                    ^
+                    source-code-aidl-keyword-operator
+                     ^
+                     source-code-aidl-whitespace
+                      ^
+                      source-code-aidl-punctuation
+                       ^
+                       source-code-aidl-literal-number-integer
+                        ^
+                        source-code-aidl-punctuation-separator
+                         ^
+                         source-code-aidl-whitespace
+                          ^
+                          source-code-aidl-literal-number-integer
+                           ^
+                           source-code-aidl-punctuation
+                            ^
+                            source-code-aidl-punctuation
+    @nullable android.os.Bundle extras;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^^^
+    source-code-aidl-metadata-annotation
+             ^
+             source-code-aidl-whitespace
+              ^^^^^^^
+              source-code-aidl-identifier
+                     ^
+                     source-code-aidl-punctuation-accessor
+                      ^^
+                      source-code-aidl-identifier
+                        ^
+                        source-code-aidl-punctuation-accessor
+                         ^^^^^^
+                         source-code-aidl-identifier-type
+                               ^
+                               source-code-aidl-whitespace
+                                ^^^^^^
+                                source-code-aidl-identifier-property
+                                      ^
+                                      source-code-aidl-punctuation
+    List<android.media.AudioDeviceAttributes> devices;
+^^^^
+source-code-aidl-whitespace
+    ^^^^
+    source-code-aidl-identifier-type-built-in
+        ^
+        source-code-aidl-punctuation
+         ^^^^^^^
+         source-code-aidl-identifier
+                ^
+                source-code-aidl-punctuation-accessor
+                 ^^^^^
+                 source-code-aidl-identifier
+                      ^
+                      source-code-aidl-punctuation-accessor
+                       ^^^^^^^^^^^^^^^^^^^^^
+                       source-code-aidl-identifier-type
+                                            ^
+                                            source-code-aidl-punctuation
+                                             ^
+                                             source-code-aidl-whitespace
+                                              ^^^^^^^
+                                              source-code-aidl-identifier-property
+                                                     ^
+                                                     source-code-aidl-punctuation
+    Map<String, String> metadata;
+^^^^
+source-code-aidl-whitespace
+    ^^^
+    source-code-aidl-identifier-type-built-in
+       ^
+       source-code-aidl-punctuation
+        ^^^^^^
+        source-code-aidl-identifier-type-built-in
+              ^
+              source-code-aidl-punctuation-separator
+               ^
+               source-code-aidl-whitespace
+                ^^^^^^
+                source-code-aidl-identifier-type-built-in
+                      ^
+                      source-code-aidl-punctuation
+                       ^
+                       source-code-aidl-whitespace
+                        ^^^^^^^^
+                        source-code-aidl-identifier-property
+                                ^
+                                source-code-aidl-punctuation
+    Map<String, List<UUID>> deviceGroups;
+^^^^
+source-code-aidl-whitespace
+    ^^^
+    source-code-aidl-identifier-type-built-in
+       ^
+       source-code-aidl-punctuation
+        ^^^^^^
+        source-code-aidl-identifier-type-built-in
+              ^
+              source-code-aidl-punctuation-separator
+               ^
+               source-code-aidl-whitespace
+                ^^^^
+                source-code-aidl-identifier-type-built-in
+                    ^
+                    source-code-aidl-punctuation
+                     ^^^^
+                     source-code-aidl-identifier-type
+                         ^
+                         source-code-aidl-punctuation
+                          ^
+                          source-code-aidl-punctuation
+                           ^
+                           source-code-aidl-whitespace
+                            ^^^^^^^^^^^^
+                            source-code-aidl-identifier-property
+                                        ^
+                                        source-code-aidl-punctuation
+}
+^
+source-code-aidl-punctuation
+
+union CaptureTarget {
+^^^^^
+source-code-aidl-keyword-declaration-union
+     ^
+     source-code-aidl-whitespace
+      ^^^^^^^^^^^^^
+      source-code-aidl-identifier-type
+                   ^
+                   source-code-aidl-whitespace
+                    ^
+                    source-code-aidl-punctuation
+    int deviceId;
+^^^^
+source-code-aidl-whitespace
+    ^^^
+    source-code-aidl-identifier-type-built-in
+       ^
+       source-code-aidl-whitespace
+        ^^^^^^^^
+        source-code-aidl-identifier-property
+                ^
+                source-code-aidl-punctuation
+    IBinder token;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^
+    source-code-aidl-identifier-type-built-in
+           ^
+           source-code-aidl-whitespace
+            ^^^^^
+            source-code-aidl-identifier-property
+                 ^
+                 source-code-aidl-punctuation
+    ParcelFileDescriptor file;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^^^^^^^^^^^^^^
+    source-code-aidl-identifier-type-built-in
+                        ^
+                        source-code-aidl-whitespace
+                         ^^^^
+                         source-code-aidl-identifier-property
+                             ^
+                             source-code-aidl-punctuation
+}
+^
+source-code-aidl-punctuation

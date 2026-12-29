@@ -1,0 +1,399 @@
+parcelable EncoderSettings {
+^^^^^^^^^^
+source-code-aidl-keyword-declaration-parcelable
+          ^
+          source-code-aidl-whitespace
+           ^^^^^^^^^^^^^^^
+           source-code-aidl-identifier-type
+                          ^
+                          source-code-aidl-whitespace
+                           ^
+                           source-code-aidl-punctuation
+    /* The low byte of the format holds the channel count. */
+^^^^
+source-code-aidl-whitespace
+    ^^
+    source-code-aidl-comment-block-comment-block-begin
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      source-code-aidl-comment-block-comment-block-content
+                                                           ^^
+                                                           source-code-aidl-comment-block-comment-block-end
+    const byte CHANNEL_MASK = 0xffu8;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^
+    source-code-aidl-keyword-declaration-const
+         ^
+         source-code-aidl-whitespace
+          ^^^^
+          source-code-aidl-identifier-type-built-in
+              ^
+              source-code-aidl-whitespace
+               ^^^^^^^^^^^^
+               source-code-aidl-identifier-special-constant
+                           ^
+                           source-code-aidl-whitespace
+                            ^
+                            source-code-aidl-keyword-operator
+                             ^
+                             source-code-aidl-whitespace
+                              ^^^^^^
+                              source-code-aidl-literal-number-integer
+                                    ^
+                                    source-code-aidl-punctuation
+    const int CHANNELS = 2;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^
+    source-code-aidl-keyword-declaration-const
+         ^
+         source-code-aidl-whitespace
+          ^^^
+          source-code-aidl-identifier-type-built-in
+             ^
+             source-code-aidl-whitespace
+              ^^^^^^^^
+              source-code-aidl-identifier-special-constant
+                      ^
+                      source-code-aidl-whitespace
+                       ^
+                       source-code-aidl-keyword-operator
+                        ^
+                        source-code-aidl-whitespace
+                         ^
+                         source-code-aidl-literal-number-integer
+                          ^
+                          source-code-aidl-punctuation
+    const int SAMPLE_RATE = 48_000;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^
+    source-code-aidl-keyword-declaration-const
+         ^
+         source-code-aidl-whitespace
+          ^^^
+          source-code-aidl-identifier-type-built-in
+             ^
+             source-code-aidl-whitespace
+              ^^^^^^^^^^^
+              source-code-aidl-identifier-special-constant
+                         ^
+                         source-code-aidl-whitespace
+                          ^
+                          source-code-aidl-keyword-operator
+                           ^
+                           source-code-aidl-whitespace
+                            ^^^^^^
+                            source-code-aidl-literal-number-integer
+                                  ^
+                                  source-code-aidl-punctuation
+    const int FORMAT = (SAMPLE_RATE << 8) | (CHANNELS & CHANNEL_MASK);
+^^^^
+source-code-aidl-whitespace
+    ^^^^^
+    source-code-aidl-keyword-declaration-const
+         ^
+         source-code-aidl-whitespace
+          ^^^
+          source-code-aidl-identifier-type-built-in
+             ^
+             source-code-aidl-whitespace
+              ^^^^^^
+              source-code-aidl-identifier-special-constant
+                    ^
+                    source-code-aidl-whitespace
+                     ^
+                     source-code-aidl-keyword-operator
+                      ^
+                      source-code-aidl-whitespace
+                       ^
+                       source-code-aidl-punctuation
+                        ^^^^^^^^^^^
+                        source-code-aidl-identifier-special-constant
+                                   ^
+                                   source-code-aidl-whitespace
+                                    ^^
+                                    source-code-aidl-keyword-operator
+                                      ^
+                                      source-code-aidl-whitespace
+                                       ^
+                                       source-code-aidl-literal-number-integer
+                                        ^
+                                        source-code-aidl-punctuation
+                                         ^
+                                         source-code-aidl-whitespace
+                                          ^
+                                          source-code-aidl-keyword-operator
+                                           ^
+                                           source-code-aidl-whitespace
+                                            ^
+                                            source-code-aidl-punctuation
+                                             ^^^^^^^^
+                                             source-code-aidl-identifier-special-constant
+                                                     ^
+                                                     source-code-aidl-whitespace
+                                                      ^
+                                                      source-code-aidl-keyword-operator
+                                                       ^
+                                                       source-code-aidl-whitespace
+                                                        ^^^^^^^^^^^^
+                                                        source-code-aidl-identifier-special-constant
+                                                                    ^
+                                                                    source-code-aidl-punctuation
+                                                                     ^
+                                                                     source-code-aidl-punctuation
+    const int FORMAT_RATE = FORMAT >> 8;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^
+    source-code-aidl-keyword-declaration-const
+         ^
+         source-code-aidl-whitespace
+          ^^^
+          source-code-aidl-identifier-type-built-in
+             ^
+             source-code-aidl-whitespace
+              ^^^^^^^^^^^
+              source-code-aidl-identifier-special-constant
+                         ^
+                         source-code-aidl-whitespace
+                          ^
+                          source-code-aidl-keyword-operator
+                           ^
+                           source-code-aidl-whitespace
+                            ^^^^^^
+                            source-code-aidl-identifier-special-constant
+                                  ^
+                                  source-code-aidl-whitespace
+                                   ^^
+                                   source-code-aidl-keyword-operator
+                                     ^
+                                     source-code-aidl-whitespace
+                                      ^
+                                      source-code-aidl-literal-number-integer
+                                       ^
+                                       source-code-aidl-punctuation
+    const long TIMEOUT_NS = 5_000_000L;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^
+    source-code-aidl-keyword-declaration-const
+         ^
+         source-code-aidl-whitespace
+          ^^^^
+          source-code-aidl-identifier-type-built-in
+              ^
+              source-code-aidl-whitespace
+               ^^^^^^^^^^
+               source-code-aidl-identifier-special-constant
+                         ^
+                         source-code-aidl-whitespace
+                          ^
+                          source-code-aidl-keyword-operator
+                           ^
+                           source-code-aidl-whitespace
+                            ^^^^^^^^^^
+                            source-code-aidl-literal-number-integer
+                                      ^
+                                      source-code-aidl-punctuation
+    const @utf8InCpp String HEADER = "name\t\"level\"\n";
+^^^^
+source-code-aidl-whitespace
+    ^^^^^
+    source-code-aidl-keyword-declaration-const
+         ^
+         source-code-aidl-whitespace
+          ^^^^^^^^^^
+          source-code-aidl-metadata-annotation
+                    ^
+                    source-code-aidl-whitespace
+                     ^^^^^^
+                     source-code-aidl-identifier-type-built-in
+                           ^
+                           source-code-aidl-whitespace
+                            ^^^^^^
+                            source-code-aidl-identifier-special-constant
+                                  ^
+                                  source-code-aidl-whitespace
+                                   ^
+                                   source-code-aidl-keyword-operator
+                                    ^
+                                    source-code-aidl-whitespace
+                                     ^
+                                     source-code-aidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                                      ^^^^
+                                      source-code-aidl-literal-string-quoted-double-literal-string-unquoted
+                                          ^^
+                                          source-code-aidl-literal-string-quoted-double-literal-string-escape
+                                            ^^
+                                            source-code-aidl-literal-string-quoted-double-literal-string-escape
+                                              ^^^^^
+                                              source-code-aidl-literal-string-quoted-double-literal-string-unquoted
+                                                   ^^
+                                                   source-code-aidl-literal-string-quoted-double-literal-string-escape
+                                                     ^^
+                                                     source-code-aidl-literal-string-quoted-double-literal-string-escape
+                                                       ^
+                                                       source-code-aidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                                        ^
+                                                        source-code-aidl-punctuation
+
+    char separator = ',';
+^^^^
+source-code-aidl-whitespace
+    ^^^^
+    source-code-aidl-identifier-type-built-in
+        ^
+        source-code-aidl-whitespace
+         ^^^^^^^^^
+         source-code-aidl-identifier-property
+                  ^
+                  source-code-aidl-whitespace
+                   ^
+                   source-code-aidl-keyword-operator
+                    ^
+                    source-code-aidl-whitespace
+                     ^
+                     source-code-aidl-literal-string-character-literal-string-character-begin
+                      ^
+                      source-code-aidl-literal-string-character-literal-string-unquoted
+                       ^
+                       source-code-aidl-literal-string-character-literal-string-character-end
+                        ^
+                        source-code-aidl-punctuation
+    float gain = 0.75f;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^
+    source-code-aidl-identifier-type-built-in
+         ^
+         source-code-aidl-whitespace
+          ^^^^
+          source-code-aidl-identifier-property
+              ^
+              source-code-aidl-whitespace
+               ^
+               source-code-aidl-keyword-operator
+                ^
+                source-code-aidl-whitespace
+                 ^^^^^
+                 source-code-aidl-literal-number-float
+                      ^
+                      source-code-aidl-punctuation
+    double offset = -1.25e-3;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^
+    source-code-aidl-identifier-type-built-in
+          ^
+          source-code-aidl-whitespace
+           ^^^^^^
+           source-code-aidl-identifier-property
+                 ^
+                 source-code-aidl-whitespace
+                  ^
+                  source-code-aidl-keyword-operator
+                   ^
+                   source-code-aidl-whitespace
+                    ^
+                    source-code-aidl-keyword-operator
+                     ^^^^^^^
+                     source-code-aidl-literal-number-float
+                            ^
+                            source-code-aidl-punctuation
+    boolean highQuality = (CHANNELS == 2) && SAMPLE_RATE > 44_100;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^
+    source-code-aidl-identifier-type-built-in
+           ^
+           source-code-aidl-whitespace
+            ^^^^^^^^^^^
+            source-code-aidl-identifier-property
+                       ^
+                       source-code-aidl-whitespace
+                        ^
+                        source-code-aidl-keyword-operator
+                         ^
+                         source-code-aidl-whitespace
+                          ^
+                          source-code-aidl-punctuation
+                           ^^^^^^^^
+                           source-code-aidl-identifier-special-constant
+                                   ^
+                                   source-code-aidl-whitespace
+                                    ^^
+                                    source-code-aidl-keyword-operator
+                                      ^
+                                      source-code-aidl-whitespace
+                                       ^
+                                       source-code-aidl-literal-number-integer
+                                        ^
+                                        source-code-aidl-punctuation
+                                         ^
+                                         source-code-aidl-whitespace
+                                          ^^
+                                          source-code-aidl-keyword-operator
+                                            ^
+                                            source-code-aidl-whitespace
+                                             ^^^^^^^^^^^
+                                             source-code-aidl-identifier-special-constant
+                                                        ^
+                                                        source-code-aidl-whitespace
+                                                         ^
+                                                         source-code-aidl-keyword-operator
+                                                          ^
+                                                          source-code-aidl-whitespace
+                                                           ^^^^^^
+                                                           source-code-aidl-literal-number-integer
+                                                                 ^
+                                                                 source-code-aidl-punctuation
+    boolean muted = false;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^
+    source-code-aidl-identifier-type-built-in
+           ^
+           source-code-aidl-whitespace
+            ^^^^^
+            source-code-aidl-identifier-property
+                 ^
+                 source-code-aidl-whitespace
+                  ^
+                  source-code-aidl-keyword-operator
+                   ^
+                   source-code-aidl-whitespace
+                    ^^^^^
+                    source-code-aidl-literal-boolean-false
+                         ^
+                         source-code-aidl-punctuation
+    String path = "studio\\left";
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^
+    source-code-aidl-identifier-type-built-in
+          ^
+          source-code-aidl-whitespace
+           ^^^^
+           source-code-aidl-identifier-property
+               ^
+               source-code-aidl-whitespace
+                ^
+                source-code-aidl-keyword-operator
+                 ^
+                 source-code-aidl-whitespace
+                  ^
+                  source-code-aidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                   ^^^^^^
+                   source-code-aidl-literal-string-quoted-double-literal-string-unquoted
+                         ^^
+                         source-code-aidl-literal-string-quoted-double-literal-string-escape
+                           ^^^^
+                           source-code-aidl-literal-string-quoted-double-literal-string-unquoted
+                               ^
+                               source-code-aidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                ^
+                                source-code-aidl-punctuation
+}
+^
+source-code-aidl-punctuation

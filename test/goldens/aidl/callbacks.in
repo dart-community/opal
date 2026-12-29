@@ -1,0 +1,18 @@
+package com.example.capture;
+
+parcelable FrameInfo cpp_header "capture/FrameInfo.h";
+parcelable android.view.Surface;
+
+oneway interface IFrameListener {
+    /**
+     * A new batch of frames is available.
+     * The timestamps are in nanoseconds.
+     */
+    void onFrames(
+        in FrameInfo[] frames,
+        in long[] timestamps
+    );
+
+    // Called after the last frame.
+    void onClosed(int reason);
+}

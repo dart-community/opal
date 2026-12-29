@@ -14,19 +14,26 @@ abstract final class SchemaTokens {
   /// A dotted name, such as `jobs.v1.Job`, is made up of several of these.
   static const String identifier = r'[a-zA-Z_]\w*';
 
-  /// The declaration [keyword] and the name that follows it.
+  /// The declaration [keyword] and the name it declares, such as `enum Color`.
   ///
   /// The name is tagged with [nameTag] regardless of its casing.
-  /// If it's missing or on the next line, the keyword matches alone.
-  static Matcher declaration(String keyword, Tag nameTag) {
+  /// If it doesn't match the pattern [name] or is on the next line,
+  /// the keyword matches alone.
+  static Matcher declaration(
+    String keyword,
+    Tag nameTag, {
+    String name = identifier,
+  }) {
     final tag = Tag(keyword, parent: Tags.declarationKeyword);
-    return Matcher.options([
+    final declaration = Matcher.options([
       Matcher.capture(
-        '($keyword)(\\s+)($identifier)',
+        '($keyword)(\\s+)($name)',
         captures: [tag, Tags.whitespace, nameTag],
       ),
-      Matcher.regex('$keyword\\b', tag: tag),
+      Matcher.verbatim(keyword, tag: tag),
     ]);
+    // Checking for the keyword first rules out other names in one attempt.
+    return Matcher.select('$keyword\\b', (_) => declaration);
   }
 
   /// A `namespace` declaration, such as `namespace MyGame.Sample`.
@@ -74,8 +81,8 @@ abstract final class SchemaTokens {
 
   /// Single- and double-quoted strings, including their escape sequences.
   static final Matcher strings = Matcher.options([
-    _string('"', Tags.doubleQuoteString),
-    _string("'", Tags.singleQuoteString),
+    string('"', Tags.doubleQuoteString),
+    string("'", Tags.singleQuoteString),
   ]);
 
   /// An escape sequence in a string,
@@ -89,8 +96,10 @@ abstract final class SchemaTokens {
     tag: Tags.stringEscape,
   );
 
-  /// A string delimited by [quote] and tagged as a whole with [tag].
-  static Matcher _string(String quote, Tag tag) => Matcher.wrapped(
+  /// A string delimited by [quote], such as `"` or `'`.
+  ///
+  /// The whole string is tagged with [tag], including its quotes and escapes.
+  static Matcher string(String quote, Tag tag) => Matcher.wrapped(
     begin: Matcher.verbatim(quote, tag: Tag('begin', parent: tag)),
     // An unfinished string ends with its line so the next field stays visible.
     end: Matcher.regex('$quote|\$', tag: Tag('end', parent: tag)),

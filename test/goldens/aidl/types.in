@@ -1,0 +1,24 @@
+@JavaDerive(equals = true, toString = true)
+@RustDerive(Clone=true, PartialEq=true)
+parcelable SessionConfig {
+    @Backing(type="int")
+    enum Format {
+        PCM = 0,
+        AAC,
+        OPUS,
+    }
+
+    Format format = Format.PCM;
+    @utf8InCpp String name;
+    int[2] channels = {0, 1};
+    @nullable android.os.Bundle extras;
+    List<android.media.AudioDeviceAttributes> devices;
+    Map<String, String> metadata;
+    Map<String, List<UUID>> deviceGroups;
+}
+
+union CaptureTarget {
+    int deviceId;
+    IBinder token;
+    ParcelFileDescriptor file;
+}

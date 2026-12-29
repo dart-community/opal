@@ -29,3 +29,10 @@ union LookupKey {
   1: BookId id;
   2: string isbn;
 }
+
+enum Loan.Status { Active, Returned }
+
+struct lending.Loan {
+  1: BookId book,
+  2: Loan.Status status = Loan.Status.Active
+}

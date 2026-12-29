@@ -1,0 +1,51 @@
+module storage.mojom;
+
+import "mojo/public/mojom/base/unguessable_token.mojom";
+
+[Extensible]
+enum State {
+  [Default] kUnknown = -1,
+  kPending = 0,
+  kReady,
+};
+
+enum Speed {
+  k1_5Mbps,
+  k480Mbps,
+  k5Gbps = 5,
+};
+
+struct LensDistortion {
+  float k1;
+  float? k2;
+  double k3 = 0.5;
+};
+
+struct Options {
+  enum Access {
+    READ_ONLY,
+    READ_WRITE,
+  };
+
+  const uint32 kMaxSize = 0x10000;
+  uint32 limit = kMaxSize;
+  Access access = Access.READ_ONLY;
+  bool preload = false;
+};
+
+union Payload {
+  array<uint8> bytes;
+  handle<shared_buffer> shared_memory;
+  handle<platform> file;
+};
+
+struct Entry {
+  mojo_base.mojom.UnguessableToken id@0;
+  State state@1 = State.kPending;
+  Options options@2 = default;
+  Payload? payload@3;
+  map<string, array<string?>> headers@4;
+  array<uint8, 32> digest@5;
+  map<UUID, URL> sources@6;
+  [MinVersion=1] uint64? expires_at@7;
+};

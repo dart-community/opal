@@ -1,0 +1,200 @@
+module editor.mojom;
+^^^^^^
+source-code-mojom-keyword-declaration-module
+      ^
+      source-code-mojom-whitespace
+       ^^^^^^
+       source-code-mojom-identifier
+             ^
+             source-code-mojom-punctuation-accessor
+              ^^^^^
+              source-code-mojom-identifier
+                   ^
+                   source-code-mojom-punctuation
+
+import "mojo/public/mojom/base/string16.mojom";
+^^^^^^
+source-code-mojom-keyword-declaration-import
+      ^
+      source-code-mojom-whitespace
+       ^
+       source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        source-code-mojom-literal-string-quoted-double-literal-string-unquoted
+                                             ^
+                                             source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-end
+                                              ^
+                                              source-code-mojom-punctuation
+import "sandbox/policy/mojom/context.mojom";
+^^^^^^
+source-code-mojom-keyword-declaration-import
+      ^
+      source-code-mojom-whitespace
+       ^
+       source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        source-code-mojom-literal-string-quoted-double-literal-string-unquoted
+                                          ^
+                                          source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-end
+                                           ^
+                                           source-code-mojom-punctuation
+
+struct StyledText {
+^^^^^^
+source-code-mojom-keyword-declaration-struct
+      ^
+      source-code-mojom-whitespace
+       ^^^^^^^^^^
+       source-code-mojom-identifier-type
+                 ^
+                 source-code-mojom-whitespace
+                  ^
+                  source-code-mojom-punctuation
+  mojo_base.mojom.String16 string;
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^^
+  source-code-mojom-identifier
+           ^
+           source-code-mojom-punctuation-accessor
+            ^^^^^
+            source-code-mojom-identifier
+                 ^
+                 source-code-mojom-punctuation-accessor
+                  ^^^^^^^^
+                  source-code-mojom-identifier-type
+                          ^
+                          source-code-mojom-whitespace
+                           ^^^^^^
+                           source-code-mojom-identifier-property
+                                 ^
+                                 source-code-mojom-punctuation
+  string? feature;
+^^
+source-code-mojom-whitespace
+  ^^^^^^
+  source-code-mojom-identifier-type-built-in
+        ^
+        source-code-mojom-keyword-operator
+         ^
+         source-code-mojom-whitespace
+          ^^^^^^^
+          source-code-mojom-identifier-property
+                 ^
+                 source-code-mojom-punctuation
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation
+
+[RequireContext=
+^
+source-code-mojom-punctuation
+ ^^^^^^^^^^^^^^
+ source-code-mojom-metadata-annotation
+               ^
+               source-code-mojom-keyword-operator
+    sandbox.mojom.Context.kBrowser]
+^^^^
+source-code-mojom-whitespace
+    ^^^^^^^
+    source-code-mojom-identifier
+           ^
+           source-code-mojom-punctuation-accessor
+            ^^^^^
+            source-code-mojom-identifier
+                 ^
+                 source-code-mojom-punctuation-accessor
+                  ^^^^^^^
+                  source-code-mojom-identifier-type
+                         ^
+                         source-code-mojom-punctuation-accessor
+                          ^^^^^^^^
+                          source-code-mojom-identifier-special-constant
+                                  ^
+                                  source-code-mojom-punctuation
+interface Editor {
+^^^^^^^^^
+source-code-mojom-keyword-declaration-interface
+         ^
+         source-code-mojom-whitespace
+          ^^^^^^
+          source-code-mojom-identifier-type
+                ^
+                source-code-mojom-whitespace
+                 ^
+                 source-code-mojom-punctuation
+  SetStyles(map<string, string> styles);
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^^
+  source-code-mojom-identifier-function
+           ^
+           source-code-mojom-punctuation
+            ^^^
+            source-code-mojom-identifier-type-built-in
+               ^
+               source-code-mojom-punctuation
+                ^^^^^^
+                source-code-mojom-identifier-type-built-in
+                      ^
+                      source-code-mojom-punctuation-separator
+                       ^
+                       source-code-mojom-whitespace
+                        ^^^^^^
+                        source-code-mojom-identifier-type-built-in
+                              ^
+                              source-code-mojom-punctuation
+                               ^
+                               source-code-mojom-whitespace
+                                ^^^^^^
+                                source-code-mojom-identifier-variable-parameter
+                                      ^
+                                      source-code-mojom-punctuation
+                                       ^
+                                       source-code-mojom-punctuation
+  GetSelection() => (StyledText? string, uint32 offset);
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^^^^^
+  source-code-mojom-identifier-function
+              ^
+              source-code-mojom-punctuation
+               ^
+               source-code-mojom-punctuation
+                ^
+                source-code-mojom-whitespace
+                 ^^
+                 source-code-mojom-keyword-operator
+                   ^
+                   source-code-mojom-whitespace
+                    ^
+                    source-code-mojom-punctuation
+                     ^^^^^^^^^^
+                     source-code-mojom-identifier-type
+                               ^
+                               source-code-mojom-keyword-operator
+                                ^
+                                source-code-mojom-whitespace
+                                 ^^^^^^
+                                 source-code-mojom-identifier-variable-parameter
+                                       ^
+                                       source-code-mojom-punctuation-separator
+                                        ^
+                                        source-code-mojom-whitespace
+                                         ^^^^^^
+                                         source-code-mojom-identifier-type-built-in
+                                               ^
+                                               source-code-mojom-whitespace
+                                                ^^^^^^
+                                                source-code-mojom-identifier-variable-parameter
+                                                      ^
+                                                      source-code-mojom-punctuation
+                                                       ^
+                                                       source-code-mojom-punctuation
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation

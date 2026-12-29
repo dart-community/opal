@@ -1,0 +1,18 @@
+module transfer.mojom;
+
+import "services/network/public/mojom/url_loader.mojom";
+
+struct LoaderEndpoints {
+  pending_remote<network.mojom.URLLoader> loader;
+  pending_receiver<network.mojom.URLLoaderClient> client;
+};
+
+interface Transfer {
+  Start(LoaderEndpoints endpoints, handle<data_pipe_producer> output);
+  Bind(pending_associated_receiver<Transfer> receiver,
+       pending_associated_remote<Progress>? observer);
+};
+
+interface Progress {
+  OnProgress(uint64 sent, uint64 total) => ();
+};

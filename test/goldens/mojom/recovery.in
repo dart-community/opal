@@ -1,0 +1,17 @@
+module draft.mojom;
+
+const string kTitle = "Untitled
+struct Draft {
+  string path = "trailing \
+  bool enabled = true;
+  [MinVersion=2
+  string? author;
+  array<uint8 bytes;
+  uint32 revision;
+};
+
+interface Editor {
+  Save(Draft draft => (bool saved);
+  Rename(string name;
+  Reset() => ();
+};

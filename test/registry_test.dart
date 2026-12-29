@@ -199,6 +199,14 @@ void main() {
         expect(BuiltInLanguages.all, contains(BuiltInLanguages.mermaid));
       });
 
+      test('includes Mojom', () {
+        for (final name in ['mojom', 'MOJOM', ' Mojom ']) {
+          expect(registry[name], same(BuiltInLanguages.mojom));
+        }
+        expect(BuiltInLanguages.mojom.name, 'mojom');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.mojom));
+      });
+
       test('includes llvm language and fallbacks', () {
         for (final name in ['llvm', 'll', 'llvm-ir', 'LLVM', ' LL ']) {
           expect(registry[name], same(BuiltInLanguages.llvm));

@@ -1,0 +1,23 @@
+module cache.mojom;
+
+import "url/mojom/url.mojom";
+
+enum ReadError {
+  kNotFound,
+  kCorrupt,
+};
+
+interface Cache {
+  // The client can drop the observer without closing the cache.
+  Watch@0(pending_remote<CacheObserver> observer);
+  Flush@1() => ();
+  [Sync]
+  Lookup@2(url.mojom.Url target@0,
+           [MinVersion=1] bool refresh@1) => (bool result);
+  [MinVersion=2]
+  Read@3(url.mojom.Url target) => result<array<uint8>, ReadError>;
+};
+
+interface CacheObserver {
+  OnEntryAdded(url.mojom.Url url, handle<data_pipe_consumer>? body);
+};

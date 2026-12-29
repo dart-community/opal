@@ -1,0 +1,333 @@
+module cache.mojom;
+^^^^^^
+source-code-mojom-keyword-declaration-module
+      ^
+      source-code-mojom-whitespace
+       ^^^^^
+       source-code-mojom-identifier
+            ^
+            source-code-mojom-punctuation-accessor
+             ^^^^^
+             source-code-mojom-identifier
+                  ^
+                  source-code-mojom-punctuation
+
+import "url/mojom/url.mojom";
+^^^^^^
+source-code-mojom-keyword-declaration-import
+      ^
+      source-code-mojom-whitespace
+       ^
+       source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^^^^^^^^
+        source-code-mojom-literal-string-quoted-double-literal-string-unquoted
+                           ^
+                           source-code-mojom-literal-string-quoted-double-literal-string-quoted-double-end
+                            ^
+                            source-code-mojom-punctuation
+
+enum ReadError {
+^^^^
+source-code-mojom-keyword-declaration-enum
+    ^
+    source-code-mojom-whitespace
+     ^^^^^^^^^
+     source-code-mojom-identifier-type
+              ^
+              source-code-mojom-whitespace
+               ^
+               source-code-mojom-punctuation
+  kNotFound,
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^^
+  source-code-mojom-identifier-special-constant
+           ^
+           source-code-mojom-punctuation-separator
+  kCorrupt,
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^
+  source-code-mojom-identifier-special-constant
+          ^
+          source-code-mojom-punctuation-separator
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation
+
+interface Cache {
+^^^^^^^^^
+source-code-mojom-keyword-declaration-interface
+         ^
+         source-code-mojom-whitespace
+          ^^^^^
+          source-code-mojom-identifier-type
+               ^
+               source-code-mojom-whitespace
+                ^
+                source-code-mojom-punctuation
+  // The client can drop the observer without closing the cache.
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-mojom-comment-line
+  Watch@0(pending_remote<CacheObserver> observer);
+^^
+source-code-mojom-whitespace
+  ^^^^^
+  source-code-mojom-identifier-function
+       ^^
+       source-code-mojom-literal-number-integer-ordinal
+         ^
+         source-code-mojom-punctuation
+          ^^^^^^^^^^^^^^
+          source-code-mojom-identifier-type-built-in
+                        ^
+                        source-code-mojom-punctuation
+                         ^^^^^^^^^^^^^
+                         source-code-mojom-identifier-type
+                                      ^
+                                      source-code-mojom-punctuation
+                                       ^
+                                       source-code-mojom-whitespace
+                                        ^^^^^^^^
+                                        source-code-mojom-identifier-variable-parameter
+                                                ^
+                                                source-code-mojom-punctuation
+                                                 ^
+                                                 source-code-mojom-punctuation
+  Flush@1() => ();
+^^
+source-code-mojom-whitespace
+  ^^^^^
+  source-code-mojom-identifier-function
+       ^^
+       source-code-mojom-literal-number-integer-ordinal
+         ^
+         source-code-mojom-punctuation
+          ^
+          source-code-mojom-punctuation
+           ^
+           source-code-mojom-whitespace
+            ^^
+            source-code-mojom-keyword-operator
+              ^
+              source-code-mojom-whitespace
+               ^
+               source-code-mojom-punctuation
+                ^
+                source-code-mojom-punctuation
+                 ^
+                 source-code-mojom-punctuation
+  [Sync]
+^^
+source-code-mojom-whitespace
+  ^
+  source-code-mojom-punctuation
+   ^^^^
+   source-code-mojom-metadata-annotation
+       ^
+       source-code-mojom-punctuation
+  Lookup@2(url.mojom.Url target@0,
+^^
+source-code-mojom-whitespace
+  ^^^^^^
+  source-code-mojom-identifier-function
+        ^^
+        source-code-mojom-literal-number-integer-ordinal
+          ^
+          source-code-mojom-punctuation
+           ^^^
+           source-code-mojom-identifier
+              ^
+              source-code-mojom-punctuation-accessor
+               ^^^^^
+               source-code-mojom-identifier
+                    ^
+                    source-code-mojom-punctuation-accessor
+                     ^^^
+                     source-code-mojom-identifier-type
+                        ^
+                        source-code-mojom-whitespace
+                         ^^^^^^
+                         source-code-mojom-identifier-variable-parameter
+                               ^^
+                               source-code-mojom-literal-number-integer-ordinal
+                                 ^
+                                 source-code-mojom-punctuation-separator
+           [MinVersion=1] bool refresh@1) => (bool result);
+^^^^^^^^^^^
+source-code-mojom-whitespace
+           ^
+           source-code-mojom-punctuation
+            ^^^^^^^^^^
+            source-code-mojom-metadata-annotation
+                      ^
+                      source-code-mojom-keyword-operator
+                       ^
+                       source-code-mojom-literal-number-integer
+                        ^
+                        source-code-mojom-punctuation
+                         ^
+                         source-code-mojom-whitespace
+                          ^^^^
+                          source-code-mojom-identifier-type-built-in
+                              ^
+                              source-code-mojom-whitespace
+                               ^^^^^^^
+                               source-code-mojom-identifier-variable-parameter
+                                      ^^
+                                      source-code-mojom-literal-number-integer-ordinal
+                                        ^
+                                        source-code-mojom-punctuation
+                                         ^
+                                         source-code-mojom-whitespace
+                                          ^^
+                                          source-code-mojom-keyword-operator
+                                            ^
+                                            source-code-mojom-whitespace
+                                             ^
+                                             source-code-mojom-punctuation
+                                              ^^^^
+                                              source-code-mojom-identifier-type-built-in
+                                                  ^
+                                                  source-code-mojom-whitespace
+                                                   ^^^^^^
+                                                   source-code-mojom-identifier-variable-parameter
+                                                         ^
+                                                         source-code-mojom-punctuation
+                                                          ^
+                                                          source-code-mojom-punctuation
+  [MinVersion=2]
+^^
+source-code-mojom-whitespace
+  ^
+  source-code-mojom-punctuation
+   ^^^^^^^^^^
+   source-code-mojom-metadata-annotation
+             ^
+             source-code-mojom-keyword-operator
+              ^
+              source-code-mojom-literal-number-integer
+               ^
+               source-code-mojom-punctuation
+  Read@3(url.mojom.Url target) => result<array<uint8>, ReadError>;
+^^
+source-code-mojom-whitespace
+  ^^^^
+  source-code-mojom-identifier-function
+      ^^
+      source-code-mojom-literal-number-integer-ordinal
+        ^
+        source-code-mojom-punctuation
+         ^^^
+         source-code-mojom-identifier
+            ^
+            source-code-mojom-punctuation-accessor
+             ^^^^^
+             source-code-mojom-identifier
+                  ^
+                  source-code-mojom-punctuation-accessor
+                   ^^^
+                   source-code-mojom-identifier-type
+                      ^
+                      source-code-mojom-whitespace
+                       ^^^^^^
+                       source-code-mojom-identifier-variable-parameter
+                             ^
+                             source-code-mojom-punctuation
+                              ^
+                              source-code-mojom-whitespace
+                               ^^
+                               source-code-mojom-keyword-operator
+                                 ^
+                                 source-code-mojom-whitespace
+                                  ^^^^^^
+                                  source-code-mojom-identifier-type-built-in
+                                        ^
+                                        source-code-mojom-punctuation
+                                         ^^^^^
+                                         source-code-mojom-identifier-type-built-in
+                                              ^
+                                              source-code-mojom-punctuation
+                                               ^^^^^
+                                               source-code-mojom-identifier-type-built-in
+                                                    ^
+                                                    source-code-mojom-punctuation
+                                                     ^
+                                                     source-code-mojom-punctuation-separator
+                                                      ^
+                                                      source-code-mojom-whitespace
+                                                       ^^^^^^^^^
+                                                       source-code-mojom-identifier-type
+                                                                ^
+                                                                source-code-mojom-punctuation
+                                                                 ^
+                                                                 source-code-mojom-punctuation
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation
+
+interface CacheObserver {
+^^^^^^^^^
+source-code-mojom-keyword-declaration-interface
+         ^
+         source-code-mojom-whitespace
+          ^^^^^^^^^^^^^
+          source-code-mojom-identifier-type
+                       ^
+                       source-code-mojom-whitespace
+                        ^
+                        source-code-mojom-punctuation
+  OnEntryAdded(url.mojom.Url url, handle<data_pipe_consumer>? body);
+^^
+source-code-mojom-whitespace
+  ^^^^^^^^^^^^
+  source-code-mojom-identifier-function
+              ^
+              source-code-mojom-punctuation
+               ^^^
+               source-code-mojom-identifier
+                  ^
+                  source-code-mojom-punctuation-accessor
+                   ^^^^^
+                   source-code-mojom-identifier
+                        ^
+                        source-code-mojom-punctuation-accessor
+                         ^^^
+                         source-code-mojom-identifier-type
+                            ^
+                            source-code-mojom-whitespace
+                             ^^^
+                             source-code-mojom-identifier-variable-parameter
+                                ^
+                                source-code-mojom-punctuation-separator
+                                 ^
+                                 source-code-mojom-whitespace
+                                  ^^^^^^
+                                  source-code-mojom-identifier-type-built-in
+                                        ^
+                                        source-code-mojom-punctuation
+                                         ^^^^^^^^^^^^^^^^^^
+                                         source-code-mojom-identifier-type-built-in
+                                                           ^
+                                                           source-code-mojom-punctuation
+                                                            ^
+                                                            source-code-mojom-keyword-operator
+                                                             ^
+                                                             source-code-mojom-whitespace
+                                                              ^^^^
+                                                              source-code-mojom-identifier-variable-parameter
+                                                                  ^
+                                                                  source-code-mojom-punctuation
+                                                                   ^
+                                                                   source-code-mojom-punctuation
+};
+^
+source-code-mojom-punctuation
+ ^
+ source-code-mojom-punctuation

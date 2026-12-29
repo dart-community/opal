@@ -14,6 +14,7 @@
 - Add support for Smithy IDL (`smithy`).
 - Add support for TypeSpec (`typespec`, `tsp`).
 - Add support for RELAX NG Compact Syntax (`rnc`, `relaxng-compact`).
+- Add support for ASN.1 (`asn1`, `asn`).
 - Add `rng` (RELAX NG) and `xsd` (XML Schema) as aliases for `xml`.
 - Fix `defined?` in `ruby` being split into two tokens and
   names such as `define` being highlighted as keywords.

@@ -1,0 +1,12 @@
+maxLength INTEGER ::= 64
+Label ::= IA5String (SIZE (1..maxLength)) (FROM ("A".."Z" | "-"))
+Port ::= INTEGER (0..65535 EXCEPT (80 | 443))
+Temperature ::= REAL (-273.15..MAX)
+Offset ::= INTEGER (MIN..-1 | 1..127, ...)
+INTEGER-List ::= SEQUENCE (SIZE (0..16)) OF INTEGER
+
+Envelope ::= SET {
+  label [0] EXPLICIT Label,
+  data [PRIVATE 12] IMPLICIT OCTET STRING (SIZE (1..4096)) OPTIONAL
+}
+LabelOnly ::= Envelope (WITH COMPONENTS { ..., data ABSENT })

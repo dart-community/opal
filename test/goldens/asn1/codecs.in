@@ -1,0 +1,25 @@
+-------- Codecs --------
+CODEC ::= CLASS {
+  &id OBJECT IDENTIFIER UNIQUE,
+  &Params OPTIONAL
+} WITH SYNTAX { ID &id [PARAMS &Params] }
+
+lossless CODEC ::= { ID id-lossless PARAMS NULL }
+Codecs CODEC ::= { lossless | { ID id-lossy PARAMS Quality }, ... }
+
+--- Streams ---
+Stream { CODEC:Supported } ::= SEQUENCE {
+  codec CODEC.&id ({Supported}),
+  params CODEC.&Params ({Supported}{@codec}) OPTIONAL
+}
+
+Recording ::= SEQUENCE {
+  audio Stream { {Codecs} },
+  captions Tracks { 1, maxTracks, {Languages} },
+  metadata INSTANCE OF TYPE-IDENTIFIER
+}
+
+LegacyCodec ::= SEQUENCE {
+  algorithm OBJECT IDENTIFIER,
+  parameters ANY DEFINED BY algorithm OPTIONAL
+}

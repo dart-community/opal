@@ -1,0 +1,441 @@
+-------- Codecs --------
+^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-grammar-asn1-comment-line
+CODEC ::= CLASS {
+^^^^^
+source-code-grammar-asn1-identifier-type
+     ^
+     source-code-grammar-asn1-whitespace
+      ^^^
+      source-code-grammar-asn1-keyword-operator
+         ^
+         source-code-grammar-asn1-whitespace
+          ^^^^^
+          source-code-grammar-asn1-keyword-declaration-CLASS
+               ^
+               source-code-grammar-asn1-whitespace
+                ^
+                source-code-grammar-asn1-punctuation
+  &id OBJECT IDENTIFIER UNIQUE,
+^^
+source-code-grammar-asn1-whitespace
+  ^^^
+  source-code-grammar-asn1-identifier-property
+     ^
+     source-code-grammar-asn1-whitespace
+      ^^^^^^
+      source-code-grammar-asn1-identifier-type-built-in
+            ^
+            source-code-grammar-asn1-whitespace
+             ^^^^^^^^^^
+             source-code-grammar-asn1-identifier-type-built-in
+                       ^
+                       source-code-grammar-asn1-whitespace
+                        ^^^^^^
+                        source-code-grammar-asn1-keyword-modifier-UNIQUE
+                              ^
+                              source-code-grammar-asn1-punctuation-separator
+  &Params OPTIONAL
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^^
+  source-code-grammar-asn1-identifier-property
+         ^
+         source-code-grammar-asn1-whitespace
+          ^^^^^^^^
+          source-code-grammar-asn1-keyword-modifier-OPTIONAL
+} WITH SYNTAX { ID &id [PARAMS &Params] }
+^
+source-code-grammar-asn1-punctuation
+ ^
+ source-code-grammar-asn1-whitespace
+  ^^^^
+  source-code-grammar-asn1-keyword-WITH
+      ^
+      source-code-grammar-asn1-whitespace
+       ^^^^^^
+       source-code-grammar-asn1-keyword-SYNTAX
+             ^
+             source-code-grammar-asn1-whitespace
+              ^
+              source-code-grammar-asn1-punctuation
+               ^
+               source-code-grammar-asn1-whitespace
+                ^^
+                source-code-grammar-asn1-identifier-type
+                  ^
+                  source-code-grammar-asn1-whitespace
+                   ^^^
+                   source-code-grammar-asn1-identifier-property
+                      ^
+                      source-code-grammar-asn1-whitespace
+                       ^
+                       source-code-grammar-asn1-punctuation
+                        ^^^^^^
+                        source-code-grammar-asn1-identifier-type
+                              ^
+                              source-code-grammar-asn1-whitespace
+                               ^^^^^^^
+                               source-code-grammar-asn1-identifier-property
+                                      ^
+                                      source-code-grammar-asn1-punctuation
+                                       ^
+                                       source-code-grammar-asn1-whitespace
+                                        ^
+                                        source-code-grammar-asn1-punctuation
+
+lossless CODEC ::= { ID id-lossless PARAMS NULL }
+^^^^^^^^
+source-code-grammar-asn1-identifier-special-constant
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^^^
+         source-code-grammar-asn1-identifier-type
+              ^
+              source-code-grammar-asn1-whitespace
+               ^^^
+               source-code-grammar-asn1-keyword-operator
+                  ^
+                  source-code-grammar-asn1-whitespace
+                   ^
+                   source-code-grammar-asn1-punctuation
+                    ^
+                    source-code-grammar-asn1-whitespace
+                     ^^
+                     source-code-grammar-asn1-identifier-type
+                       ^
+                       source-code-grammar-asn1-whitespace
+                        ^^^^^^^^^^^
+                        source-code-grammar-asn1-identifier-special-constant
+                                   ^
+                                   source-code-grammar-asn1-whitespace
+                                    ^^^^^^
+                                    source-code-grammar-asn1-identifier-type
+                                          ^
+                                          source-code-grammar-asn1-whitespace
+                                           ^^^^
+                                           source-code-grammar-asn1-identifier-type-built-in
+                                               ^
+                                               source-code-grammar-asn1-whitespace
+                                                ^
+                                                source-code-grammar-asn1-punctuation
+Codecs CODEC ::= { lossless | { ID id-lossy PARAMS Quality }, ... }
+^^^^^^
+source-code-grammar-asn1-identifier-type
+      ^
+      source-code-grammar-asn1-whitespace
+       ^^^^^
+       source-code-grammar-asn1-identifier-type
+            ^
+            source-code-grammar-asn1-whitespace
+             ^^^
+             source-code-grammar-asn1-keyword-operator
+                ^
+                source-code-grammar-asn1-whitespace
+                 ^
+                 source-code-grammar-asn1-punctuation
+                  ^
+                  source-code-grammar-asn1-whitespace
+                   ^^^^^^^^
+                   source-code-grammar-asn1-identifier-special-constant
+                           ^
+                           source-code-grammar-asn1-whitespace
+                            ^
+                            source-code-grammar-asn1-keyword-operator
+                             ^
+                             source-code-grammar-asn1-whitespace
+                              ^
+                              source-code-grammar-asn1-punctuation
+                               ^
+                               source-code-grammar-asn1-whitespace
+                                ^^
+                                source-code-grammar-asn1-identifier-type
+                                  ^
+                                  source-code-grammar-asn1-whitespace
+                                   ^^^^^^^^
+                                   source-code-grammar-asn1-identifier-special-constant
+                                           ^
+                                           source-code-grammar-asn1-whitespace
+                                            ^^^^^^
+                                            source-code-grammar-asn1-identifier-type
+                                                  ^
+                                                  source-code-grammar-asn1-whitespace
+                                                   ^^^^^^^
+                                                   source-code-grammar-asn1-identifier-type
+                                                          ^
+                                                          source-code-grammar-asn1-whitespace
+                                                           ^
+                                                           source-code-grammar-asn1-punctuation
+                                                            ^
+                                                            source-code-grammar-asn1-punctuation-separator
+                                                             ^
+                                                             source-code-grammar-asn1-whitespace
+                                                              ^^^
+                                                              source-code-grammar-asn1-keyword-operator
+                                                                 ^
+                                                                 source-code-grammar-asn1-whitespace
+                                                                  ^
+                                                                  source-code-grammar-asn1-punctuation
+
+--- Streams ---
+^^^^^^^^^^^^^^^
+source-code-grammar-asn1-comment-line
+Stream { CODEC:Supported } ::= SEQUENCE {
+^^^^^^
+source-code-grammar-asn1-identifier-type
+      ^
+      source-code-grammar-asn1-whitespace
+       ^
+       source-code-grammar-asn1-punctuation
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^^^
+         source-code-grammar-asn1-identifier-type
+              ^
+              source-code-grammar-asn1-punctuation-separator
+               ^^^^^^^^^
+               source-code-grammar-asn1-identifier-type
+                        ^
+                        source-code-grammar-asn1-whitespace
+                         ^
+                         source-code-grammar-asn1-punctuation
+                          ^
+                          source-code-grammar-asn1-whitespace
+                           ^^^
+                           source-code-grammar-asn1-keyword-operator
+                              ^
+                              source-code-grammar-asn1-whitespace
+                               ^^^^^^^^
+                               source-code-grammar-asn1-identifier-type-built-in
+                                       ^
+                                       source-code-grammar-asn1-whitespace
+                                        ^
+                                        source-code-grammar-asn1-punctuation
+  codec CODEC.&id ({Supported}),
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^
+  source-code-grammar-asn1-identifier-property
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^^^
+        source-code-grammar-asn1-identifier-type
+             ^
+             source-code-grammar-asn1-punctuation-accessor
+              ^^^
+              source-code-grammar-asn1-identifier-property
+                 ^
+                 source-code-grammar-asn1-whitespace
+                  ^
+                  source-code-grammar-asn1-punctuation
+                   ^
+                   source-code-grammar-asn1-punctuation
+                    ^^^^^^^^^
+                    source-code-grammar-asn1-identifier-type
+                             ^
+                             source-code-grammar-asn1-punctuation
+                              ^
+                              source-code-grammar-asn1-punctuation
+                               ^
+                               source-code-grammar-asn1-punctuation-separator
+  params CODEC.&Params ({Supported}{@codec}) OPTIONAL
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^
+  source-code-grammar-asn1-identifier-property
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^^^
+         source-code-grammar-asn1-identifier-type
+              ^
+              source-code-grammar-asn1-punctuation-accessor
+               ^^^^^^^
+               source-code-grammar-asn1-identifier-property
+                      ^
+                      source-code-grammar-asn1-whitespace
+                       ^
+                       source-code-grammar-asn1-punctuation
+                        ^
+                        source-code-grammar-asn1-punctuation
+                         ^^^^^^^^^
+                         source-code-grammar-asn1-identifier-type
+                                  ^
+                                  source-code-grammar-asn1-punctuation
+                                   ^
+                                   source-code-grammar-asn1-punctuation
+                                    ^
+                                    source-code-grammar-asn1-keyword-operator
+                                     ^^^^^
+                                     source-code-grammar-asn1-identifier-special-constant
+                                          ^
+                                          source-code-grammar-asn1-punctuation
+                                           ^
+                                           source-code-grammar-asn1-punctuation
+                                            ^
+                                            source-code-grammar-asn1-whitespace
+                                             ^^^^^^^^
+                                             source-code-grammar-asn1-keyword-modifier-OPTIONAL
+}
+^
+source-code-grammar-asn1-punctuation
+
+Recording ::= SEQUENCE {
+^^^^^^^^^
+source-code-grammar-asn1-identifier-type
+         ^
+         source-code-grammar-asn1-whitespace
+          ^^^
+          source-code-grammar-asn1-keyword-operator
+             ^
+             source-code-grammar-asn1-whitespace
+              ^^^^^^^^
+              source-code-grammar-asn1-identifier-type-built-in
+                      ^
+                      source-code-grammar-asn1-whitespace
+                       ^
+                       source-code-grammar-asn1-punctuation
+  audio Stream { {Codecs} },
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^
+  source-code-grammar-asn1-identifier-property
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^^^^
+        source-code-grammar-asn1-identifier-type
+              ^
+              source-code-grammar-asn1-whitespace
+               ^
+               source-code-grammar-asn1-punctuation
+                ^
+                source-code-grammar-asn1-whitespace
+                 ^
+                 source-code-grammar-asn1-punctuation
+                  ^^^^^^
+                  source-code-grammar-asn1-identifier-type
+                        ^
+                        source-code-grammar-asn1-punctuation
+                         ^
+                         source-code-grammar-asn1-whitespace
+                          ^
+                          source-code-grammar-asn1-punctuation
+                           ^
+                           source-code-grammar-asn1-punctuation-separator
+  captions Tracks { 1, maxTracks, {Languages} },
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^^^
+  source-code-grammar-asn1-identifier-property
+          ^
+          source-code-grammar-asn1-whitespace
+           ^^^^^^
+           source-code-grammar-asn1-identifier-type
+                 ^
+                 source-code-grammar-asn1-whitespace
+                  ^
+                  source-code-grammar-asn1-punctuation
+                   ^
+                   source-code-grammar-asn1-whitespace
+                    ^
+                    source-code-grammar-asn1-literal-number-integer
+                     ^
+                     source-code-grammar-asn1-punctuation-separator
+                      ^
+                      source-code-grammar-asn1-whitespace
+                       ^^^^^^^^^
+                       source-code-grammar-asn1-identifier-special-constant
+                                ^
+                                source-code-grammar-asn1-punctuation-separator
+                                 ^
+                                 source-code-grammar-asn1-whitespace
+                                  ^
+                                  source-code-grammar-asn1-punctuation
+                                   ^^^^^^^^^
+                                   source-code-grammar-asn1-identifier-type
+                                            ^
+                                            source-code-grammar-asn1-punctuation
+                                             ^
+                                             source-code-grammar-asn1-whitespace
+                                              ^
+                                              source-code-grammar-asn1-punctuation
+                                               ^
+                                               source-code-grammar-asn1-punctuation-separator
+  metadata INSTANCE OF TYPE-IDENTIFIER
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^^^
+  source-code-grammar-asn1-identifier-property
+          ^
+          source-code-grammar-asn1-whitespace
+           ^^^^^^^^
+           source-code-grammar-asn1-keyword-INSTANCE
+                   ^
+                   source-code-grammar-asn1-whitespace
+                    ^^
+                    source-code-grammar-asn1-keyword-OF
+                      ^
+                      source-code-grammar-asn1-whitespace
+                       ^^^^^^^^^^^^^^^
+                       source-code-grammar-asn1-identifier-type-built-in
+}
+^
+source-code-grammar-asn1-punctuation
+
+LegacyCodec ::= SEQUENCE {
+^^^^^^^^^^^
+source-code-grammar-asn1-identifier-type
+           ^
+           source-code-grammar-asn1-whitespace
+            ^^^
+            source-code-grammar-asn1-keyword-operator
+               ^
+               source-code-grammar-asn1-whitespace
+                ^^^^^^^^
+                source-code-grammar-asn1-identifier-type-built-in
+                        ^
+                        source-code-grammar-asn1-whitespace
+                         ^
+                         source-code-grammar-asn1-punctuation
+  algorithm OBJECT IDENTIFIER,
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^^^^
+  source-code-grammar-asn1-identifier-property
+           ^
+           source-code-grammar-asn1-whitespace
+            ^^^^^^
+            source-code-grammar-asn1-identifier-type-built-in
+                  ^
+                  source-code-grammar-asn1-whitespace
+                   ^^^^^^^^^^
+                   source-code-grammar-asn1-identifier-type-built-in
+                             ^
+                             source-code-grammar-asn1-punctuation-separator
+  parameters ANY DEFINED BY algorithm OPTIONAL
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^^^^^
+  source-code-grammar-asn1-identifier-property
+            ^
+            source-code-grammar-asn1-whitespace
+             ^^^
+             source-code-grammar-asn1-identifier-type-built-in
+                ^
+                source-code-grammar-asn1-whitespace
+                 ^^^^^^^
+                 source-code-grammar-asn1-keyword-DEFINED
+                        ^
+                        source-code-grammar-asn1-whitespace
+                         ^^
+                         source-code-grammar-asn1-keyword-BY
+                           ^
+                           source-code-grammar-asn1-whitespace
+                            ^^^^^^^^^
+                            source-code-grammar-asn1-identifier-special-constant
+                                     ^
+                                     source-code-grammar-asn1-whitespace
+                                      ^^^^^^^^
+                                      source-code-grammar-asn1-keyword-modifier-OPTIONAL
+}
+^
+source-code-grammar-asn1-punctuation

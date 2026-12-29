@@ -3,6 +3,7 @@ import 'package:meta/meta.dart';
 import 'language.dart';
 import 'language/abnf.dart';
 import 'language/aidl.dart';
+import 'language/asn1.dart';
 import 'language/bash.dart';
 import 'language/bnf.dart';
 import 'language/c.dart';
@@ -62,6 +63,7 @@ abstract final class BuiltInLanguages {
   static final List<Language> all = [
     abnf,
     aidl,
+    asn1,
     bash,
     bnf,
     c,
@@ -126,6 +128,14 @@ abstract final class BuiltInLanguages {
     name: 'aidl',
     grammar: const AidlGrammar(),
     baseTag: const Tag('aidl', parent: Tags.codeSource),
+  );
+
+  /// A tokenizing language implementation for ASN.1
+  /// (Abstract Syntax Notation One).
+  static final Language asn1 = MatcherLanguage(
+    name: 'asn1',
+    grammar: const Asn1Grammar(),
+    baseTag: const Tag('asn1', parent: Tags.grammarSource),
   );
 
   /// A tokenizing language implementation for Bash and compatible Unix shells,

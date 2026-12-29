@@ -1,0 +1,22 @@
+Sensor-Readings DEFINITIONS AUTOMATIC TAGS ::= BEGIN
+EXPORTS Reading, Reports, id-readings;
+IMPORTS SensorId, id-sensors FROM Inventory;
+
+id-readings OBJECT IDENTIFIER ::= { id-sensors 4 }
+Status ::= ENUMERATED { idle, sampling, ..., offline(7) }
+Priority ::= INTEGER { low(0), normal(1), high(2) }
+Flags ::= BIT STRING { calibrated(0), estimated(1) }
+
+Reading ::= [APPLICATION 3] IMPLICIT SEQUENCE {
+  sensor-id SensorId,
+  time GeneralizedTime,
+  status Status DEFAULT idle,
+  flags Flags OPTIONAL,
+  result CHOICE { sample REAL, error UTF8String, missing NULL },
+  ...,
+  [[2: priority Priority DEFAULT normal, verified BOOLEAN DEFAULT FALSE]]
+}
+
+Reports ::= SET SIZE (1..100) OF Reading
+Origin ::= Inventory.Location
+END

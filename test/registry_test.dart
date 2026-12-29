@@ -28,6 +28,14 @@ void main() {
         expect(BuiltInLanguages.all, contains(BuiltInLanguages.aidl));
       });
 
+      test('includes ASN.1 and its alias', () {
+        for (final name in ['asn1', 'asn', 'ASN1', ' Asn ']) {
+          expect(registry[name], same(BuiltInLanguages.asn1));
+        }
+        expect(BuiltInLanguages.asn1.name, 'asn1');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.asn1));
+      });
+
       test('includes bash language and fallbacks', () {
         for (final name in [
           'bash',

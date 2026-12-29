@@ -1,0 +1,36 @@
+version INTEGER ::= -3
+ratio REAL ::= -1.25E-3
+scale REAL ::= 2e+6
+limit REAL ::= PLUS-INFINITY
+enabled BOOLEAN ::= TRUE
+defaultStatus Status ::= sampling
+threshold INTEGER (0..100) ::= 75
+location Inventory.Location ::= { status idle, floor 3 }
+reading-id RELATIVE-OID ::= { 7 4 1 }
+sensor-id RELATIVE-OID ::= { reading-id 2 }
+noValue NULL ::= NULL
+NoData ::= NULL
+absent NoData ::= NULL
+unavailable Result ::= missing : NULL
+opening Projection ::= caption : "Watch the eastern horizon"
+testEnvelope Envelope ::= { label "TEST", data 'CA FE'H }
+
+path UTF8String ::= "C:\Data\Sensor ""A"" -- primary"
+note UTF8String ::= "Declare a count first:
+  count INTEGER ::= 5 /* still text */
+END"
+mask BIT STRING ::= '0101 1100'B
+packet OCTET STRING ::= '30 05
+  04 03 DE AD BE'H
+empty OCTET STRING ::= ''H
+
+/* Temporarily disabled.
+   /* The default flags. */
+   flags Flags ::= { calibrated, estimated }
+*/
+Count ::= INTEGER-- units -- (0..10)
+
+  ---- Calibration ----
+-- Offsets in degrees ---
+Offset ::= INTEGER---- (-12..12)
+trim Offset ::= -- degrees ---5

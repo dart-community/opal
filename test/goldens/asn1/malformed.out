@@ -1,0 +1,152 @@
+Draft ::= SEQUENCE {
+^^^^^
+source-code-grammar-asn1-identifier-type
+     ^
+     source-code-grammar-asn1-whitespace
+      ^^^
+      source-code-grammar-asn1-keyword-operator
+         ^
+         source-code-grammar-asn1-whitespace
+          ^^^^^^^^
+          source-code-grammar-asn1-identifier-type-built-in
+                  ^
+                  source-code-grammar-asn1-whitespace
+                   ^
+                   source-code-grammar-asn1-punctuation
+  title UTF8String,
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^
+  source-code-grammar-asn1-identifier-property
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^^^^^^^^
+        source-code-grammar-asn1-identifier-type-built-in
+                  ^
+                  source-code-grammar-asn1-punctuation-separator
+  payload [1 OCTET STRING OPTIONAL
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^^
+  source-code-grammar-asn1-identifier-property
+         ^
+         source-code-grammar-asn1-whitespace
+          ^
+          source-code-grammar-asn1-punctuation
+           ^
+           source-code-grammar-asn1-literal-number-integer
+            ^
+            source-code-grammar-asn1-whitespace
+             ^^^^^
+             source-code-grammar-asn1-identifier-type-built-in
+                  ^
+                  source-code-grammar-asn1-whitespace
+                   ^^^^^^
+                   source-code-grammar-asn1-identifier-type-built-in
+                         ^
+                         source-code-grammar-asn1-whitespace
+                          ^^^^^^^^
+                          source-code-grammar-asn1-keyword-modifier-OPTIONAL
+  -- Missing the closing brace.
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-grammar-asn1-comment-line
+revision INTEGER ::= 2
+^^^^^^^^
+source-code-grammar-asn1-identifier-property
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^^^^^
+         source-code-grammar-asn1-identifier-type-built-in
+                ^
+                source-code-grammar-asn1-whitespace
+                 ^^^
+                 source-code-grammar-asn1-keyword-operator
+                    ^
+                    source-code-grammar-asn1-whitespace
+                     ^
+                     source-code-grammar-asn1-literal-number-integer
+
+mask BIT STRING ::= '0110
+^^^^
+source-code-grammar-asn1-identifier-special-constant
+    ^
+    source-code-grammar-asn1-whitespace
+     ^^^
+     source-code-grammar-asn1-identifier-type-built-in
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^^^^
+         source-code-grammar-asn1-identifier-type-built-in
+               ^
+               source-code-grammar-asn1-whitespace
+                ^^^
+                source-code-grammar-asn1-keyword-operator
+                   ^
+                   source-code-grammar-asn1-whitespace
+                    ^
+                    source-code-grammar-asn1-literal-string-quoted-single-literal-string-quoted-single-begin
+                     ^^^^
+                     source-code-grammar-asn1-literal-string-quoted-single-literal-string-unquoted
+Next ::= INTEGER (-5..5)
+^^^^
+source-code-grammar-asn1-identifier-type
+    ^
+    source-code-grammar-asn1-whitespace
+     ^^^
+     source-code-grammar-asn1-keyword-operator
+        ^
+        source-code-grammar-asn1-whitespace
+         ^^^^^^^
+         source-code-grammar-asn1-identifier-type-built-in
+                ^
+                source-code-grammar-asn1-whitespace
+                 ^
+                 source-code-grammar-asn1-punctuation
+                  ^^
+                  source-code-grammar-asn1-literal-number-integer
+                    ^^
+                    source-code-grammar-asn1-keyword-operator
+                      ^
+                      source-code-grammar-asn1-literal-number-integer
+                       ^
+                       source-code-grammar-asn1-punctuation
+prefix OCTET STRING ::= 'AB CD
+^^^^^^
+source-code-grammar-asn1-identifier-special-constant
+      ^
+      source-code-grammar-asn1-whitespace
+       ^^^^^
+       source-code-grammar-asn1-identifier-type-built-in
+            ^
+            source-code-grammar-asn1-whitespace
+             ^^^^^^
+             source-code-grammar-asn1-identifier-type-built-in
+                   ^
+                   source-code-grammar-asn1-whitespace
+                    ^^^
+                    source-code-grammar-asn1-keyword-operator
+                       ^
+                       source-code-grammar-asn1-whitespace
+                        ^
+                        source-code-grammar-asn1-literal-string-quoted-single-literal-string-quoted-single-begin
+                         ^^^^^
+                         source-code-grammar-asn1-literal-string-quoted-single-literal-string-unquoted
+  valid BOOLEAN ::= FALSE
+^^
+source-code-grammar-asn1-whitespace
+  ^^^^^
+  source-code-grammar-asn1-identifier-special-constant
+       ^
+       source-code-grammar-asn1-whitespace
+        ^^^^^^^
+        source-code-grammar-asn1-identifier-type-built-in
+               ^
+               source-code-grammar-asn1-whitespace
+                ^^^
+                source-code-grammar-asn1-keyword-operator
+                   ^
+                   source-code-grammar-asn1-whitespace
+                    ^^^^^
+                    source-code-grammar-asn1-literal-boolean-false

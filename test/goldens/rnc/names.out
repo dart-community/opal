@@ -1,0 +1,435 @@
+default namespace book = inherit
+^^^^^^^
+source-code-grammar-rnc-keyword-declaration-default
+       ^
+       source-code-grammar-rnc-whitespace
+        ^^^^^^^^^
+        source-code-grammar-rnc-keyword-declaration-namespace
+                 ^
+                 source-code-grammar-rnc-whitespace
+                  ^^^^
+                  source-code-grammar-rnc-identifier-namespace
+                      ^
+                      source-code-grammar-rnc-whitespace
+                       ^
+                       source-code-grammar-rnc-keyword-operator
+                        ^
+                        source-code-grammar-rnc-whitespace
+                         ^^^^^^^
+                         source-code-grammar-rnc-keyword-inherit
+namespace ext = "https://example.org/extra"
+^^^^^^^^^
+source-code-grammar-rnc-keyword-declaration-namespace
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^
+          source-code-grammar-rnc-identifier-namespace
+             ^
+             source-code-grammar-rnc-whitespace
+              ^
+              source-code-grammar-rnc-keyword-operator
+               ^
+               source-code-grammar-rnc-whitespace
+                ^
+                source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+                 source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                                          ^
+                                          source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+namespace local = ""
+^^^^^^^^^
+source-code-grammar-rnc-keyword-declaration-namespace
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^^^
+          source-code-grammar-rnc-identifier-namespace
+               ^
+               source-code-grammar-rnc-whitespace
+                ^
+                source-code-grammar-rnc-keyword-operator
+                 ^
+                 source-code-grammar-rnc-whitespace
+                  ^
+                  source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                   ^
+                   source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+
+start = element book:entry {
+^^^^^
+source-code-grammar-rnc-keyword-declaration-start
+     ^
+     source-code-grammar-rnc-whitespace
+      ^
+      source-code-grammar-rnc-keyword-operator
+       ^
+       source-code-grammar-rnc-whitespace
+        ^^^^^^^
+        source-code-grammar-rnc-keyword-element
+               ^
+               source-code-grammar-rnc-whitespace
+                ^^^^
+                source-code-grammar-rnc-identifier-namespace
+                    ^
+                    source-code-grammar-rnc-punctuation-separator
+                     ^^^^^
+                     source-code-grammar-rnc-tag-name
+                          ^
+                          source-code-grammar-rnc-whitespace
+                           ^
+                           source-code-grammar-rnc-punctuation
+  attribute xml:lang { xsd:language }?,
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^^^
+  source-code-grammar-rnc-keyword-attribute
+           ^
+           source-code-grammar-rnc-whitespace
+            ^^^
+            source-code-grammar-rnc-identifier-namespace
+               ^
+               source-code-grammar-rnc-punctuation-separator
+                ^^^^
+                source-code-grammar-rnc-identifier-property
+                    ^
+                    source-code-grammar-rnc-whitespace
+                     ^
+                     source-code-grammar-rnc-punctuation
+                      ^
+                      source-code-grammar-rnc-whitespace
+                       ^^^
+                       source-code-grammar-rnc-identifier-namespace
+                          ^
+                          source-code-grammar-rnc-punctuation-separator
+                           ^^^^^^^^
+                           source-code-grammar-rnc-identifier-type
+                                   ^
+                                   source-code-grammar-rnc-whitespace
+                                    ^
+                                    source-code-grammar-rnc-punctuation
+                                     ^
+                                     source-code-grammar-rnc-keyword-operator
+                                      ^
+                                      source-code-grammar-rnc-keyword-operator
+  attribute (id | ext:key) { token },
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^^^
+  source-code-grammar-rnc-keyword-attribute
+           ^
+           source-code-grammar-rnc-whitespace
+            ^
+            source-code-grammar-rnc-punctuation
+             ^^
+             source-code-grammar-rnc-identifier-property
+               ^
+               source-code-grammar-rnc-whitespace
+                ^
+                source-code-grammar-rnc-keyword-operator
+                 ^
+                 source-code-grammar-rnc-whitespace
+                  ^^^
+                  source-code-grammar-rnc-identifier-namespace
+                     ^
+                     source-code-grammar-rnc-punctuation-separator
+                      ^^^
+                      source-code-grammar-rnc-identifier-property
+                         ^
+                         source-code-grammar-rnc-punctuation
+                          ^
+                          source-code-grammar-rnc-whitespace
+                           ^
+                           source-code-grammar-rnc-punctuation
+                            ^
+                            source-code-grammar-rnc-whitespace
+                             ^^^^^
+                             source-code-grammar-rnc-identifier-type-built-in
+                                  ^
+                                  source-code-grammar-rnc-whitespace
+                                   ^
+                                   source-code-grammar-rnc-punctuation
+                                    ^
+                                    source-code-grammar-rnc-keyword-operator
+  attribute * - (local:* | xml:* | ext:*) { text }*,
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^^^
+  source-code-grammar-rnc-keyword-attribute
+           ^
+           source-code-grammar-rnc-whitespace
+            ^
+            source-code-grammar-rnc-keyword-operator
+             ^
+             source-code-grammar-rnc-whitespace
+              ^
+              source-code-grammar-rnc-keyword-operator
+               ^
+               source-code-grammar-rnc-whitespace
+                ^
+                source-code-grammar-rnc-punctuation
+                 ^^^^^
+                 source-code-grammar-rnc-identifier-namespace
+                      ^
+                      source-code-grammar-rnc-punctuation-separator
+                       ^
+                       source-code-grammar-rnc-keyword-operator
+                        ^
+                        source-code-grammar-rnc-whitespace
+                         ^
+                         source-code-grammar-rnc-keyword-operator
+                          ^
+                          source-code-grammar-rnc-whitespace
+                           ^^^
+                           source-code-grammar-rnc-identifier-namespace
+                              ^
+                              source-code-grammar-rnc-punctuation-separator
+                               ^
+                               source-code-grammar-rnc-keyword-operator
+                                ^
+                                source-code-grammar-rnc-whitespace
+                                 ^
+                                 source-code-grammar-rnc-keyword-operator
+                                  ^
+                                  source-code-grammar-rnc-whitespace
+                                   ^^^
+                                   source-code-grammar-rnc-identifier-namespace
+                                      ^
+                                      source-code-grammar-rnc-punctuation-separator
+                                       ^
+                                       source-code-grammar-rnc-keyword-operator
+                                        ^
+                                        source-code-grammar-rnc-punctuation
+                                         ^
+                                         source-code-grammar-rnc-whitespace
+                                          ^
+                                          source-code-grammar-rnc-punctuation
+                                           ^
+                                           source-code-grammar-rnc-whitespace
+                                            ^^^^
+                                            source-code-grammar-rnc-keyword-text
+                                                ^
+                                                source-code-grammar-rnc-whitespace
+                                                 ^
+                                                 source-code-grammar-rnc-punctuation
+                                                  ^
+                                                  source-code-grammar-rnc-keyword-operator
+                                                   ^
+                                                   source-code-grammar-rnc-keyword-operator
+  element (title | ext:título) { text },
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^
+  source-code-grammar-rnc-keyword-element
+         ^
+         source-code-grammar-rnc-whitespace
+          ^
+          source-code-grammar-rnc-punctuation
+           ^^^^^
+           source-code-grammar-rnc-tag-name
+                ^
+                source-code-grammar-rnc-whitespace
+                 ^
+                 source-code-grammar-rnc-keyword-operator
+                  ^
+                  source-code-grammar-rnc-whitespace
+                   ^^^
+                   source-code-grammar-rnc-identifier-namespace
+                      ^
+                      source-code-grammar-rnc-punctuation-separator
+                       ^^^^^^
+                       source-code-grammar-rnc-tag-name
+                             ^
+                             source-code-grammar-rnc-punctuation
+                              ^
+                              source-code-grammar-rnc-whitespace
+                               ^
+                               source-code-grammar-rnc-punctuation
+                                ^
+                                source-code-grammar-rnc-whitespace
+                                 ^^^^
+                                 source-code-grammar-rnc-keyword-text
+                                     ^
+                                     source-code-grammar-rnc-whitespace
+                                      ^
+                                      source-code-grammar-rnc-punctuation
+                                       ^
+                                       source-code-grammar-rnc-keyword-operator
+  element-name?,
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^^^^^^
+  source-code-grammar-rnc-identifier-variable
+              ^
+              source-code-grammar-rnc-keyword-operator
+               ^
+               source-code-grammar-rnc-keyword-operator
+  \inherit?,
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^^
+  source-code-grammar-rnc-identifier-variable
+          ^
+          source-code-grammar-rnc-keyword-operator
+           ^
+           source-code-grammar-rnc-keyword-operator
+  element ext:* - (ext:key | ext:título) { empty }*
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^
+  source-code-grammar-rnc-keyword-element
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^
+          source-code-grammar-rnc-identifier-namespace
+             ^
+             source-code-grammar-rnc-punctuation-separator
+              ^
+              source-code-grammar-rnc-keyword-operator
+               ^
+               source-code-grammar-rnc-whitespace
+                ^
+                source-code-grammar-rnc-keyword-operator
+                 ^
+                 source-code-grammar-rnc-whitespace
+                  ^
+                  source-code-grammar-rnc-punctuation
+                   ^^^
+                   source-code-grammar-rnc-identifier-namespace
+                      ^
+                      source-code-grammar-rnc-punctuation-separator
+                       ^^^
+                       source-code-grammar-rnc-tag-name
+                          ^
+                          source-code-grammar-rnc-whitespace
+                           ^
+                           source-code-grammar-rnc-keyword-operator
+                            ^
+                            source-code-grammar-rnc-whitespace
+                             ^^^
+                             source-code-grammar-rnc-identifier-namespace
+                                ^
+                                source-code-grammar-rnc-punctuation-separator
+                                 ^^^^^^
+                                 source-code-grammar-rnc-tag-name
+                                       ^
+                                       source-code-grammar-rnc-punctuation
+                                        ^
+                                        source-code-grammar-rnc-whitespace
+                                         ^
+                                         source-code-grammar-rnc-punctuation
+                                          ^
+                                          source-code-grammar-rnc-whitespace
+                                           ^^^^^
+                                           source-code-grammar-rnc-keyword-empty
+                                                ^
+                                                source-code-grammar-rnc-whitespace
+                                                 ^
+                                                 source-code-grammar-rnc-punctuation
+                                                  ^
+                                                  source-code-grammar-rnc-keyword-operator
+}
+^
+source-code-grammar-rnc-punctuation
+
+element-name = element text { text }
+^^^^^^^^^^^^
+source-code-grammar-rnc-identifier-function
+            ^
+            source-code-grammar-rnc-whitespace
+             ^
+             source-code-grammar-rnc-keyword-operator
+              ^
+              source-code-grammar-rnc-whitespace
+               ^^^^^^^
+               source-code-grammar-rnc-keyword-element
+                      ^
+                      source-code-grammar-rnc-whitespace
+                       ^^^^
+                       source-code-grammar-rnc-tag-name
+                           ^
+                           source-code-grammar-rnc-whitespace
+                            ^
+                            source-code-grammar-rnc-punctuation
+                             ^
+                             source-code-grammar-rnc-whitespace
+                              ^^^^
+                              source-code-grammar-rnc-keyword-text
+                                  ^
+                                  source-code-grammar-rnc-whitespace
+                                   ^
+                                   source-code-grammar-rnc-punctuation
+\inherit = element book:options { attribute default { \list } }
+^^^^^^^^
+source-code-grammar-rnc-identifier-function
+        ^
+        source-code-grammar-rnc-whitespace
+         ^
+         source-code-grammar-rnc-keyword-operator
+          ^
+          source-code-grammar-rnc-whitespace
+           ^^^^^^^
+           source-code-grammar-rnc-keyword-element
+                  ^
+                  source-code-grammar-rnc-whitespace
+                   ^^^^
+                   source-code-grammar-rnc-identifier-namespace
+                       ^
+                       source-code-grammar-rnc-punctuation-separator
+                        ^^^^^^^
+                        source-code-grammar-rnc-tag-name
+                               ^
+                               source-code-grammar-rnc-whitespace
+                                ^
+                                source-code-grammar-rnc-punctuation
+                                 ^
+                                 source-code-grammar-rnc-whitespace
+                                  ^^^^^^^^^
+                                  source-code-grammar-rnc-keyword-attribute
+                                           ^
+                                           source-code-grammar-rnc-whitespace
+                                            ^^^^^^^
+                                            source-code-grammar-rnc-identifier-property
+                                                   ^
+                                                   source-code-grammar-rnc-whitespace
+                                                    ^
+                                                    source-code-grammar-rnc-punctuation
+                                                     ^
+                                                     source-code-grammar-rnc-whitespace
+                                                      ^^^^^
+                                                      source-code-grammar-rnc-identifier-variable
+                                                           ^
+                                                           source-code-grammar-rnc-whitespace
+                                                            ^
+                                                            source-code-grammar-rnc-punctuation
+                                                             ^
+                                                             source-code-grammar-rnc-whitespace
+                                                              ^
+                                                              source-code-grammar-rnc-punctuation
+\list = list { xsd:integer+ }
+^^^^^
+source-code-grammar-rnc-identifier-function
+     ^
+     source-code-grammar-rnc-whitespace
+      ^
+      source-code-grammar-rnc-keyword-operator
+       ^
+       source-code-grammar-rnc-whitespace
+        ^^^^
+        source-code-grammar-rnc-keyword-list
+            ^
+            source-code-grammar-rnc-whitespace
+             ^
+             source-code-grammar-rnc-punctuation
+              ^
+              source-code-grammar-rnc-whitespace
+               ^^^
+               source-code-grammar-rnc-identifier-namespace
+                  ^
+                  source-code-grammar-rnc-punctuation-separator
+                   ^^^^^^^
+                   source-code-grammar-rnc-identifier-type
+                          ^
+                          source-code-grammar-rnc-keyword-operator
+                           ^
+                           source-code-grammar-rnc-whitespace
+                            ^
+                            source-code-grammar-rnc-punctuation

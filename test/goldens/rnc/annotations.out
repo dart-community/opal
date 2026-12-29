@@ -1,0 +1,375 @@
+namespace doc = "https://example.org/docs"
+^^^^^^^^^
+source-code-grammar-rnc-keyword-declaration-namespace
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^
+          source-code-grammar-rnc-identifier-namespace
+             ^
+             source-code-grammar-rnc-whitespace
+              ^
+              source-code-grammar-rnc-keyword-operator
+               ^
+               source-code-grammar-rnc-whitespace
+                ^
+                source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+                 source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                                         ^
+                                         source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+
+doc:section [ "Shipping" ]
+^^^
+source-code-grammar-rnc-identifier-namespace
+   ^
+   source-code-grammar-rnc-punctuation-separator
+    ^^^^^^^
+    source-code-grammar-rnc-metadata-annotation
+           ^
+           source-code-grammar-rnc-whitespace
+            ^
+            source-code-grammar-rnc-punctuation
+             ^
+             source-code-grammar-rnc-whitespace
+              ^
+              source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+               ^^^^^^^^
+               source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                       ^
+                       source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+                        ^
+                        source-code-grammar-rnc-whitespace
+                         ^
+                         source-code-grammar-rnc-punctuation
+## Print one label per parcel.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-grammar-rnc-comment-block-doc
+[ doc:href = "guide.html#labels"
+^
+source-code-grammar-rnc-punctuation
+ ^
+ source-code-grammar-rnc-whitespace
+  ^^^
+  source-code-grammar-rnc-identifier-namespace
+     ^
+     source-code-grammar-rnc-punctuation-separator
+      ^^^^
+      source-code-grammar-rnc-identifier-property
+          ^
+          source-code-grammar-rnc-whitespace
+           ^
+           source-code-grammar-rnc-keyword-operator
+            ^
+            source-code-grammar-rnc-whitespace
+             ^
+             source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+              ^^^^^^^^^^^^^^^^^
+              source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                               ^
+                               source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+  doc:note [ xml:lang = "en"
+^^
+source-code-grammar-rnc-whitespace
+  ^^^
+  source-code-grammar-rnc-identifier-namespace
+     ^
+     source-code-grammar-rnc-punctuation-separator
+      ^^^^
+      source-code-grammar-rnc-metadata-annotation
+          ^
+          source-code-grammar-rnc-whitespace
+           ^
+           source-code-grammar-rnc-punctuation
+            ^
+            source-code-grammar-rnc-whitespace
+             ^^^
+             source-code-grammar-rnc-identifier-namespace
+                ^
+                source-code-grammar-rnc-punctuation-separator
+                 ^^^^
+                 source-code-grammar-rnc-identifier-property
+                     ^
+                     source-code-grammar-rnc-whitespace
+                      ^
+                      source-code-grammar-rnc-keyword-operator
+                       ^
+                       source-code-grammar-rnc-whitespace
+                        ^
+                        source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                         ^^
+                         source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                           ^
+                           source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+    """Use the "ship to" address.
+^^^^
+source-code-grammar-rnc-whitespace
+    ^^^
+    source-code-grammar-rnc-literal-string-quoted-triple-literal-string-quoted-triple-begin
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+       source-code-grammar-rnc-literal-string-quoted-triple-literal-string-unquoted
+    Include the recipient's name."""
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-grammar-rnc-literal-string-quoted-triple-literal-string-unquoted
+                                 ^^^
+                                 source-code-grammar-rnc-literal-string-quoted-triple-literal-string-quoted-triple-end
+  ]
+^^
+source-code-grammar-rnc-whitespace
+  ^
+  source-code-grammar-rnc-punctuation
+  doc:example [ xml:lang = "fr" "Destinataire" ]
+^^
+source-code-grammar-rnc-whitespace
+  ^^^
+  source-code-grammar-rnc-identifier-namespace
+     ^
+     source-code-grammar-rnc-punctuation-separator
+      ^^^^^^^
+      source-code-grammar-rnc-metadata-annotation
+             ^
+             source-code-grammar-rnc-whitespace
+              ^
+              source-code-grammar-rnc-punctuation
+               ^
+               source-code-grammar-rnc-whitespace
+                ^^^
+                source-code-grammar-rnc-identifier-namespace
+                   ^
+                   source-code-grammar-rnc-punctuation-separator
+                    ^^^^
+                    source-code-grammar-rnc-identifier-property
+                        ^
+                        source-code-grammar-rnc-whitespace
+                         ^
+                         source-code-grammar-rnc-keyword-operator
+                          ^
+                          source-code-grammar-rnc-whitespace
+                           ^
+                           source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                            ^^
+                            source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                              ^
+                              source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+                               ^
+                               source-code-grammar-rnc-whitespace
+                                ^
+                                source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                                 ^^^^^^^^^^^^
+                                 source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                                             ^
+                                             source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+                                              ^
+                                              source-code-grammar-rnc-whitespace
+                                               ^
+                                               source-code-grammar-rnc-punctuation
+]
+^
+source-code-grammar-rnc-punctuation
+label = element label {
+^^^^^
+source-code-grammar-rnc-identifier-function
+     ^
+     source-code-grammar-rnc-whitespace
+      ^
+      source-code-grammar-rnc-keyword-operator
+       ^
+       source-code-grammar-rnc-whitespace
+        ^^^^^^^
+        source-code-grammar-rnc-keyword-element
+               ^
+               source-code-grammar-rnc-whitespace
+                ^^^^^
+                source-code-grammar-rnc-tag-name
+                     ^
+                     source-code-grammar-rnc-whitespace
+                      ^
+                      source-code-grammar-rnc-punctuation
+  element [ doc:format = "short" ] name { text },
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^
+  source-code-grammar-rnc-keyword-element
+         ^
+         source-code-grammar-rnc-whitespace
+          ^
+          source-code-grammar-rnc-punctuation
+           ^
+           source-code-grammar-rnc-whitespace
+            ^^^
+            source-code-grammar-rnc-identifier-namespace
+               ^
+               source-code-grammar-rnc-punctuation-separator
+                ^^^^^^
+                source-code-grammar-rnc-identifier-property
+                      ^
+                      source-code-grammar-rnc-whitespace
+                       ^
+                       source-code-grammar-rnc-keyword-operator
+                        ^
+                        source-code-grammar-rnc-whitespace
+                         ^
+                         source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                          ^^^^^
+                          source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                               ^
+                               source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+                                ^
+                                source-code-grammar-rnc-whitespace
+                                 ^
+                                 source-code-grammar-rnc-punctuation
+                                  ^
+                                  source-code-grammar-rnc-whitespace
+                                   ^^^^
+                                   source-code-grammar-rnc-tag-name
+                                       ^
+                                       source-code-grammar-rnc-whitespace
+                                        ^
+                                        source-code-grammar-rnc-punctuation
+                                         ^
+                                         source-code-grammar-rnc-whitespace
+                                          ^^^^
+                                          source-code-grammar-rnc-keyword-text
+                                              ^
+                                              source-code-grammar-rnc-whitespace
+                                               ^
+                                               source-code-grammar-rnc-punctuation
+                                                ^
+                                                source-code-grammar-rnc-keyword-operator
+  element code { token } >> doc:example [ 'US' ~ "-NY" ]
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^
+  source-code-grammar-rnc-keyword-element
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^^
+          source-code-grammar-rnc-tag-name
+              ^
+              source-code-grammar-rnc-whitespace
+               ^
+               source-code-grammar-rnc-punctuation
+                ^
+                source-code-grammar-rnc-whitespace
+                 ^^^^^
+                 source-code-grammar-rnc-identifier-type-built-in
+                      ^
+                      source-code-grammar-rnc-whitespace
+                       ^
+                       source-code-grammar-rnc-punctuation
+                        ^
+                        source-code-grammar-rnc-whitespace
+                         ^^
+                         source-code-grammar-rnc-keyword-operator
+                           ^
+                           source-code-grammar-rnc-whitespace
+                            ^^^
+                            source-code-grammar-rnc-identifier-namespace
+                               ^
+                               source-code-grammar-rnc-punctuation-separator
+                                ^^^^^^^
+                                source-code-grammar-rnc-metadata-annotation
+                                       ^
+                                       source-code-grammar-rnc-whitespace
+                                        ^
+                                        source-code-grammar-rnc-punctuation
+                                         ^
+                                         source-code-grammar-rnc-whitespace
+                                          ^
+                                          source-code-grammar-rnc-literal-string-quoted-single-literal-string-quoted-single-begin
+                                           ^^
+                                           source-code-grammar-rnc-literal-string-quoted-single-literal-string-unquoted
+                                             ^
+                                             source-code-grammar-rnc-literal-string-quoted-single-literal-string-quoted-single-end
+                                              ^
+                                              source-code-grammar-rnc-whitespace
+                                               ^
+                                               source-code-grammar-rnc-keyword-operator
+                                                ^
+                                                source-code-grammar-rnc-whitespace
+                                                 ^
+                                                 source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                                                  ^^^
+                                                  source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                                                     ^
+                                                     source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+                                                      ^
+                                                      source-code-grammar-rnc-whitespace
+                                                       ^
+                                                       source-code-grammar-rnc-punctuation
+}
+^
+source-code-grammar-rnc-punctuation
+
+[ doc:note [ '''Set the carrier's billing option.
+^
+source-code-grammar-rnc-punctuation
+ ^
+ source-code-grammar-rnc-whitespace
+  ^^^
+  source-code-grammar-rnc-identifier-namespace
+     ^
+     source-code-grammar-rnc-punctuation-separator
+      ^^^^
+      source-code-grammar-rnc-metadata-annotation
+          ^
+          source-code-grammar-rnc-whitespace
+           ^
+           source-code-grammar-rnc-punctuation
+            ^
+            source-code-grammar-rnc-whitespace
+             ^^^
+             source-code-grammar-rnc-literal-string-quoted-triple-literal-string-quoted-triple-begin
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                source-code-grammar-rnc-literal-string-quoted-triple-literal-string-unquoted
+mode = prepaid''' ] ]
+^^^^^^^^^^^^^^
+source-code-grammar-rnc-literal-string-quoted-triple-literal-string-unquoted
+              ^^^
+              source-code-grammar-rnc-literal-string-quoted-triple-literal-string-quoted-triple-end
+                 ^
+                 source-code-grammar-rnc-whitespace
+                  ^
+                  source-code-grammar-rnc-punctuation
+                   ^
+                   source-code-grammar-rnc-whitespace
+                    ^
+                    source-code-grammar-rnc-punctuation
+price = element co\x{FB}t { "10\xx{A0}\x{20AC}" }
+^^^^^
+source-code-grammar-rnc-identifier-function
+     ^
+     source-code-grammar-rnc-whitespace
+      ^
+      source-code-grammar-rnc-keyword-operator
+       ^
+       source-code-grammar-rnc-whitespace
+        ^^^^^^^
+        source-code-grammar-rnc-keyword-element
+               ^
+               source-code-grammar-rnc-whitespace
+                ^^
+                source-code-grammar-rnc-tag-name
+                  ^^^^^^
+                  source-code-grammar-rnc-literal-string-escape
+                        ^
+                        source-code-grammar-rnc-tag-name
+                         ^
+                         source-code-grammar-rnc-whitespace
+                          ^
+                          source-code-grammar-rnc-punctuation
+                           ^
+                           source-code-grammar-rnc-whitespace
+                            ^
+                            source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                             ^^
+                             source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                               ^^^^^^^
+                               source-code-grammar-rnc-literal-string-quoted-double-literal-string-escape
+                                      ^^^^^^^^
+                                      source-code-grammar-rnc-literal-string-quoted-double-literal-string-escape
+                                              ^
+                                              source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+                                               ^
+                                               source-code-grammar-rnc-whitespace
+                                                ^
+                                                source-code-grammar-rnc-punctuation

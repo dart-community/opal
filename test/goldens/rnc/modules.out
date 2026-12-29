@@ -1,0 +1,260 @@
+namespace token = "https://example.org/cards"
+^^^^^^^^^
+source-code-grammar-rnc-keyword-declaration-namespace
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^^^
+          source-code-grammar-rnc-identifier-namespace
+               ^
+               source-code-grammar-rnc-whitespace
+                ^
+                source-code-grammar-rnc-keyword-operator
+                 ^
+                 source-code-grammar-rnc-whitespace
+                  ^
+                  source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+                   source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                                            ^
+                                            source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+
+include "contacts.rnc" inherit = token {
+^^^^^^^
+source-code-grammar-rnc-keyword-declaration-include
+       ^
+       source-code-grammar-rnc-whitespace
+        ^
+        source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+         ^^^^^^^^^^^^
+         source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                     ^
+                     source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+                      ^
+                      source-code-grammar-rnc-whitespace
+                       ^^^^^^^
+                       source-code-grammar-rnc-keyword-inherit
+                              ^
+                              source-code-grammar-rnc-whitespace
+                               ^
+                               source-code-grammar-rnc-keyword-operator
+                                ^
+                                source-code-grammar-rnc-whitespace
+                                 ^^^^^
+                                 source-code-grammar-rnc-identifier-namespace
+                                      ^
+                                      source-code-grammar-rnc-whitespace
+                                       ^
+                                       source-code-grammar-rnc-punctuation
+  phone = notAllowed
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^
+  source-code-grammar-rnc-identifier-function
+       ^
+       source-code-grammar-rnc-whitespace
+        ^
+        source-code-grammar-rnc-keyword-operator
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^^^^^^^^
+          source-code-grammar-rnc-keyword-notAllowed
+}
+^
+source-code-grammar-rnc-punctuation
+
+div {
+^^^
+source-code-grammar-rnc-keyword-declaration-div
+   ^
+   source-code-grammar-rnc-whitespace
+    ^
+    source-code-grammar-rnc-punctuation
+  card |= element token:company { details }
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^
+  source-code-grammar-rnc-identifier-function
+      ^
+      source-code-grammar-rnc-whitespace
+       ^^
+       source-code-grammar-rnc-keyword-operator
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^^^^^
+          source-code-grammar-rnc-keyword-element
+                 ^
+                 source-code-grammar-rnc-whitespace
+                  ^^^^^
+                  source-code-grammar-rnc-identifier-namespace
+                       ^
+                       source-code-grammar-rnc-punctuation-separator
+                        ^^^^^^^
+                        source-code-grammar-rnc-tag-name
+                               ^
+                               source-code-grammar-rnc-whitespace
+                                ^
+                                source-code-grammar-rnc-punctuation
+                                 ^
+                                 source-code-grammar-rnc-whitespace
+                                  ^^^^^^^
+                                  source-code-grammar-rnc-identifier-variable
+                                         ^
+                                         source-code-grammar-rnc-whitespace
+                                          ^
+                                          source-code-grammar-rnc-punctuation
+  details &= attribute active { xsd:boolean }
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^
+  source-code-grammar-rnc-identifier-function
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^
+          source-code-grammar-rnc-keyword-operator
+            ^
+            source-code-grammar-rnc-whitespace
+             ^^^^^^^^^
+             source-code-grammar-rnc-keyword-attribute
+                      ^
+                      source-code-grammar-rnc-whitespace
+                       ^^^^^^
+                       source-code-grammar-rnc-identifier-property
+                             ^
+                             source-code-grammar-rnc-whitespace
+                              ^
+                              source-code-grammar-rnc-punctuation
+                               ^
+                               source-code-grammar-rnc-whitespace
+                                ^^^
+                                source-code-grammar-rnc-identifier-namespace
+                                   ^
+                                   source-code-grammar-rnc-punctuation-separator
+                                    ^^^^^^^
+                                    source-code-grammar-rnc-identifier-type
+                                           ^
+                                           source-code-grammar-rnc-whitespace
+                                            ^
+                                            source-code-grammar-rnc-punctuation
+}
+^
+source-code-grammar-rnc-punctuation
+
+address = external "address.rnc" inherit = token
+^^^^^^^
+source-code-grammar-rnc-identifier-function
+       ^
+       source-code-grammar-rnc-whitespace
+        ^
+        source-code-grammar-rnc-keyword-operator
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^^^^^^
+          source-code-grammar-rnc-keyword-external
+                  ^
+                  source-code-grammar-rnc-whitespace
+                   ^
+                   source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^^^^^^^
+                    source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                               ^
+                               source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+                                ^
+                                source-code-grammar-rnc-whitespace
+                                 ^^^^^^^
+                                 source-code-grammar-rnc-keyword-inherit
+                                        ^
+                                        source-code-grammar-rnc-whitespace
+                                         ^
+                                         source-code-grammar-rnc-keyword-operator
+                                          ^
+                                          source-code-grammar-rnc-whitespace
+                                           ^^^^^
+                                           source-code-grammar-rnc-identifier-namespace
+office = grammar {
+^^^^^^
+source-code-grammar-rnc-identifier-function
+      ^
+      source-code-grammar-rnc-whitespace
+       ^
+       source-code-grammar-rnc-keyword-operator
+        ^
+        source-code-grammar-rnc-whitespace
+         ^^^^^^^
+         source-code-grammar-rnc-keyword-declaration-grammar
+                ^
+                source-code-grammar-rnc-whitespace
+                 ^
+                 source-code-grammar-rnc-punctuation
+  start = element office { location, parent address? }
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^
+  source-code-grammar-rnc-keyword-declaration-start
+       ^
+       source-code-grammar-rnc-whitespace
+        ^
+        source-code-grammar-rnc-keyword-operator
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^^^^^
+          source-code-grammar-rnc-keyword-element
+                 ^
+                 source-code-grammar-rnc-whitespace
+                  ^^^^^^
+                  source-code-grammar-rnc-tag-name
+                        ^
+                        source-code-grammar-rnc-whitespace
+                         ^
+                         source-code-grammar-rnc-punctuation
+                          ^
+                          source-code-grammar-rnc-whitespace
+                           ^^^^^^^^
+                           source-code-grammar-rnc-identifier-variable
+                                   ^
+                                   source-code-grammar-rnc-keyword-operator
+                                    ^
+                                    source-code-grammar-rnc-whitespace
+                                     ^^^^^^
+                                     source-code-grammar-rnc-keyword-parent
+                                           ^
+                                           source-code-grammar-rnc-whitespace
+                                            ^^^^^^^
+                                            source-code-grammar-rnc-identifier-variable
+                                                   ^
+                                                   source-code-grammar-rnc-keyword-operator
+                                                    ^
+                                                    source-code-grammar-rnc-whitespace
+                                                     ^
+                                                     source-code-grammar-rnc-punctuation
+  location = element room { text }
+^^
+source-code-grammar-rnc-whitespace
+  ^^^^^^^^
+  source-code-grammar-rnc-identifier-function
+          ^
+          source-code-grammar-rnc-whitespace
+           ^
+           source-code-grammar-rnc-keyword-operator
+            ^
+            source-code-grammar-rnc-whitespace
+             ^^^^^^^
+             source-code-grammar-rnc-keyword-element
+                    ^
+                    source-code-grammar-rnc-whitespace
+                     ^^^^
+                     source-code-grammar-rnc-tag-name
+                         ^
+                         source-code-grammar-rnc-whitespace
+                          ^
+                          source-code-grammar-rnc-punctuation
+                           ^
+                           source-code-grammar-rnc-whitespace
+                            ^^^^
+                            source-code-grammar-rnc-keyword-text
+                                ^
+                                source-code-grammar-rnc-whitespace
+                                 ^
+                                 source-code-grammar-rnc-punctuation
+}
+^
+source-code-grammar-rnc-punctuation

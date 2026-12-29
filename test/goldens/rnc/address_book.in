@@ -1,0 +1,18 @@
+default namespace = "https://example.org/contacts"
+
+## A directory can hold personal and work contacts.
+start = element addressBook { card* }
+
+card = element card {
+  attribute id { xsd:ID },
+  attribute updated { xsd:date }?,
+  (full-name | (given-name, family-name)),
+  (email+ & phone*),
+  element note { mixed { element link { xsd:anyURI }* } }?
+}
+
+full-name = element name { text }
+given-name = element givenName { text }
+family-name = element familyName { text }
+email = element email { token }
+phone = element phone { string } # Keep the original spacing.

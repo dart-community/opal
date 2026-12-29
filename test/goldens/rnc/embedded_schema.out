@@ -1,0 +1,86 @@
+namespace doc = "https://example.org/docs"
+^^^^^^^^^
+source-code-grammar-rnc-keyword-declaration-namespace
+         ^
+         source-code-grammar-rnc-whitespace
+          ^^^
+          source-code-grammar-rnc-identifier-namespace
+             ^
+             source-code-grammar-rnc-whitespace
+              ^
+              source-code-grammar-rnc-keyword-operator
+               ^
+               source-code-grammar-rnc-whitespace
+                ^
+                source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-begin
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+                 source-code-grammar-rnc-literal-string-quoted-double-literal-string-unquoted
+                                         ^
+                                         source-code-grammar-rnc-literal-string-quoted-double-literal-string-quoted-double-end
+
+[ doc:example [ """
+^
+source-code-grammar-rnc-punctuation
+ ^
+ source-code-grammar-rnc-whitespace
+  ^^^
+  source-code-grammar-rnc-identifier-namespace
+     ^
+     source-code-grammar-rnc-punctuation-separator
+      ^^^^^^^
+      source-code-grammar-rnc-metadata-annotation
+             ^
+             source-code-grammar-rnc-whitespace
+              ^
+              source-code-grammar-rnc-punctuation
+               ^
+               source-code-grammar-rnc-whitespace
+                ^^^
+                source-code-grammar-rnc-literal-string-quoted-triple-literal-string-quoted-triple-begin
+start = element book { isbn, title }
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-grammar-rnc-literal-string-quoted-triple-literal-string-unquoted
+isbn = attribute isbn { token }
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-grammar-rnc-literal-string-quoted-triple-literal-string-unquoted
+title = element title { text }
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-grammar-rnc-literal-string-quoted-triple-literal-string-unquoted
+""" ] ]
+^^^
+source-code-grammar-rnc-literal-string-quoted-triple-literal-string-quoted-triple-end
+   ^
+   source-code-grammar-rnc-whitespace
+    ^
+    source-code-grammar-rnc-punctuation
+     ^
+     source-code-grammar-rnc-whitespace
+      ^
+      source-code-grammar-rnc-punctuation
+start = element schema { text }
+^^^^^
+source-code-grammar-rnc-keyword-declaration-start
+     ^
+     source-code-grammar-rnc-whitespace
+      ^
+      source-code-grammar-rnc-keyword-operator
+       ^
+       source-code-grammar-rnc-whitespace
+        ^^^^^^^
+        source-code-grammar-rnc-keyword-element
+               ^
+               source-code-grammar-rnc-whitespace
+                ^^^^^^
+                source-code-grammar-rnc-tag-name
+                      ^
+                      source-code-grammar-rnc-whitespace
+                       ^
+                       source-code-grammar-rnc-punctuation
+                        ^
+                        source-code-grammar-rnc-whitespace
+                         ^^^^
+                         source-code-grammar-rnc-keyword-text
+                             ^
+                             source-code-grammar-rnc-whitespace
+                              ^
+                              source-code-grammar-rnc-punctuation

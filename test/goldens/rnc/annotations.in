@@ -1,0 +1,19 @@
+namespace doc = "https://example.org/docs"
+
+doc:section [ "Shipping" ]
+## Print one label per parcel.
+[ doc:href = "guide.html#labels"
+  doc:note [ xml:lang = "en"
+    """Use the "ship to" address.
+    Include the recipient's name."""
+  ]
+  doc:example [ xml:lang = "fr" "Destinataire" ]
+]
+label = element label {
+  element [ doc:format = "short" ] name { text },
+  element code { token } >> doc:example [ 'US' ~ "-NY" ]
+}
+
+[ doc:note [ '''Set the carrier's billing option.
+mode = prepaid''' ] ]
+price = element co\x{FB}t { "10\xx{A0}\x{20AC}" }

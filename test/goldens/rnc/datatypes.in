@@ -1,0 +1,14 @@
+datatypes xs = "http://www.w3.org/2001/XMLSchema-datatypes"
+
+element order {
+  attribute number { xs:string { pattern = "PO-\d{6}" } },
+  element quantity {
+    xs:integer # Units per box.
+    {
+      minInclusive = "1"
+      maxInclusive = "99"
+    }
+  },
+  element status { "pending" | token 'shipped' },
+  element discount { xs:decimal - xs:decimal "0" }?
+}

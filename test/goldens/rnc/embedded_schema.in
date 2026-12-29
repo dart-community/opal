@@ -1,0 +1,8 @@
+namespace doc = "https://example.org/docs"
+
+[ doc:example [ """
+start = element book { isbn, title }
+isbn = attribute isbn { token }
+title = element title { text }
+""" ] ]
+start = element schema { text }

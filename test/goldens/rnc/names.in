@@ -1,0 +1,17 @@
+default namespace book = inherit
+namespace ext = "https://example.org/extra"
+namespace local = ""
+
+start = element book:entry {
+  attribute xml:lang { xsd:language }?,
+  attribute (id | ext:key) { token },
+  attribute * - (local:* | xml:* | ext:*) { text }*,
+  element (title | ext:título) { text },
+  element-name?,
+  \inherit?,
+  element ext:* - (ext:key | ext:título) { empty }*
+}
+
+element-name = element text { text }
+\inherit = element book:options { attribute default { \list } }
+\list = list { xsd:integer+ }

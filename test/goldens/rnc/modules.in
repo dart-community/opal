@@ -1,0 +1,16 @@
+namespace token = "https://example.org/cards"
+
+include "contacts.rnc" inherit = token {
+  phone = notAllowed
+}
+
+div {
+  card |= element token:company { details }
+  details &= attribute active { xsd:boolean }
+}
+
+address = external "address.rnc" inherit = token
+office = grammar {
+  start = element office { location, parent address? }
+  location = element room { text }
+}

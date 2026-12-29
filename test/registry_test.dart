@@ -256,6 +256,19 @@ void main() {
         expect(BuiltInLanguages.all, contains(BuiltInLanguages.protobuf));
       });
 
+      test('includes RELAX NG Compact Syntax and fallback', () {
+        for (final name in [
+          'rnc',
+          'relaxng-compact',
+          'RNC',
+          ' RelaxNG-Compact ',
+        ]) {
+          expect(registry[name], same(BuiltInLanguages.rnc));
+        }
+        expect(BuiltInLanguages.rnc.name, 'rnc');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.rnc));
+      });
+
       test('includes textproto language and fallbacks', () {
         for (final name in [
           'textproto',
@@ -333,8 +346,17 @@ void main() {
         expect(BuiltInLanguages.all, contains(BuiltInLanguages.webIdl));
       });
 
-      test('includes xml language and fallback', () {
-        for (final name in ['xml', 'xhtml', 'XML', ' XHTML ']) {
+      test('includes xml language and fallbacks', () {
+        for (final name in [
+          'xml',
+          'xhtml',
+          'rng',
+          'xsd',
+          'XML',
+          ' XHTML ',
+          ' RNG ',
+          ' XSD ',
+        ]) {
           expect(registry[name], same(BuiltInLanguages.xml));
         }
         expect(BuiltInLanguages.xml.name, 'xml');

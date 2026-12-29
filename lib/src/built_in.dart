@@ -35,6 +35,7 @@ import 'language/objective_c.dart';
 import 'language/properties.dart';
 import 'language/protobuf.dart';
 import 'language/python.dart';
+import 'language/relax_ng.dart';
 import 'language/ruby.dart';
 import 'language/rust.dart';
 import 'language/sass.dart';
@@ -93,6 +94,7 @@ abstract final class BuiltInLanguages {
     properties,
     protobuf,
     python,
+    rnc,
     ruby,
     rust,
     sass,
@@ -349,6 +351,16 @@ abstract final class BuiltInLanguages {
     name: 'python',
     grammar: const PythonGrammar(),
     baseTag: const Tag('python', parent: Tags.codeSource),
+  );
+
+  /// A tokenizing language implementation for
+  /// RELAX NG schemas written in the compact syntax (`.rnc`).
+  ///
+  /// For schemas written in the XML syntax (`.rng`), use [xml].
+  static final Language rnc = MatcherLanguage(
+    name: 'rnc',
+    grammar: const RelaxNgGrammar(),
+    baseTag: const Tag('rnc', parent: Tags.grammarSource),
   );
 
   /// A tokenizing language implementation for the Ruby programming language.

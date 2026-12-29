@@ -1,0 +1,7 @@
+namespace log = "https://example.org/log
+start = element log:entry {
+  attribute level { 'warning
+  element message { text }
+}
+
+details = element summary, element note { text }

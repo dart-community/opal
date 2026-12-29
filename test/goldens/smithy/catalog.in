@@ -1,0 +1,20 @@
+$version: "2.1"
+namespace example.store
+
+string SKU
+string Region
+
+structure Product { Name: String }
+
+structure Catalog {
+    @documentation("""
+The storefront displays a
+list of available products. The
+operation GetCatalog returns it.
+""")
+    @required
+    products: [SKU]
+    featured: SKU
+    byRegion: {Region: [SKU]}
+    batches: [{SKU: Product}]
+}

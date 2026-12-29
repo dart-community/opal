@@ -1,0 +1,187 @@
+$version: "2.1"
+^^^^^^^^
+source-code-smithy-metadata-preprocessor-directive
+        ^
+        source-code-smithy-punctuation-separator
+         ^
+         source-code-smithy-whitespace
+          ^
+          source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^
+           source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+              ^
+              source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+namespace example.archive
+^^^^^^^^^
+source-code-smithy-keyword-declaration-namespace
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier
+                 ^
+                 source-code-smithy-punctuation-accessor
+                  ^^^^^^^
+                  source-code-smithy-identifier
+
+use example.encoding#hex
+^^^
+source-code-smithy-keyword-declaration-use
+   ^
+   source-code-smithy-whitespace
+    ^^^^^^^
+    source-code-smithy-identifier
+           ^
+           source-code-smithy-punctuation-accessor
+            ^^^^^^^^
+            source-code-smithy-identifier
+                    ^
+                    source-code-smithy-punctuation-accessor
+                     ^^^
+                     source-code-smithy-identifier-type
+
+@pattern(#re "^\d+\.bin$")
+^^^^^^^^
+source-code-smithy-metadata-annotation
+        ^
+        source-code-smithy-punctuation
+         ^^^
+         source-code-smithy-metadata
+            ^
+            source-code-smithy-whitespace
+             ^
+             source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+              ^
+              source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+               ^^
+               source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                 ^
+                 source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                  ^^
+                  source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                    ^^^^
+                    source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                        ^
+                        source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+                         ^
+                         source-code-smithy-punctuation
+string FileName
+^^^^^^
+source-code-smithy-keyword-declaration-string
+      ^
+      source-code-smithy-whitespace
+       ^^^^^^^^
+       source-code-smithy-identifier-type
+
+@hex
+^^^^
+source-code-smithy-metadata-annotation
+structure Header {
+^^^^^^^^^
+source-code-smithy-keyword-declaration-structure
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^
+          source-code-smithy-identifier-type
+                ^
+                source-code-smithy-whitespace
+                 ^
+                 source-code-smithy-punctuation
+    magic: Blob = #b"\x89PNG\015\n"
+^^^^
+source-code-smithy-whitespace
+    ^^^^^
+    source-code-smithy-identifier-property
+         ^
+         source-code-smithy-punctuation-separator
+          ^
+          source-code-smithy-whitespace
+           ^^^^
+           source-code-smithy-identifier-type-built-in
+               ^
+               source-code-smithy-whitespace
+                ^
+                source-code-smithy-keyword-operator
+                 ^
+                 source-code-smithy-whitespace
+                  ^^
+                  source-code-smithy-metadata
+                    ^
+                    source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                     ^^^^
+                     source-code-smithy-literal-string-quoted-double-literal-string-escape
+                         ^^^
+                         source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                            ^^^^
+                            source-code-smithy-literal-string-quoted-double-literal-string-escape
+                                ^^
+                                source-code-smithy-literal-string-quoted-double-literal-string-escape
+                                  ^
+                                  source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+    created: Timestamp = #timestamp "2025-01-01T00:00:00Z"
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^
+    source-code-smithy-identifier-property
+           ^
+           source-code-smithy-punctuation-separator
+            ^
+            source-code-smithy-whitespace
+             ^^^^^^^^^
+             source-code-smithy-identifier-type-built-in
+                      ^
+                      source-code-smithy-whitespace
+                       ^
+                       source-code-smithy-keyword-operator
+                        ^
+                        source-code-smithy-whitespace
+                         ^^^^^^^^^^
+                         source-code-smithy-metadata
+                                   ^
+                                   source-code-smithy-whitespace
+                                    ^
+                                    source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                                     ^^^^^^^^^^^^^^^^^^^^
+                                     source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                                                         ^
+                                                         source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+    flags: Blob = #hex """
+^^^^
+source-code-smithy-whitespace
+    ^^^^^
+    source-code-smithy-identifier-property
+         ^
+         source-code-smithy-punctuation-separator
+          ^
+          source-code-smithy-whitespace
+           ^^^^
+           source-code-smithy-identifier-type-built-in
+               ^
+               source-code-smithy-whitespace
+                ^
+                source-code-smithy-keyword-operator
+                 ^
+                 source-code-smithy-whitespace
+                  ^^^^
+                  source-code-smithy-metadata
+                      ^
+                      source-code-smithy-whitespace
+                       ^^^
+                       source-code-smithy-literal-string-quoted-triple-literal-string-quoted-triple-begin
+        01 00  # version
+^^^^^^^^^^^^^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+               ^^^^^^^^^
+               source-code-smithy-literal-string-quoted-triple-comment-line
+        ff 00  # reserved
+^^^^^^^^^^^^^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+               ^^^^^^^^^^
+               source-code-smithy-literal-string-quoted-triple-comment-line
+        """
+^^^^^^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+        ^^^
+        source-code-smithy-literal-string-quoted-triple-literal-string-quoted-triple-end
+}
+^
+source-code-smithy-punctuation

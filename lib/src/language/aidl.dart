@@ -7,7 +7,7 @@ import 'schema_shared.dart';
 /// A grammar for highlighting AIDL (Android Interface Definition Language),
 /// which defines the interfaces that Android processes use to communicate.
 ///
-/// The syntax follows the [AIDL language reference].
+/// The syntax follows the [AIDL language reference][].
 ///
 /// [AIDL language reference]:
 ///   https://source.android.com/docs/core/architecture/aidl/aidl-language

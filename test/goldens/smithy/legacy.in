@@ -1,0 +1,15 @@
+$version: "1.0"
+namespace example.inventory
+
+string SKU
+
+set Categories {
+    member: String
+}
+
+structure Item {
+    ProductCode: SKU,
+    Categories: Categories,
+    Quantity: PrimitiveInteger,
+    Timestamp: Timestamp,
+}

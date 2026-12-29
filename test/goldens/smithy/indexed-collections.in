@@ -1,0 +1,18 @@
+$version: "2.1"
+namespace example.catalog
+
+@mixin
+structure Identified {
+    id: String
+}
+
+structure Product with [Identified] {
+    1. $id
+    @required
+    2. title: String
+    3. tags: [String]
+    4. names: {Locale: String}
+    5. related: {String: [example.catalog#Product]}
+    6. weight: Double = 1.5
+    7.color: String
+}

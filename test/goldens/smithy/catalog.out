@@ -1,0 +1,184 @@
+$version: "2.1"
+^^^^^^^^
+source-code-smithy-metadata-preprocessor-directive
+        ^
+        source-code-smithy-punctuation-separator
+         ^
+         source-code-smithy-whitespace
+          ^
+          source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^
+           source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+              ^
+              source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+namespace example.store
+^^^^^^^^^
+source-code-smithy-keyword-declaration-namespace
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier
+                 ^
+                 source-code-smithy-punctuation-accessor
+                  ^^^^^
+                  source-code-smithy-identifier
+
+string SKU
+^^^^^^
+source-code-smithy-keyword-declaration-string
+      ^
+      source-code-smithy-whitespace
+       ^^^
+       source-code-smithy-identifier-type
+string Region
+^^^^^^
+source-code-smithy-keyword-declaration-string
+      ^
+      source-code-smithy-whitespace
+       ^^^^^^
+       source-code-smithy-identifier-type
+
+structure Product { Name: String }
+^^^^^^^^^
+source-code-smithy-keyword-declaration-structure
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier-type
+                 ^
+                 source-code-smithy-whitespace
+                  ^
+                  source-code-smithy-punctuation
+                   ^
+                   source-code-smithy-whitespace
+                    ^^^^
+                    source-code-smithy-identifier-property
+                        ^
+                        source-code-smithy-punctuation-separator
+                         ^
+                         source-code-smithy-whitespace
+                          ^^^^^^
+                          source-code-smithy-identifier-type-built-in
+                                ^
+                                source-code-smithy-whitespace
+                                 ^
+                                 source-code-smithy-punctuation
+
+structure Catalog {
+^^^^^^^^^
+source-code-smithy-keyword-declaration-structure
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier-type
+                 ^
+                 source-code-smithy-whitespace
+                  ^
+                  source-code-smithy-punctuation
+    @documentation("""
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^^^^^^
+    source-code-smithy-metadata-annotation
+                  ^
+                  source-code-smithy-punctuation
+                   ^^^
+                   source-code-smithy-literal-string-quoted-triple-literal-string-quoted-triple-begin
+The storefront displays a
+^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+list of available products. The
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+operation GetCatalog returns it.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+""")
+^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-quoted-triple-end
+   ^
+   source-code-smithy-punctuation
+    @required
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^
+    source-code-smithy-metadata-annotation
+    products: [SKU]
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^
+    source-code-smithy-identifier-property
+            ^
+            source-code-smithy-punctuation-separator
+             ^
+             source-code-smithy-whitespace
+              ^
+              source-code-smithy-punctuation
+               ^^^
+               source-code-smithy-identifier-type
+                  ^
+                  source-code-smithy-punctuation
+    featured: SKU
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^
+    source-code-smithy-identifier-property
+            ^
+            source-code-smithy-punctuation-separator
+             ^
+             source-code-smithy-whitespace
+              ^^^
+              source-code-smithy-identifier-type
+    byRegion: {Region: [SKU]}
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^
+    source-code-smithy-identifier-property
+            ^
+            source-code-smithy-punctuation-separator
+             ^
+             source-code-smithy-whitespace
+              ^
+              source-code-smithy-punctuation
+               ^^^^^^
+               source-code-smithy-identifier-type
+                     ^
+                     source-code-smithy-punctuation-separator
+                      ^
+                      source-code-smithy-whitespace
+                       ^
+                       source-code-smithy-punctuation
+                        ^^^
+                        source-code-smithy-identifier-type
+                           ^
+                           source-code-smithy-punctuation
+                            ^
+                            source-code-smithy-punctuation
+    batches: [{SKU: Product}]
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^
+    source-code-smithy-identifier-property
+           ^
+           source-code-smithy-punctuation-separator
+            ^
+            source-code-smithy-whitespace
+             ^
+             source-code-smithy-punctuation
+              ^
+              source-code-smithy-punctuation
+               ^^^
+               source-code-smithy-identifier-type
+                  ^
+                  source-code-smithy-punctuation-separator
+                   ^
+                   source-code-smithy-whitespace
+                    ^^^^^^^
+                    source-code-smithy-identifier-type
+                           ^
+                           source-code-smithy-punctuation
+                            ^
+                            source-code-smithy-punctuation
+}
+^
+source-code-smithy-punctuation

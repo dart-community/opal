@@ -1,0 +1,17 @@
+metadata title = "Work in progress
+namespace example.drafts
+
+@length(min: 1
+structure Draft {
+    title: String = "Untitled\
+    @documentation("""Visible to readers
+    published: Boolean = false
+    tags: [String
+    owner: User
+}
+
+@documentation("""
+    Still drafting this.
+operation SaveDraft {
+    input: Draft
+}

@@ -1,0 +1,43 @@
+$version: "2"
+
+namespace example.service.files
+
+@trait(selector: "structure")
+structure audited {}
+
+@mixin
+structure Named {
+    @required
+    name: String
+}
+
+@audited
+@references([{resource: Folder}])
+structure File with [Named] {
+    @smithy.api#length(min: 1)
+    $name
+    folder: example.storage#FolderId
+    // Members can share names with keywords.
+    namespace: String
+    string: Boolean = false
+}
+
+@examples([{
+    title: "Create a visible file"
+    input: { Name: "a.txt", Hidden: false }
+}])
+operation CreateFile {
+    input := {
+        @required
+        Name: String
+        Hidden: Boolean = false
+    }
+    output: File
+}
+
+apply audited @private
+apply File$name @sensitive
+apply example.service.files#File$folder {
+    @required
+    @documentation("The parent folder.")
+}

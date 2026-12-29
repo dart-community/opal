@@ -1,0 +1,172 @@
+package com.example.capture;
+^^^^^^^
+source-code-aidl-keyword-declaration-package
+       ^
+       source-code-aidl-whitespace
+        ^^^
+        source-code-aidl-identifier
+           ^
+           source-code-aidl-punctuation-accessor
+            ^^^^^^^
+            source-code-aidl-identifier
+                   ^
+                   source-code-aidl-punctuation-accessor
+                    ^^^^^^^
+                    source-code-aidl-identifier
+                           ^
+                           source-code-aidl-punctuation
+
+parcelable FrameInfo cpp_header "capture/FrameInfo.h";
+^^^^^^^^^^
+source-code-aidl-keyword-declaration-parcelable
+          ^
+          source-code-aidl-whitespace
+           ^^^^^^^^^
+           source-code-aidl-identifier-type
+                    ^
+                    source-code-aidl-whitespace
+                     ^^^^^^^^^^
+                     source-code-aidl-keyword-modifier-cpp_header
+                               ^
+                               source-code-aidl-whitespace
+                                ^
+                                source-code-aidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                                 ^^^^^^^^^^^^^^^^^^^
+                                 source-code-aidl-literal-string-quoted-double-literal-string-unquoted
+                                                    ^
+                                                    source-code-aidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                                     ^
+                                                     source-code-aidl-punctuation
+parcelable android.view.Surface;
+^^^^^^^^^^
+source-code-aidl-keyword-declaration-parcelable
+          ^
+          source-code-aidl-whitespace
+           ^^^^^^^
+           source-code-aidl-identifier
+                  ^
+                  source-code-aidl-punctuation-accessor
+                   ^^^^
+                   source-code-aidl-identifier
+                       ^
+                       source-code-aidl-punctuation-accessor
+                        ^^^^^^^
+                        source-code-aidl-identifier-type
+                               ^
+                               source-code-aidl-punctuation
+
+oneway interface IFrameListener {
+^^^^^^
+source-code-aidl-keyword-modifier-oneway
+      ^
+      source-code-aidl-whitespace
+       ^^^^^^^^^
+       source-code-aidl-keyword-declaration-interface
+                ^
+                source-code-aidl-whitespace
+                 ^^^^^^^^^^^^^^
+                 source-code-aidl-identifier-type
+                               ^
+                               source-code-aidl-whitespace
+                                ^
+                                source-code-aidl-punctuation
+    /**
+^^^^
+source-code-aidl-whitespace
+    ^^^
+    source-code-aidl-comment-block-doc-comment-block-doc-begin
+     * A new batch of frames is available.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-aidl-comment-block-doc-comment-block-doc-content
+     * The timestamps are in nanoseconds.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-aidl-comment-block-doc-comment-block-doc-content
+     */
+^^^^^
+source-code-aidl-comment-block-doc-comment-block-doc-content
+     ^^
+     source-code-aidl-comment-block-doc-comment-block-doc-end
+    void onFrames(
+^^^^
+source-code-aidl-whitespace
+    ^^^^
+    source-code-aidl-identifier-type-built-in
+        ^
+        source-code-aidl-whitespace
+         ^^^^^^^^
+         source-code-aidl-identifier-function
+                 ^
+                 source-code-aidl-punctuation
+        in FrameInfo[] frames,
+^^^^^^^^
+source-code-aidl-whitespace
+        ^^
+        source-code-aidl-keyword-modifier-in
+          ^
+          source-code-aidl-whitespace
+           ^^^^^^^^^
+           source-code-aidl-identifier-type
+                    ^
+                    source-code-aidl-punctuation
+                     ^
+                     source-code-aidl-punctuation
+                      ^
+                      source-code-aidl-whitespace
+                       ^^^^^^
+                       source-code-aidl-identifier-variable-parameter
+                             ^
+                             source-code-aidl-punctuation-separator
+        in long[] timestamps
+^^^^^^^^
+source-code-aidl-whitespace
+        ^^
+        source-code-aidl-keyword-modifier-in
+          ^
+          source-code-aidl-whitespace
+           ^^^^
+           source-code-aidl-identifier-type-built-in
+               ^
+               source-code-aidl-punctuation
+                ^
+                source-code-aidl-punctuation
+                 ^
+                 source-code-aidl-whitespace
+                  ^^^^^^^^^^
+                  source-code-aidl-identifier-variable-parameter
+    );
+^^^^
+source-code-aidl-whitespace
+    ^
+    source-code-aidl-punctuation
+     ^
+     source-code-aidl-punctuation
+
+    // Called after the last frame.
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    source-code-aidl-comment-line
+    void onClosed(int reason);
+^^^^
+source-code-aidl-whitespace
+    ^^^^
+    source-code-aidl-identifier-type-built-in
+        ^
+        source-code-aidl-whitespace
+         ^^^^^^^^
+         source-code-aidl-identifier-function
+                 ^
+                 source-code-aidl-punctuation
+                  ^^^
+                  source-code-aidl-identifier-type-built-in
+                     ^
+                     source-code-aidl-whitespace
+                      ^^^^^^
+                      source-code-aidl-identifier-variable-parameter
+                            ^
+                            source-code-aidl-punctuation
+                             ^
+                             source-code-aidl-punctuation
+}
+^
+source-code-aidl-punctuation

@@ -90,7 +90,7 @@ final class ThriftGrammar extends MatcherGrammar {
     _constOrTypedef,
     _enum,
     for (final keyword in const ['struct', 'union', 'exception', 'service'])
-      SchemaTokens.declaration(keyword, Tags.type),
+      SchemaTokens.declaration(keyword, Tags.type, name: _qualifiedName),
     Matcher.keywords([
       'include',
       'cpp_include',
@@ -146,7 +146,7 @@ final class ThriftGrammar extends MatcherGrammar {
   ///
   /// Its values are constants, even if they're capitalized like types.
   static final Matcher _enum = Matcher.wrapped(
-    begin: SchemaTokens.declaration('enum', Tags.type),
+    begin: SchemaTokens.declaration('enum', Tags.type, name: _qualifiedName),
     // If the `}` is missing, the next declaration ends the enum.
     end: Matcher.regex('\\}|(?=$_declarationStart)', tag: Tags.punctuation),
     content: Matcher.options([

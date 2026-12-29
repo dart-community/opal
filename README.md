@@ -49,6 +49,7 @@ The following languages are currently supported with
 the specified default and alternative IDs:
 
 - ABNF (`abnf`)
+- Android Interface Definition Language (`aidl`)
 - Apache Thrift IDL (`thrift`)
 - Bash (`bash`, `shell`, `sh`, `zsh`)
 - BNF (`bnf`)

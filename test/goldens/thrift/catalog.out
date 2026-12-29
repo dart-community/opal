@@ -405,3 +405,96 @@ source-code-thrift-whitespace
 }
 ^
 source-code-thrift-punctuation
+
+enum Loan.Status { Active, Returned }
+^^^^
+source-code-thrift-keyword-declaration-enum
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^^^^^^
+     source-code-thrift-identifier-type
+                ^
+                source-code-thrift-whitespace
+                 ^
+                 source-code-thrift-punctuation
+                  ^
+                  source-code-thrift-whitespace
+                   ^^^^^^
+                   source-code-thrift-identifier-special-constant
+                         ^
+                         source-code-thrift-punctuation-separator
+                          ^
+                          source-code-thrift-whitespace
+                           ^^^^^^^^
+                           source-code-thrift-identifier-special-constant
+                                   ^
+                                   source-code-thrift-whitespace
+                                    ^
+                                    source-code-thrift-punctuation
+
+struct lending.Loan {
+^^^^^^
+source-code-thrift-keyword-declaration-struct
+      ^
+      source-code-thrift-whitespace
+       ^^^^^^^^^^^^
+       source-code-thrift-identifier-type
+                   ^
+                   source-code-thrift-whitespace
+                    ^
+                    source-code-thrift-punctuation
+  1: BookId book,
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^^^
+     source-code-thrift-identifier-type
+           ^
+           source-code-thrift-whitespace
+            ^^^^
+            source-code-thrift-identifier-property
+                ^
+                source-code-thrift-punctuation-separator
+  2: Loan.Status status = Loan.Status.Active
+^^
+source-code-thrift-whitespace
+  ^
+  source-code-thrift-literal-number-integer-field-id
+   ^
+   source-code-thrift-punctuation-separator
+    ^
+    source-code-thrift-whitespace
+     ^^^^
+     source-code-thrift-identifier-type
+         ^
+         source-code-thrift-punctuation-accessor
+          ^^^^^^
+          source-code-thrift-identifier-type
+                ^
+                source-code-thrift-whitespace
+                 ^^^^^^
+                 source-code-thrift-identifier-property
+                       ^
+                       source-code-thrift-whitespace
+                        ^
+                        source-code-thrift-keyword-operator
+                         ^
+                         source-code-thrift-whitespace
+                          ^^^^
+                          source-code-thrift-identifier-type
+                              ^
+                              source-code-thrift-punctuation-accessor
+                               ^^^^^^
+                               source-code-thrift-identifier-type
+                                     ^
+                                     source-code-thrift-punctuation-accessor
+                                      ^^^^^^
+                                      source-code-thrift-identifier-special-constant
+}
+^
+source-code-thrift-punctuation

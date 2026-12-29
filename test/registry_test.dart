@@ -20,6 +20,14 @@ void main() {
         registry = LanguageRegistry.withDefaults();
       });
 
+      test('includes AIDL', () {
+        for (final name in ['aidl', 'AIDL', ' aidl ']) {
+          expect(registry[name], same(BuiltInLanguages.aidl));
+        }
+        expect(BuiltInLanguages.aidl.name, 'aidl');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.aidl));
+      });
+
       test('includes bash language and fallbacks', () {
         for (final name in [
           'bash',

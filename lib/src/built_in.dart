@@ -2,6 +2,7 @@ import 'package:meta/meta.dart';
 
 import 'language.dart';
 import 'language/abnf.dart';
+import 'language/aidl.dart';
 import 'language/bash.dart';
 import 'language/bnf.dart';
 import 'language/c.dart';
@@ -56,6 +57,7 @@ abstract final class BuiltInLanguages {
   @useResult
   static final List<Language> all = [
     abnf,
+    aidl,
     bash,
     bnf,
     c,
@@ -108,6 +110,14 @@ abstract final class BuiltInLanguages {
     name: 'abnf',
     grammar: const AbnfGrammar(),
     baseTag: const Tag('abnf', parent: Tags.grammarSource),
+  );
+
+  /// A tokenizing language implementation for AIDL
+  /// (Android Interface Definition Language).
+  static final Language aidl = MatcherLanguage(
+    name: 'aidl',
+    grammar: const AidlGrammar(),
+    baseTag: const Tag('aidl', parent: Tags.codeSource),
   );
 
   /// A tokenizing language implementation for Bash and compatible Unix shells,

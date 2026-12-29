@@ -9,6 +9,7 @@
 - Add support for Cap'n Proto schemas (`capnp`, `capnproto`).
 - Add support for CDDL (`cddl`).
 - Add support for Web IDL (`webidl`).
+- Add support for Android Interface Definition Language (`aidl`).
 - Fix `defined?` in `ruby` being split into two tokens and
   names such as `define` being highlighted as keywords.
 

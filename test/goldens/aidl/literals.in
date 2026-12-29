@@ -1,0 +1,17 @@
+parcelable EncoderSettings {
+    /* The low byte of the format holds the channel count. */
+    const byte CHANNEL_MASK = 0xffu8;
+    const int CHANNELS = 2;
+    const int SAMPLE_RATE = 48_000;
+    const int FORMAT = (SAMPLE_RATE << 8) | (CHANNELS & CHANNEL_MASK);
+    const int FORMAT_RATE = FORMAT >> 8;
+    const long TIMEOUT_NS = 5_000_000L;
+    const @utf8InCpp String HEADER = "name\t\"level\"\n";
+
+    char separator = ',';
+    float gain = 0.75f;
+    double offset = -1.25e-3;
+    boolean highQuality = (CHANNELS == 2) && SAMPLE_RATE > 44_100;
+    boolean muted = false;
+    String path = "studio\\left";
+}

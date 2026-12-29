@@ -1,0 +1,201 @@
+package com.example.capture
+^^^^^^^
+source-code-aidl-keyword-declaration-package
+       ^
+       source-code-aidl-whitespace
+        ^^^
+        source-code-aidl-identifier
+           ^
+           source-code-aidl-punctuation-accessor
+            ^^^^^^^
+            source-code-aidl-identifier
+                   ^
+                   source-code-aidl-punctuation-accessor
+                    ^^^^^^^
+                    source-code-aidl-identifier
+
+interface IDraft {
+^^^^^^^^^
+source-code-aidl-keyword-declaration-interface
+         ^
+         source-code-aidl-whitespace
+          ^^^^^^
+          source-code-aidl-identifier-type
+                ^
+                source-code-aidl-whitespace
+                 ^
+                 source-code-aidl-punctuation
+    void configure(in List<Track> tracks;
+^^^^
+source-code-aidl-whitespace
+    ^^^^
+    source-code-aidl-identifier-type-built-in
+        ^
+        source-code-aidl-whitespace
+         ^^^^^^^^^
+         source-code-aidl-identifier-function
+                  ^
+                  source-code-aidl-punctuation
+                   ^^
+                   source-code-aidl-keyword-modifier-in
+                     ^
+                     source-code-aidl-whitespace
+                      ^^^^
+                      source-code-aidl-identifier-type-built-in
+                          ^
+                          source-code-aidl-punctuation
+                           ^^^^^
+                           source-code-aidl-identifier-type
+                                ^
+                                source-code-aidl-punctuation
+                                 ^
+                                 source-code-aidl-whitespace
+                                  ^^^^^^
+                                  source-code-aidl-identifier-variable-parameter
+                                        ^
+                                        source-code-aidl-punctuation
+    void rename(in String title
+^^^^
+source-code-aidl-whitespace
+    ^^^^
+    source-code-aidl-identifier-type-built-in
+        ^
+        source-code-aidl-whitespace
+         ^^^^^^
+         source-code-aidl-identifier-function
+               ^
+               source-code-aidl-punctuation
+                ^^
+                source-code-aidl-keyword-modifier-in
+                  ^
+                  source-code-aidl-whitespace
+                   ^^^^^^
+                   source-code-aidl-identifier-type-built-in
+                         ^
+                         source-code-aidl-whitespace
+                          ^^^^^
+                          source-code-aidl-identifier-variable-parameter
+    boolean isReady();
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^
+    source-code-aidl-identifier-type-built-in
+           ^
+           source-code-aidl-whitespace
+            ^^^^^^^
+            source-code-aidl-identifier-function
+                   ^
+                   source-code-aidl-punctuation
+                    ^
+                    source-code-aidl-punctuation
+                     ^
+                     source-code-aidl-punctuation
+}
+^
+source-code-aidl-punctuation
+
+@JavaDerive(equals = true
+^^^^^^^^^^^
+source-code-aidl-metadata-annotation
+           ^
+           source-code-aidl-punctuation
+            ^^^^^^
+            source-code-aidl-identifier-property
+                  ^
+                  source-code-aidl-whitespace
+                   ^
+                   source-code-aidl-keyword-operator
+                    ^
+                    source-code-aidl-whitespace
+                     ^^^^
+                     source-code-aidl-literal-boolean-true
+parcelable Track {
+^^^^^^^^^^
+source-code-aidl-keyword-declaration-parcelable
+          ^
+          source-code-aidl-whitespace
+           ^^^^^
+           source-code-aidl-identifier-type
+                ^
+                source-code-aidl-whitespace
+                 ^
+                 source-code-aidl-punctuation
+    String title = "Untitled
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^
+    source-code-aidl-identifier-type-built-in
+          ^
+          source-code-aidl-whitespace
+           ^^^^^
+           source-code-aidl-identifier-property
+                ^
+                source-code-aidl-whitespace
+                 ^
+                 source-code-aidl-keyword-operator
+                  ^
+                  source-code-aidl-whitespace
+                   ^
+                   source-code-aidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^^^^
+                    source-code-aidl-literal-string-quoted-double-literal-string-unquoted
+    int index = 1;
+^^^^
+source-code-aidl-whitespace
+    ^^^
+    source-code-aidl-identifier-type-built-in
+       ^
+       source-code-aidl-whitespace
+        ^^^^^
+        source-code-aidl-identifier-property
+             ^
+             source-code-aidl-whitespace
+              ^
+              source-code-aidl-keyword-operator
+               ^
+               source-code-aidl-whitespace
+                ^
+                source-code-aidl-literal-number-integer
+                 ^
+                 source-code-aidl-punctuation
+    @nullable List<String tags;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^^^
+    source-code-aidl-metadata-annotation
+             ^
+             source-code-aidl-whitespace
+              ^^^^
+              source-code-aidl-identifier-type-built-in
+                  ^
+                  source-code-aidl-punctuation
+                   ^^^^^^
+                   source-code-aidl-identifier-type-built-in
+                         ^
+                         source-code-aidl-whitespace
+                          ^^^^
+                          source-code-aidl-identifier-property
+                              ^
+                              source-code-aidl-punctuation
+    boolean enabled = true;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^
+    source-code-aidl-identifier-type-built-in
+           ^
+           source-code-aidl-whitespace
+            ^^^^^^^
+            source-code-aidl-identifier-property
+                   ^
+                   source-code-aidl-whitespace
+                    ^
+                    source-code-aidl-keyword-operator
+                     ^
+                     source-code-aidl-whitespace
+                      ^^^^
+                      source-code-aidl-literal-boolean-true
+                          ^
+                          source-code-aidl-punctuation
+}
+^
+source-code-aidl-punctuation

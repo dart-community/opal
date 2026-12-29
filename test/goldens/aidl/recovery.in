@@ -1,0 +1,15 @@
+package com.example.capture
+
+interface IDraft {
+    void configure(in List<Track> tracks;
+    void rename(in String title
+    boolean isReady();
+}
+
+@JavaDerive(equals = true
+parcelable Track {
+    String title = "Untitled
+    int index = 1;
+    @nullable List<String tags;
+    boolean enabled = true;
+}

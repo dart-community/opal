@@ -1,0 +1,311 @@
+package com.example.capture;
+^^^^^^^
+source-code-aidl-keyword-declaration-package
+       ^
+       source-code-aidl-whitespace
+        ^^^
+        source-code-aidl-identifier
+           ^
+           source-code-aidl-punctuation-accessor
+            ^^^^^^^
+            source-code-aidl-identifier
+                   ^
+                   source-code-aidl-punctuation-accessor
+                    ^^^^^^^
+                    source-code-aidl-identifier
+                           ^
+                           source-code-aidl-punctuation
+
+import android.os.ParcelFileDescriptor;
+^^^^^^
+source-code-aidl-keyword-declaration-import
+      ^
+      source-code-aidl-whitespace
+       ^^^^^^^
+       source-code-aidl-identifier
+              ^
+              source-code-aidl-punctuation-accessor
+               ^^
+               source-code-aidl-identifier
+                 ^
+                 source-code-aidl-punctuation-accessor
+                  ^^^^^^^^^^^^^^^^^^^^
+                  source-code-aidl-identifier-type-built-in
+                                      ^
+                                      source-code-aidl-punctuation
+import com.example.capture.SessionConfig;
+^^^^^^
+source-code-aidl-keyword-declaration-import
+      ^
+      source-code-aidl-whitespace
+       ^^^
+       source-code-aidl-identifier
+          ^
+          source-code-aidl-punctuation-accessor
+           ^^^^^^^
+           source-code-aidl-identifier
+                  ^
+                  source-code-aidl-punctuation-accessor
+                   ^^^^^^^
+                   source-code-aidl-identifier
+                          ^
+                          source-code-aidl-punctuation-accessor
+                           ^^^^^^^^^^^^^
+                           source-code-aidl-identifier-type
+                                        ^
+                                        source-code-aidl-punctuation
+import com.example.media.UUID;
+^^^^^^
+source-code-aidl-keyword-declaration-import
+      ^
+      source-code-aidl-whitespace
+       ^^^
+       source-code-aidl-identifier
+          ^
+          source-code-aidl-punctuation-accessor
+           ^^^^^^^
+           source-code-aidl-identifier
+                  ^
+                  source-code-aidl-punctuation-accessor
+                   ^^^^^
+                   source-code-aidl-identifier
+                        ^
+                        source-code-aidl-punctuation-accessor
+                         ^^^^
+                         source-code-aidl-identifier-type
+                             ^
+                             source-code-aidl-punctuation
+
+/** Controls the active recording. */
+^^^
+source-code-aidl-comment-block-doc-comment-block-doc-begin
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   source-code-aidl-comment-block-doc-comment-block-doc-content
+                                   ^^
+                                   source-code-aidl-comment-block-doc-comment-block-doc-end
+interface ICaptureSession {
+^^^^^^^^^
+source-code-aidl-keyword-declaration-interface
+         ^
+         source-code-aidl-whitespace
+          ^^^^^^^^^^^^^^^
+          source-code-aidl-identifier-type
+                         ^
+                         source-code-aidl-whitespace
+                          ^
+                          source-code-aidl-punctuation
+    @UnsupportedAppUsage(maxTargetSdk = 30)
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^^^^^^^^^^^^^^^
+    source-code-aidl-metadata-annotation
+                        ^
+                        source-code-aidl-punctuation
+                         ^^^^^^^^^^^^
+                         source-code-aidl-identifier-property
+                                     ^
+                                     source-code-aidl-whitespace
+                                      ^
+                                      source-code-aidl-keyword-operator
+                                       ^
+                                       source-code-aidl-whitespace
+                                        ^^
+                                        source-code-aidl-literal-number-integer
+                                          ^
+                                          source-code-aidl-punctuation
+    void start(in SessionConfig config,
+^^^^
+source-code-aidl-whitespace
+    ^^^^
+    source-code-aidl-identifier-type-built-in
+        ^
+        source-code-aidl-whitespace
+         ^^^^^
+         source-code-aidl-identifier-function
+              ^
+              source-code-aidl-punctuation
+               ^^
+               source-code-aidl-keyword-modifier-in
+                 ^
+                 source-code-aidl-whitespace
+                  ^^^^^^^^^^^^^
+                  source-code-aidl-identifier-type
+                               ^
+                               source-code-aidl-whitespace
+                                ^^^^^^
+                                source-code-aidl-identifier-variable-parameter
+                                      ^
+                                      source-code-aidl-punctuation-separator
+               in @nullable ParcelFileDescriptor sink) = 1;
+^^^^^^^^^^^^^^^
+source-code-aidl-whitespace
+               ^^
+               source-code-aidl-keyword-modifier-in
+                 ^
+                 source-code-aidl-whitespace
+                  ^^^^^^^^^
+                  source-code-aidl-metadata-annotation
+                           ^
+                           source-code-aidl-whitespace
+                            ^^^^^^^^^^^^^^^^^^^^
+                            source-code-aidl-identifier-type-built-in
+                                                ^
+                                                source-code-aidl-whitespace
+                                                 ^^^^
+                                                 source-code-aidl-identifier-variable-parameter
+                                                     ^
+                                                     source-code-aidl-punctuation
+                                                      ^
+                                                      source-code-aidl-whitespace
+                                                       ^
+                                                       source-code-aidl-keyword-operator
+                                                        ^
+                                                        source-code-aidl-whitespace
+                                                         ^
+                                                         source-code-aidl-literal-number-integer-transaction-id
+                                                          ^
+                                                          source-code-aidl-punctuation
+
+    int readFrames(out byte[] buffer, inout FrameInfo info) = 2;
+^^^^
+source-code-aidl-whitespace
+    ^^^
+    source-code-aidl-identifier-type-built-in
+       ^
+       source-code-aidl-whitespace
+        ^^^^^^^^^^
+        source-code-aidl-identifier-function
+                  ^
+                  source-code-aidl-punctuation
+                   ^^^
+                   source-code-aidl-keyword-modifier-out
+                      ^
+                      source-code-aidl-whitespace
+                       ^^^^
+                       source-code-aidl-identifier-type-built-in
+                           ^
+                           source-code-aidl-punctuation
+                            ^
+                            source-code-aidl-punctuation
+                             ^
+                             source-code-aidl-whitespace
+                              ^^^^^^
+                              source-code-aidl-identifier-variable-parameter
+                                    ^
+                                    source-code-aidl-punctuation-separator
+                                     ^
+                                     source-code-aidl-whitespace
+                                      ^^^^^
+                                      source-code-aidl-keyword-modifier-inout
+                                           ^
+                                           source-code-aidl-whitespace
+                                            ^^^^^^^^^
+                                            source-code-aidl-identifier-type
+                                                     ^
+                                                     source-code-aidl-whitespace
+                                                      ^^^^
+                                                      source-code-aidl-identifier-variable-parameter
+                                                          ^
+                                                          source-code-aidl-punctuation
+                                                           ^
+                                                           source-code-aidl-whitespace
+                                                            ^
+                                                            source-code-aidl-keyword-operator
+                                                             ^
+                                                             source-code-aidl-whitespace
+                                                              ^
+                                                              source-code-aidl-literal-number-integer-transaction-id
+                                                               ^
+                                                               source-code-aidl-punctuation
+    List<SessionConfig.Format> getFormats() = 3;
+^^^^
+source-code-aidl-whitespace
+    ^^^^
+    source-code-aidl-identifier-type-built-in
+        ^
+        source-code-aidl-punctuation
+         ^^^^^^^^^^^^^
+         source-code-aidl-identifier-type
+                      ^
+                      source-code-aidl-punctuation-accessor
+                       ^^^^^^
+                       source-code-aidl-identifier-type
+                             ^
+                             source-code-aidl-punctuation
+                              ^
+                              source-code-aidl-whitespace
+                               ^^^^^^^^^^
+                               source-code-aidl-identifier-function
+                                         ^
+                                         source-code-aidl-punctuation
+                                          ^
+                                          source-code-aidl-punctuation
+                                           ^
+                                           source-code-aidl-whitespace
+                                            ^
+                                            source-code-aidl-keyword-operator
+                                             ^
+                                             source-code-aidl-whitespace
+                                              ^
+                                              source-code-aidl-literal-number-integer-transaction-id
+                                               ^
+                                               source-code-aidl-punctuation
+    oneway void stop() = 4;
+^^^^
+source-code-aidl-whitespace
+    ^^^^^^
+    source-code-aidl-keyword-modifier-oneway
+          ^
+          source-code-aidl-whitespace
+           ^^^^
+           source-code-aidl-identifier-type-built-in
+               ^
+               source-code-aidl-whitespace
+                ^^^^
+                source-code-aidl-identifier-function
+                    ^
+                    source-code-aidl-punctuation
+                     ^
+                     source-code-aidl-punctuation
+                      ^
+                      source-code-aidl-whitespace
+                       ^
+                       source-code-aidl-keyword-operator
+                        ^
+                        source-code-aidl-whitespace
+                         ^
+                         source-code-aidl-literal-number-integer-transaction-id
+                          ^
+                          source-code-aidl-punctuation
+    List<UUID> getDeviceIds() = 5;
+^^^^
+source-code-aidl-whitespace
+    ^^^^
+    source-code-aidl-identifier-type-built-in
+        ^
+        source-code-aidl-punctuation
+         ^^^^
+         source-code-aidl-identifier-type
+             ^
+             source-code-aidl-punctuation
+              ^
+              source-code-aidl-whitespace
+               ^^^^^^^^^^^^
+               source-code-aidl-identifier-function
+                           ^
+                           source-code-aidl-punctuation
+                            ^
+                            source-code-aidl-punctuation
+                             ^
+                             source-code-aidl-whitespace
+                              ^
+                              source-code-aidl-keyword-operator
+                               ^
+                               source-code-aidl-whitespace
+                                ^
+                                source-code-aidl-literal-number-integer-transaction-id
+                                 ^
+                                 source-code-aidl-punctuation
+}
+^
+source-code-aidl-punctuation

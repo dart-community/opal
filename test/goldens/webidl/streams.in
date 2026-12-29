@@ -1,0 +1,20 @@
+typedef (sequence<sequence<ByteString>> or
+         record<ByteString, ByteString>) HeaderList;
+typedef (ArrayBuffer or [AllowShared] Uint8Array) Chunk;
+
+callback ChunkReader = Chunk (unsigned long index);
+
+[Exposed=*, Transferable]
+interface ChunkStream {
+  static ChunkStream from(async_sequence<Chunk> source);
+  readonly attribute FrozenArray<DOMString> names;
+  undefined setHeaders(HeaderList headers);
+  [NewObject] Promise<sequence<Chunk>> readAll();
+  Promise<undefined> cancel(optional any reason = undefined);
+  async_iterable<Chunk>(optional IteratorOptions options = {});
+};
+
+dictionary IteratorOptions {
+  boolean preventCancel = true;
+  [EnforceRange] unsigned long limit = 0xFFFF;
+};

@@ -293,6 +293,14 @@ void main() {
         expect(BuiltInLanguages.all, contains(BuiltInLanguages.objectiveC));
       });
 
+      test('includes Web IDL', () {
+        for (final name in ['webidl', 'WEBIDL', ' WebIDL ']) {
+          expect(registry[name], same(BuiltInLanguages.webIdl));
+        }
+        expect(BuiltInLanguages.webIdl.name, 'webidl');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.webIdl));
+      });
+
       test('includes xml language and fallback', () {
         for (final name in ['xml', 'xhtml', 'XML', ' XHTML ']) {
           expect(registry[name], same(BuiltInLanguages.xml));

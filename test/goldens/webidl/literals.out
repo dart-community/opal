@@ -1,0 +1,275 @@
+/* The effect can repeat indefinitely.
+^^
+source-code-webidl-comment-block-comment-block-begin
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-webidl-comment-block-comment-block-content
+   Times are in milliseconds. */
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-webidl-comment-block-comment-block-content
+                              ^^
+                              source-code-webidl-comment-block-comment-block-end
+dictionary EffectTiming {
+^^^^^^^^^^
+source-code-webidl-keyword-declaration-dictionary
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^^^^^^
+           source-code-webidl-identifier-type
+                       ^
+                       source-code-webidl-whitespace
+                        ^
+                        source-code-webidl-punctuation
+  double delay = -1.25e-3;
+^^
+source-code-webidl-whitespace
+  ^^^^^^
+  source-code-webidl-identifier-type-built-in
+        ^
+        source-code-webidl-whitespace
+         ^^^^^
+         source-code-webidl-identifier-property
+              ^
+              source-code-webidl-whitespace
+               ^
+               source-code-webidl-keyword-operator
+                ^
+                source-code-webidl-whitespace
+                 ^^^^^^^^
+                 source-code-webidl-literal-number-float
+                         ^
+                         source-code-webidl-punctuation
+  long offset = -10;
+^^
+source-code-webidl-whitespace
+  ^^^^
+  source-code-webidl-identifier-type-built-in
+      ^
+      source-code-webidl-whitespace
+       ^^^^^^
+       source-code-webidl-identifier-property
+             ^
+             source-code-webidl-whitespace
+              ^
+              source-code-webidl-keyword-operator
+               ^
+               source-code-webidl-whitespace
+                ^^^
+                source-code-webidl-literal-number-integer
+                   ^
+                   source-code-webidl-punctuation
+  unrestricted double iterations = Infinity;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+              ^
+              source-code-webidl-whitespace
+               ^^^^^^
+               source-code-webidl-identifier-type-built-in
+                     ^
+                     source-code-webidl-whitespace
+                      ^^^^^^^^^^
+                      source-code-webidl-identifier-property
+                                ^
+                                source-code-webidl-whitespace
+                                 ^
+                                 source-code-webidl-keyword-operator
+                                  ^
+                                  source-code-webidl-whitespace
+                                   ^^^^^^^^
+                                   source-code-webidl-literal-number-float
+                                           ^
+                                           source-code-webidl-punctuation
+  unrestricted double startTime = -Infinity;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+              ^
+              source-code-webidl-whitespace
+               ^^^^^^
+               source-code-webidl-identifier-type-built-in
+                     ^
+                     source-code-webidl-whitespace
+                      ^^^^^^^^^
+                      source-code-webidl-identifier-property
+                               ^
+                               source-code-webidl-whitespace
+                                ^
+                                source-code-webidl-keyword-operator
+                                 ^
+                                 source-code-webidl-whitespace
+                                  ^^^^^^^^^
+                                  source-code-webidl-literal-number-float
+                                           ^
+                                           source-code-webidl-punctuation
+  unrestricted float progress = NaN;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+              ^
+              source-code-webidl-whitespace
+               ^^^^^
+               source-code-webidl-identifier-type-built-in
+                    ^
+                    source-code-webidl-whitespace
+                     ^^^^^^^^
+                     source-code-webidl-identifier-property
+                             ^
+                             source-code-webidl-whitespace
+                              ^
+                              source-code-webidl-keyword-operator
+                               ^
+                               source-code-webidl-whitespace
+                                ^^^
+                                source-code-webidl-literal-number-float
+                                   ^
+                                   source-code-webidl-punctuation
+  (double or DOMString) duration = "auto";
+^^
+source-code-webidl-whitespace
+  ^
+  source-code-webidl-punctuation
+   ^^^^^^
+   source-code-webidl-identifier-type-built-in
+         ^
+         source-code-webidl-whitespace
+          ^^
+          source-code-webidl-keyword-operator
+            ^
+            source-code-webidl-whitespace
+             ^^^^^^^^^
+             source-code-webidl-identifier-type-built-in
+                      ^
+                      source-code-webidl-punctuation
+                       ^
+                       source-code-webidl-whitespace
+                        ^^^^^^^^
+                        source-code-webidl-identifier-property
+                                ^
+                                source-code-webidl-whitespace
+                                 ^
+                                 source-code-webidl-keyword-operator
+                                  ^
+                                  source-code-webidl-whitespace
+                                   ^
+                                   source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                                    ^^^^
+                                    source-code-webidl-literal-string-quoted-double-literal-string-unquoted
+                                        ^
+                                        source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                         ^
+                                         source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+dictionary RouteOptions {
+^^^^^^^^^^
+source-code-webidl-keyword-declaration-dictionary
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^^^^^^
+           source-code-webidl-identifier-type
+                       ^
+                       source-code-webidl-whitespace
+                        ^
+                        source-code-webidl-punctuation
+  USVString baseURL = "https://example.org/";
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^^^^
+            source-code-webidl-identifier-property
+                   ^
+                   source-code-webidl-whitespace
+                    ^
+                    source-code-webidl-keyword-operator
+                     ^
+                     source-code-webidl-whitespace
+                      ^
+                      source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                       ^^^^^^^^^^^^^^^^^^^^
+                       source-code-webidl-literal-string-quoted-double-literal-string-unquoted
+                                           ^
+                                           source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                            ^
+                                            source-code-webidl-punctuation
+  DOMString pattern = "/users/:id(\d+)";
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^^^^
+            source-code-webidl-identifier-property
+                   ^
+                   source-code-webidl-whitespace
+                    ^
+                    source-code-webidl-keyword-operator
+                     ^
+                     source-code-webidl-whitespace
+                      ^
+                      source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                       ^^^^^^^^^^^^^^^
+                       source-code-webidl-literal-string-quoted-double-literal-string-unquoted
+                                      ^
+                                      source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                       ^
+                                       source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+interface mixin WebGL2RenderingContextBase {
+^^^^^^^^^
+source-code-webidl-keyword-declaration-interface
+         ^
+         source-code-webidl-whitespace
+          ^^^^^
+          source-code-webidl-keyword-declaration-mixin
+               ^
+               source-code-webidl-whitespace
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+                source-code-webidl-identifier-type
+                                          ^
+                                          source-code-webidl-whitespace
+                                           ^
+                                           source-code-webidl-punctuation
+  const GLenum FLOAT_MAT2x3 = 0x8B65;
+^^
+source-code-webidl-whitespace
+  ^^^^^
+  source-code-webidl-keyword-declaration-const
+       ^
+       source-code-webidl-whitespace
+        ^^^^^^
+        source-code-webidl-identifier-type
+              ^
+              source-code-webidl-whitespace
+               ^^^^^^^^^^^^
+               source-code-webidl-identifier-special-constant
+                           ^
+                           source-code-webidl-whitespace
+                            ^
+                            source-code-webidl-keyword-operator
+                             ^
+                             source-code-webidl-whitespace
+                              ^^^^^^
+                              source-code-webidl-literal-number-integer
+                                    ^
+                                    source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation

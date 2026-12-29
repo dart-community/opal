@@ -1,0 +1,100 @@
+[
+^
+source-code-webidl-punctuation
+  // Needs a worker.
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^^^^^^^^
+  source-code-webidl-comment-line
+  Exposed=(Window, // The main thread
+^^
+source-code-webidl-whitespace
+  ^^^^^^^
+  source-code-webidl-metadata-annotation
+         ^
+         source-code-webidl-keyword-operator
+          ^
+          source-code-webidl-punctuation
+           ^^^^^^
+           source-code-webidl-identifier
+                 ^
+                 source-code-webidl-punctuation-separator
+                  ^
+                  source-code-webidl-whitespace
+                   ^^^^^^^^^^^^^^^^^^
+                   source-code-webidl-comment-line
+           Worker),
+^^^^^^^^^^^
+source-code-webidl-whitespace
+           ^^^^^^
+           source-code-webidl-identifier
+                 ^
+                 source-code-webidl-punctuation
+                  ^
+                  source-code-webidl-punctuation-separator
+
+  SecureContext, // HTTPS only
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^^^
+  source-code-webidl-metadata-annotation
+               ^
+               source-code-webidl-punctuation-separator
+                ^
+                source-code-webidl-whitespace
+                 ^^^^^^^^^^^^^
+                 source-code-webidl-comment-line
+  Transferable
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^^
+  source-code-webidl-metadata-annotation
+]
+^
+source-code-webidl-punctuation
+interface TaskPort {
+^^^^^^^^^
+source-code-webidl-keyword-declaration-interface
+         ^
+         source-code-webidl-whitespace
+          ^^^^^^^^
+          source-code-webidl-identifier-type
+                  ^
+                  source-code-webidl-whitespace
+                   ^
+                   source-code-webidl-punctuation
+  [SameObject // Missing bracket
+^^
+source-code-webidl-whitespace
+  ^
+  source-code-webidl-punctuation
+   ^^^^^^^^^^
+   source-code-webidl-metadata-annotation
+             ^
+             source-code-webidl-whitespace
+              ^^^^^^^^^^^^^^^^^^
+              source-code-webidl-comment-line
+  readonly attribute EventTarget target;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^
+  source-code-webidl-keyword-modifier-readonly
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^^^
+           source-code-webidl-keyword-declaration-attribute
+                    ^
+                    source-code-webidl-whitespace
+                     ^^^^^^^^^^^
+                     source-code-webidl-identifier-type
+                                ^
+                                source-code-webidl-whitespace
+                                 ^^^^^^
+                                 source-code-webidl-identifier-property
+                                       ^
+                                       source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation

@@ -1,0 +1,337 @@
+callback interface EventListener {
+^^^^^^^^
+source-code-webidl-keyword-declaration-callback
+        ^
+        source-code-webidl-whitespace
+         ^^^^^^^^^
+         source-code-webidl-keyword-declaration-interface
+                  ^
+                  source-code-webidl-whitespace
+                   ^^^^^^^^^^^^^
+                   source-code-webidl-identifier-type
+                                ^
+                                source-code-webidl-whitespace
+                                 ^
+                                 source-code-webidl-punctuation
+  undefined handleEvent(Event event);
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^^^^^^^^
+            source-code-webidl-identifier-function
+                       ^
+                       source-code-webidl-punctuation
+                        ^^^^^
+                        source-code-webidl-identifier-type
+                             ^
+                             source-code-webidl-whitespace
+                              ^^^^^
+                              source-code-webidl-identifier-variable-parameter
+                                   ^
+                                   source-code-webidl-punctuation
+                                    ^
+                                    source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+callback ErrorHandler = undefined (DOMString message, USVString origin);
+^^^^^^^^
+source-code-webidl-keyword-declaration-callback
+        ^
+        source-code-webidl-whitespace
+         ^^^^^^^^^^^^
+         source-code-webidl-identifier-type
+                     ^
+                     source-code-webidl-whitespace
+                      ^
+                      source-code-webidl-keyword-operator
+                       ^
+                       source-code-webidl-whitespace
+                        ^^^^^^^^^
+                        source-code-webidl-identifier-type-built-in
+                                 ^
+                                 source-code-webidl-whitespace
+                                  ^
+                                  source-code-webidl-punctuation
+                                   ^^^^^^^^^
+                                   source-code-webidl-identifier-type-built-in
+                                            ^
+                                            source-code-webidl-whitespace
+                                             ^^^^^^^
+                                             source-code-webidl-identifier-variable-parameter
+                                                    ^
+                                                    source-code-webidl-punctuation-separator
+                                                     ^
+                                                     source-code-webidl-whitespace
+                                                      ^^^^^^^^^
+                                                      source-code-webidl-identifier-type-built-in
+                                                               ^
+                                                               source-code-webidl-whitespace
+                                                                ^^^^^^
+                                                                source-code-webidl-identifier-variable-parameter
+                                                                      ^
+                                                                      source-code-webidl-punctuation
+                                                                       ^
+                                                                       source-code-webidl-punctuation
+
+dictionary ListenerOptions : EventListenerOptions {
+^^^^^^^^^^
+source-code-webidl-keyword-declaration-dictionary
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^^^^^^^^^
+           source-code-webidl-identifier-type
+                          ^
+                          source-code-webidl-whitespace
+                           ^
+                           source-code-webidl-punctuation-separator
+                            ^
+                            source-code-webidl-whitespace
+                             ^^^^^^^^^^^^^^^^^^^^
+                             source-code-webidl-identifier-type
+                                                 ^
+                                                 source-code-webidl-whitespace
+                                                  ^
+                                                  source-code-webidl-punctuation
+  required DOMString type;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^
+  source-code-webidl-keyword-modifier-required
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^^^
+           source-code-webidl-identifier-type-built-in
+                    ^
+                    source-code-webidl-whitespace
+                     ^^^^
+                     source-code-webidl-identifier-property
+                         ^
+                         source-code-webidl-punctuation
+  boolean once = false;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^
+  source-code-webidl-identifier-type-built-in
+         ^
+         source-code-webidl-whitespace
+          ^^^^
+          source-code-webidl-identifier-property
+              ^
+              source-code-webidl-whitespace
+               ^
+               source-code-webidl-keyword-operator
+                ^
+                source-code-webidl-whitespace
+                 ^^^^^
+                 source-code-webidl-literal-boolean-false
+                      ^
+                      source-code-webidl-punctuation
+  AbortSignal? signal = null;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^
+  source-code-webidl-identifier-type
+             ^
+             source-code-webidl-keyword-operator
+              ^
+              source-code-webidl-whitespace
+               ^^^^^^
+               source-code-webidl-identifier-property
+                     ^
+                     source-code-webidl-whitespace
+                      ^
+                      source-code-webidl-keyword-operator
+                       ^
+                       source-code-webidl-whitespace
+                        ^^^^
+                        source-code-webidl-literal-null
+                            ^
+                            source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+interface mixin EventDispatcher {
+^^^^^^^^^
+source-code-webidl-keyword-declaration-interface
+         ^
+         source-code-webidl-whitespace
+          ^^^^^
+          source-code-webidl-keyword-declaration-mixin
+               ^
+               source-code-webidl-whitespace
+                ^^^^^^^^^^^^^^^
+                source-code-webidl-identifier-type
+                               ^
+                               source-code-webidl-whitespace
+                                ^
+                                source-code-webidl-punctuation
+  attribute ErrorHandler? onerror;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-keyword-declaration-attribute
+           ^
+           source-code-webidl-whitespace
+            ^^^^^^^^^^^^
+            source-code-webidl-identifier-type
+                        ^
+                        source-code-webidl-keyword-operator
+                         ^
+                         source-code-webidl-whitespace
+                          ^^^^^^^
+                          source-code-webidl-identifier-property
+                                 ^
+                                 source-code-webidl-punctuation
+  undefined listen(ListenerOptions options, EventListener? callback);
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^^^
+            source-code-webidl-identifier-function
+                  ^
+                  source-code-webidl-punctuation
+                   ^^^^^^^^^^^^^^^
+                   source-code-webidl-identifier-type
+                                  ^
+                                  source-code-webidl-whitespace
+                                   ^^^^^^^
+                                   source-code-webidl-identifier-variable-parameter
+                                          ^
+                                          source-code-webidl-punctuation-separator
+                                           ^
+                                           source-code-webidl-whitespace
+                                            ^^^^^^^^^^^^^
+                                            source-code-webidl-identifier-type
+                                                         ^
+                                                         source-code-webidl-keyword-operator
+                                                          ^
+                                                          source-code-webidl-whitespace
+                                                           ^^^^^^^^
+                                                           source-code-webidl-identifier-variable-parameter
+                                                                   ^
+                                                                   source-code-webidl-punctuation
+                                                                    ^
+                                                                    source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+partial interface Document {
+^^^^^^^
+source-code-webidl-keyword-modifier-partial
+       ^
+       source-code-webidl-whitespace
+        ^^^^^^^^^
+        source-code-webidl-keyword-declaration-interface
+                 ^
+                 source-code-webidl-whitespace
+                  ^^^^^^^^
+                  source-code-webidl-identifier-type
+                          ^
+                          source-code-webidl-whitespace
+                           ^
+                           source-code-webidl-punctuation
+  readonly attribute USVString URL;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^
+  source-code-webidl-keyword-modifier-readonly
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^^^
+           source-code-webidl-keyword-declaration-attribute
+                    ^
+                    source-code-webidl-whitespace
+                     ^^^^^^^^^
+                     source-code-webidl-identifier-type-built-in
+                              ^
+                              source-code-webidl-whitespace
+                               ^^^
+                               source-code-webidl-identifier-property
+                                  ^
+                                  source-code-webidl-punctuation
+  [SameObject] readonly attribute EventTarget events;
+^^
+source-code-webidl-whitespace
+  ^
+  source-code-webidl-punctuation
+   ^^^^^^^^^^
+   source-code-webidl-metadata-annotation
+             ^
+             source-code-webidl-punctuation
+              ^
+              source-code-webidl-whitespace
+               ^^^^^^^^
+               source-code-webidl-keyword-modifier-readonly
+                       ^
+                       source-code-webidl-whitespace
+                        ^^^^^^^^^
+                        source-code-webidl-keyword-declaration-attribute
+                                 ^
+                                 source-code-webidl-whitespace
+                                  ^^^^^^^^^^^
+                                  source-code-webidl-identifier-type
+                                             ^
+                                             source-code-webidl-whitespace
+                                              ^^^^^^
+                                              source-code-webidl-identifier-property
+                                                    ^
+                                                    source-code-webidl-punctuation
+  DOMString? lookupPrefix(DOMString? namespace);
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-keyword-operator
+            ^
+            source-code-webidl-whitespace
+             ^^^^^^^^^^^^
+             source-code-webidl-identifier-function
+                         ^
+                         source-code-webidl-punctuation
+                          ^^^^^^^^^
+                          source-code-webidl-identifier-type-built-in
+                                   ^
+                                   source-code-webidl-keyword-operator
+                                    ^
+                                    source-code-webidl-whitespace
+                                     ^^^^^^^^^
+                                     source-code-webidl-identifier-variable-parameter
+                                              ^
+                                              source-code-webidl-punctuation
+                                               ^
+                                               source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+Document includes EventDispatcher;
+^^^^^^^^
+source-code-webidl-identifier-type
+        ^
+        source-code-webidl-whitespace
+         ^^^^^^^^
+         source-code-webidl-keyword-declaration-includes
+                 ^
+                 source-code-webidl-whitespace
+                  ^^^^^^^^^^^^^^^
+                  source-code-webidl-identifier-type
+                                 ^
+                                 source-code-webidl-punctuation

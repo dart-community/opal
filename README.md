@@ -93,6 +93,7 @@ the specified default and alternative IDs:
 - Text (`text`, `plaintext`, `none`, `txt`)
 - TOML (`toml`; TOML 1.1)
 - TypeScript (`typescript`, `ts`; excluding TSX/JSX)
+- TypeSpec (`typespec`, `tsp`)
 - Web IDL (`webidl`)
 - XML (`xml`, `xhtml`)
 - YAML (`yaml`, `yml`)

@@ -46,6 +46,7 @@ import 'language/text_proto.dart';
 import 'language/thrift.dart';
 import 'language/toml.dart';
 import 'language/typescript.dart';
+import 'language/typespec.dart';
 import 'language/web_idl.dart';
 import 'language/xml.dart';
 import 'language/yaml.dart';
@@ -103,6 +104,7 @@ abstract final class BuiltInLanguages {
     thrift,
     toml,
     typescript,
+    typeSpec,
     webIdl,
     xml,
     yaml,
@@ -424,6 +426,14 @@ abstract final class BuiltInLanguages {
     name: 'typescript',
     grammar: const TypeScriptGrammar(),
     baseTag: const Tag('typescript', parent: Tags.codeSource),
+  );
+
+  /// A tokenizing language implementation for TypeSpec (`.tsp`),
+  /// a language for designing APIs and the data they exchange.
+  static final Language typeSpec = MatcherLanguage(
+    name: 'typespec',
+    grammar: const TypeSpecGrammar(),
+    baseTag: const Tag('typespec', parent: Tags.codeSource),
   );
 
   /// A tokenizing language implementation for Web IDL,

@@ -1,0 +1,29 @@
+import "@typespec/http";
+import "./models.tsp";
+
+using TypeSpec.Http;
+
+@service(#{ title: "Pet Clinic" })
+namespace Contoso.Pets;
+
+@route("/pets")
+interface Pets {
+  /** Lists the pets in the clinic. */
+  @get list(
+    @query(#{ explode: true }) statuses?: Status[],
+    @query limit?: int32,
+  ): Page<Pet>;
+
+  /**
+   * Finds a pet by its tag.
+   * @param id The number on the tag.
+   */
+  @get @route("/{id}")
+  read(@path id: PetId): Pet | NotFound;
+
+  @post
+  create(@body pet: Pet): { @statusCode status: 201; @body pet: Pet };
+}
+
+@TypeSpec.Http.get
+op health(): void;

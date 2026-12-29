@@ -1,0 +1,364 @@
+import "./decorators.js";
+^^^^^^
+source-code-typespec-keyword-declaration-import
+      ^
+      source-code-typespec-whitespace
+       ^
+       source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^^^^
+        source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                       ^
+                       source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                        ^
+                        source-code-typespec-punctuation
+using TypeSpec.Reflection;
+^^^^^
+source-code-typespec-keyword-declaration-using
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^^
+      source-code-typespec-identifier
+              ^
+              source-code-typespec-punctuation-accessor
+               ^^^^^^^^^^
+               source-code-typespec-identifier
+                         ^
+                         source-code-typespec-punctuation
+
+internal extern dec cached(target: Operation, ttl?: valueof int32);
+^^^^^^^^
+source-code-typespec-keyword-modifier-internal
+        ^
+        source-code-typespec-whitespace
+         ^^^^^^
+         source-code-typespec-keyword-modifier-extern
+               ^
+               source-code-typespec-whitespace
+                ^^^
+                source-code-typespec-keyword-declaration-dec
+                   ^
+                   source-code-typespec-whitespace
+                    ^^^^^^
+                    source-code-typespec-metadata-annotation
+                          ^
+                          source-code-typespec-punctuation
+                           ^^^^^^
+                           source-code-typespec-identifier-variable-parameter
+                                 ^
+                                 source-code-typespec-punctuation-separator
+                                  ^
+                                  source-code-typespec-whitespace
+                                   ^^^^^^^^^
+                                   source-code-typespec-identifier-type
+                                            ^
+                                            source-code-typespec-punctuation-separator
+                                             ^
+                                             source-code-typespec-whitespace
+                                              ^^^
+                                              source-code-typespec-identifier-variable-parameter
+                                                 ^
+                                                 source-code-typespec-keyword-operator
+                                                  ^
+                                                  source-code-typespec-punctuation-separator
+                                                   ^
+                                                   source-code-typespec-whitespace
+                                                    ^^^^^^^
+                                                    source-code-typespec-keyword-operator-valueof
+                                                           ^
+                                                           source-code-typespec-whitespace
+                                                            ^^^^^
+                                                            source-code-typespec-identifier-type-built-in
+                                                                 ^
+                                                                 source-code-typespec-punctuation
+                                                                  ^
+                                                                  source-code-typespec-punctuation
+auto dec label(target: Model, text: valueof string);
+^^^^
+source-code-typespec-keyword-modifier-auto
+    ^
+    source-code-typespec-whitespace
+     ^^^
+     source-code-typespec-keyword-declaration-dec
+        ^
+        source-code-typespec-whitespace
+         ^^^^^
+         source-code-typespec-metadata-annotation
+              ^
+              source-code-typespec-punctuation
+               ^^^^^^
+               source-code-typespec-identifier-variable-parameter
+                     ^
+                     source-code-typespec-punctuation-separator
+                      ^
+                      source-code-typespec-whitespace
+                       ^^^^^
+                       source-code-typespec-identifier-type
+                            ^
+                            source-code-typespec-punctuation-separator
+                             ^
+                             source-code-typespec-whitespace
+                              ^^^^
+                              source-code-typespec-identifier-variable-parameter
+                                  ^
+                                  source-code-typespec-punctuation-separator
+                                   ^
+                                   source-code-typespec-whitespace
+                                    ^^^^^^^
+                                    source-code-typespec-keyword-operator-valueof
+                                           ^
+                                           source-code-typespec-whitespace
+                                            ^^^^^^
+                                            source-code-typespec-identifier-type-built-in
+                                                  ^
+                                                  source-code-typespec-punctuation
+                                                   ^
+                                                   source-code-typespec-punctuation
+extern fn defaultName(): valueof string;
+^^^^^^
+source-code-typespec-keyword-modifier-extern
+      ^
+      source-code-typespec-whitespace
+       ^^
+       source-code-typespec-keyword-declaration-fn
+         ^
+         source-code-typespec-whitespace
+          ^^^^^^^^^^^
+          source-code-typespec-identifier-function
+                     ^
+                     source-code-typespec-punctuation
+                      ^
+                      source-code-typespec-punctuation
+                       ^
+                       source-code-typespec-punctuation-separator
+                        ^
+                        source-code-typespec-whitespace
+                         ^^^^^^^
+                         source-code-typespec-keyword-operator-valueof
+                                ^
+                                source-code-typespec-whitespace
+                                 ^^^^^^
+                                 source-code-typespec-identifier-type-built-in
+                                       ^
+                                       source-code-typespec-punctuation
+
+scalar ipv4 extends string {
+^^^^^^
+source-code-typespec-keyword-declaration-scalar
+      ^
+      source-code-typespec-whitespace
+       ^^^^
+       source-code-typespec-identifier-type
+           ^
+           source-code-typespec-whitespace
+            ^^^^^^^
+            source-code-typespec-keyword-modifier-extends
+                   ^
+                   source-code-typespec-whitespace
+                    ^^^^^^
+                    source-code-typespec-identifier-type-built-in
+                          ^
+                          source-code-typespec-whitespace
+                           ^
+                           source-code-typespec-punctuation
+  init fromInt(value: uint32);
+^^
+source-code-typespec-whitespace
+  ^^^^
+  source-code-typespec-keyword-declaration-init
+      ^
+      source-code-typespec-whitespace
+       ^^^^^^^
+       source-code-typespec-identifier-function-constructor
+              ^
+              source-code-typespec-punctuation
+               ^^^^^
+               source-code-typespec-identifier-variable-parameter
+                    ^
+                    source-code-typespec-punctuation-separator
+                     ^
+                     source-code-typespec-whitespace
+                      ^^^^^^
+                      source-code-typespec-identifier-type-built-in
+                            ^
+                            source-code-typespec-punctuation
+                             ^
+                             source-code-typespec-punctuation
+}
+^
+source-code-typespec-punctuation
+
+#deprecated "Use Host instead"
+^^^^^^^^^^^
+source-code-typespec-metadata-preprocessor-directive
+           ^
+           source-code-typespec-whitespace
+            ^
+            source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+             ^^^^^^^^^^^^^^^^
+             source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                             ^
+                             source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+@Docs.étiquette("Serveur")
+^^^^^^^^^^^^^^^
+source-code-typespec-metadata-annotation
+               ^
+               source-code-typespec-punctuation
+                ^
+                source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                 ^^^^^^^
+                 source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                        ^
+                        source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                         ^
+                         source-code-typespec-punctuation
+model Server {
+^^^^^
+source-code-typespec-keyword-declaration-model
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^
+      source-code-typespec-identifier-type
+            ^
+            source-code-typespec-whitespace
+             ^
+             source-code-typespec-punctuation
+  address: ipv4;
+^^
+source-code-typespec-whitespace
+  ^^^^^^^
+  source-code-typespec-identifier-property
+         ^
+         source-code-typespec-punctuation-separator
+          ^
+          source-code-typespec-whitespace
+           ^^^^
+           source-code-typespec-identifier-type
+               ^
+               source-code-typespec-punctuation
+  name: string = defaultName();
+^^
+source-code-typespec-whitespace
+  ^^^^
+  source-code-typespec-identifier-property
+      ^
+      source-code-typespec-punctuation-separator
+       ^
+       source-code-typespec-whitespace
+        ^^^^^^
+        source-code-typespec-identifier-type-built-in
+              ^
+              source-code-typespec-whitespace
+               ^
+               source-code-typespec-keyword-operator
+                ^
+                source-code-typespec-whitespace
+                 ^^^^^^^^^^^
+                 source-code-typespec-identifier-function
+                            ^
+                            source-code-typespec-punctuation
+                             ^
+                             source-code-typespec-punctuation
+                              ^
+                              source-code-typespec-punctuation
+}
+^
+source-code-typespec-punctuation
+
+#suppress "deprecated" "Keep the original response shape."
+^^^^^^^^^
+source-code-typespec-metadata-preprocessor-directive
+         ^
+         source-code-typespec-whitespace
+          ^
+          source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^^^^^^^^
+           source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                     ^
+                     source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                      ^
+                      source-code-typespec-whitespace
+                       ^
+                       source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                                                         ^
+                                                         source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+@cached(60)
+^^^^^^^
+source-code-typespec-metadata-annotation
+       ^
+       source-code-typespec-punctuation
+        ^^
+        source-code-typespec-literal-number-integer
+          ^
+          source-code-typespec-punctuation
+op getServer(): Server;
+^^
+source-code-typespec-keyword-declaration-op
+  ^
+  source-code-typespec-whitespace
+   ^^^^^^^^^
+   source-code-typespec-identifier-function
+            ^
+            source-code-typespec-punctuation
+             ^
+             source-code-typespec-punctuation
+              ^
+              source-code-typespec-punctuation-separator
+               ^
+               source-code-typespec-whitespace
+                ^^^^^^
+                source-code-typespec-identifier-type
+                      ^
+                      source-code-typespec-punctuation
+
+@@doc(Server.name, "The public host name.");
+^^^^^
+source-code-typespec-metadata-annotation
+     ^
+     source-code-typespec-punctuation
+      ^^^^^^
+      source-code-typespec-identifier-type
+            ^
+            source-code-typespec-punctuation-accessor
+             ^^^^
+             source-code-typespec-identifier-property
+                 ^
+                 source-code-typespec-punctuation-separator
+                  ^
+                  source-code-typespec-whitespace
+                   ^
+                   source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^^^^^^^^^^^^^^^^^
+                    source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                                         ^
+                                         source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                                          ^
+                                          source-code-typespec-punctuation
+                                           ^
+                                           source-code-typespec-punctuation
+@@Docs.`public-name`(Server.name, "hostname");
+^^^^^^^^^^^^^^^^^^^^
+source-code-typespec-metadata-annotation
+                    ^
+                    source-code-typespec-punctuation
+                     ^^^^^^
+                     source-code-typespec-identifier-type
+                           ^
+                           source-code-typespec-punctuation-accessor
+                            ^^^^
+                            source-code-typespec-identifier-property
+                                ^
+                                source-code-typespec-punctuation-separator
+                                 ^
+                                 source-code-typespec-whitespace
+                                  ^
+                                  source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                                   ^^^^^^^^
+                                   source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                                           ^
+                                           source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                                            ^
+                                            source-code-typespec-punctuation
+                                             ^
+                                             source-code-typespec-punctuation

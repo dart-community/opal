@@ -1,0 +1,12 @@
+[
+  // Needs a worker.
+  Exposed=(Window, // The main thread
+           Worker),
+
+  SecureContext, // HTTPS only
+  Transferable
+]
+interface TaskPort {
+  [SameObject // Missing bracket
+  readonly attribute EventTarget target;
+};

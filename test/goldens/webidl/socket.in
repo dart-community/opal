@@ -1,0 +1,18 @@
+enum MessageFormat { "text", "arraybuffer" };
+
+[Exposed=(Window,Worker),
+ SecureContext]
+interface MessageSocket : EventTarget {
+  constructor(USVString endpoint,
+              optional (DOMString or sequence<DOMString>) protocols = []);
+
+  // Connection state
+  const unsigned short OPEN = 1;
+  readonly attribute unsigned short readyState;
+  readonly attribute unsigned long long bufferedAmount;
+  attribute MessageFormat format;
+
+  undefined send((ArrayBuffer or Blob or USVString) message);
+  undefined close(optional [Clamp] unsigned short code,
+                  optional USVString reason = "");
+};

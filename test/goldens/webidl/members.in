@@ -1,0 +1,36 @@
+[Exposed=Window]
+interface NamedFields {
+  getter Field? item(unsigned long index);
+  getter Field (DOMString name);
+  setter undefined (DOMString name, Field value);
+  deleter boolean (DOMString name);
+  boolean includes(Field field);
+  iterable<Field>;
+};
+
+interface Field {
+  [CEReactions, Reflect] attribute boolean required;
+  [PutForwards=value] readonly attribute FieldLabel label;
+  stringifier attribute DOMString value;
+};
+
+interface FieldErrors {
+  readonly maplike<DOMString, DOMString>;
+};
+
+interface FieldNames {
+  setlike<DOMString>;
+};
+
+[Exposed=*]
+namespace console {
+  undefined log(any... data);
+  undefined count(optional DOMString label = "default");
+};
+
+[Exposed=(Window, Worker,
+          PaintWorklet, LayoutWorklet)]
+partial namespace CSS {
+  CSSUnitValue Q(double value);
+  CSSUnitValue Hz(double value);
+};

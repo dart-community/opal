@@ -1,0 +1,348 @@
+enum MessageFormat { "text", "arraybuffer" };
+^^^^
+source-code-webidl-keyword-declaration-enum
+    ^
+    source-code-webidl-whitespace
+     ^^^^^^^^^^^^^
+     source-code-webidl-identifier-type
+                  ^
+                  source-code-webidl-whitespace
+                   ^
+                   source-code-webidl-punctuation
+                    ^
+                    source-code-webidl-whitespace
+                     ^
+                     source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                      ^^^^
+                      source-code-webidl-literal-string-quoted-double-literal-string-unquoted
+                          ^
+                          source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-end
+                           ^
+                           source-code-webidl-punctuation-separator
+                            ^
+                            source-code-webidl-whitespace
+                             ^
+                             source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                              ^^^^^^^^^^^
+                              source-code-webidl-literal-string-quoted-double-literal-string-unquoted
+                                         ^
+                                         source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                          ^
+                                          source-code-webidl-whitespace
+                                           ^
+                                           source-code-webidl-punctuation
+                                            ^
+                                            source-code-webidl-punctuation
+
+[Exposed=(Window,Worker),
+^
+source-code-webidl-punctuation
+ ^^^^^^^
+ source-code-webidl-metadata-annotation
+        ^
+        source-code-webidl-keyword-operator
+         ^
+         source-code-webidl-punctuation
+          ^^^^^^
+          source-code-webidl-identifier
+                ^
+                source-code-webidl-punctuation-separator
+                 ^^^^^^
+                 source-code-webidl-identifier
+                       ^
+                       source-code-webidl-punctuation
+                        ^
+                        source-code-webidl-punctuation-separator
+ SecureContext]
+^
+source-code-webidl-whitespace
+ ^^^^^^^^^^^^^
+ source-code-webidl-metadata-annotation
+              ^
+              source-code-webidl-punctuation
+interface MessageSocket : EventTarget {
+^^^^^^^^^
+source-code-webidl-keyword-declaration-interface
+         ^
+         source-code-webidl-whitespace
+          ^^^^^^^^^^^^^
+          source-code-webidl-identifier-type
+                       ^
+                       source-code-webidl-whitespace
+                        ^
+                        source-code-webidl-punctuation-separator
+                         ^
+                         source-code-webidl-whitespace
+                          ^^^^^^^^^^^
+                          source-code-webidl-identifier-type
+                                     ^
+                                     source-code-webidl-whitespace
+                                      ^
+                                      source-code-webidl-punctuation
+  constructor(USVString endpoint,
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^
+  source-code-webidl-identifier-function-constructor
+             ^
+             source-code-webidl-punctuation
+              ^^^^^^^^^
+              source-code-webidl-identifier-type-built-in
+                       ^
+                       source-code-webidl-whitespace
+                        ^^^^^^^^
+                        source-code-webidl-identifier-variable-parameter
+                                ^
+                                source-code-webidl-punctuation-separator
+              optional (DOMString or sequence<DOMString>) protocols = []);
+^^^^^^^^^^^^^^
+source-code-webidl-whitespace
+              ^^^^^^^^
+              source-code-webidl-keyword-modifier-optional
+                      ^
+                      source-code-webidl-whitespace
+                       ^
+                       source-code-webidl-punctuation
+                        ^^^^^^^^^
+                        source-code-webidl-identifier-type-built-in
+                                 ^
+                                 source-code-webidl-whitespace
+                                  ^^
+                                  source-code-webidl-keyword-operator
+                                    ^
+                                    source-code-webidl-whitespace
+                                     ^^^^^^^^
+                                     source-code-webidl-identifier-type-built-in
+                                             ^
+                                             source-code-webidl-punctuation
+                                              ^^^^^^^^^
+                                              source-code-webidl-identifier-type-built-in
+                                                       ^
+                                                       source-code-webidl-punctuation
+                                                        ^
+                                                        source-code-webidl-punctuation
+                                                         ^
+                                                         source-code-webidl-whitespace
+                                                          ^^^^^^^^^
+                                                          source-code-webidl-identifier-variable-parameter
+                                                                   ^
+                                                                   source-code-webidl-whitespace
+                                                                    ^
+                                                                    source-code-webidl-keyword-operator
+                                                                     ^
+                                                                     source-code-webidl-whitespace
+                                                                      ^
+                                                                      source-code-webidl-punctuation
+                                                                       ^
+                                                                       source-code-webidl-punctuation
+                                                                        ^
+                                                                        source-code-webidl-punctuation
+                                                                         ^
+                                                                         source-code-webidl-punctuation
+
+  // Connection state
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^^^^^^^^^
+  source-code-webidl-comment-line
+  const unsigned short OPEN = 1;
+^^
+source-code-webidl-whitespace
+  ^^^^^
+  source-code-webidl-keyword-declaration-const
+       ^
+       source-code-webidl-whitespace
+        ^^^^^^^^
+        source-code-webidl-identifier-type-built-in
+                ^
+                source-code-webidl-whitespace
+                 ^^^^^
+                 source-code-webidl-identifier-type-built-in
+                      ^
+                      source-code-webidl-whitespace
+                       ^^^^
+                       source-code-webidl-identifier-special-constant
+                           ^
+                           source-code-webidl-whitespace
+                            ^
+                            source-code-webidl-keyword-operator
+                             ^
+                             source-code-webidl-whitespace
+                              ^
+                              source-code-webidl-literal-number-integer
+                               ^
+                               source-code-webidl-punctuation
+  readonly attribute unsigned short readyState;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^
+  source-code-webidl-keyword-modifier-readonly
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^^^
+           source-code-webidl-keyword-declaration-attribute
+                    ^
+                    source-code-webidl-whitespace
+                     ^^^^^^^^
+                     source-code-webidl-identifier-type-built-in
+                             ^
+                             source-code-webidl-whitespace
+                              ^^^^^
+                              source-code-webidl-identifier-type-built-in
+                                   ^
+                                   source-code-webidl-whitespace
+                                    ^^^^^^^^^^
+                                    source-code-webidl-identifier-property
+                                              ^
+                                              source-code-webidl-punctuation
+  readonly attribute unsigned long long bufferedAmount;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^
+  source-code-webidl-keyword-modifier-readonly
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^^^
+           source-code-webidl-keyword-declaration-attribute
+                    ^
+                    source-code-webidl-whitespace
+                     ^^^^^^^^
+                     source-code-webidl-identifier-type-built-in
+                             ^
+                             source-code-webidl-whitespace
+                              ^^^^
+                              source-code-webidl-identifier-type-built-in
+                                  ^
+                                  source-code-webidl-whitespace
+                                   ^^^^
+                                   source-code-webidl-identifier-type-built-in
+                                       ^
+                                       source-code-webidl-whitespace
+                                        ^^^^^^^^^^^^^^
+                                        source-code-webidl-identifier-property
+                                                      ^
+                                                      source-code-webidl-punctuation
+  attribute MessageFormat format;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-keyword-declaration-attribute
+           ^
+           source-code-webidl-whitespace
+            ^^^^^^^^^^^^^
+            source-code-webidl-identifier-type
+                         ^
+                         source-code-webidl-whitespace
+                          ^^^^^^
+                          source-code-webidl-identifier-property
+                                ^
+                                source-code-webidl-punctuation
+
+  undefined send((ArrayBuffer or Blob or USVString) message);
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^
+            source-code-webidl-identifier-function
+                ^
+                source-code-webidl-punctuation
+                 ^
+                 source-code-webidl-punctuation
+                  ^^^^^^^^^^^
+                  source-code-webidl-identifier-type-built-in
+                             ^
+                             source-code-webidl-whitespace
+                              ^^
+                              source-code-webidl-keyword-operator
+                                ^
+                                source-code-webidl-whitespace
+                                 ^^^^
+                                 source-code-webidl-identifier-type
+                                     ^
+                                     source-code-webidl-whitespace
+                                      ^^
+                                      source-code-webidl-keyword-operator
+                                        ^
+                                        source-code-webidl-whitespace
+                                         ^^^^^^^^^
+                                         source-code-webidl-identifier-type-built-in
+                                                  ^
+                                                  source-code-webidl-punctuation
+                                                   ^
+                                                   source-code-webidl-whitespace
+                                                    ^^^^^^^
+                                                    source-code-webidl-identifier-variable-parameter
+                                                           ^
+                                                           source-code-webidl-punctuation
+                                                            ^
+                                                            source-code-webidl-punctuation
+  undefined close(optional [Clamp] unsigned short code,
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^^
+            source-code-webidl-identifier-function
+                 ^
+                 source-code-webidl-punctuation
+                  ^^^^^^^^
+                  source-code-webidl-keyword-modifier-optional
+                          ^
+                          source-code-webidl-whitespace
+                           ^
+                           source-code-webidl-punctuation
+                            ^^^^^
+                            source-code-webidl-metadata-annotation
+                                 ^
+                                 source-code-webidl-punctuation
+                                  ^
+                                  source-code-webidl-whitespace
+                                   ^^^^^^^^
+                                   source-code-webidl-identifier-type-built-in
+                                           ^
+                                           source-code-webidl-whitespace
+                                            ^^^^^
+                                            source-code-webidl-identifier-type-built-in
+                                                 ^
+                                                 source-code-webidl-whitespace
+                                                  ^^^^
+                                                  source-code-webidl-identifier-variable-parameter
+                                                      ^
+                                                      source-code-webidl-punctuation-separator
+                  optional USVString reason = "");
+^^^^^^^^^^^^^^^^^^
+source-code-webidl-whitespace
+                  ^^^^^^^^
+                  source-code-webidl-keyword-modifier-optional
+                          ^
+                          source-code-webidl-whitespace
+                           ^^^^^^^^^
+                           source-code-webidl-identifier-type-built-in
+                                    ^
+                                    source-code-webidl-whitespace
+                                     ^^^^^^
+                                     source-code-webidl-identifier-variable-parameter
+                                           ^
+                                           source-code-webidl-whitespace
+                                            ^
+                                            source-code-webidl-keyword-operator
+                                             ^
+                                             source-code-webidl-whitespace
+                                              ^
+                                              source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                                               ^
+                                               source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                                ^
+                                                source-code-webidl-punctuation
+                                                 ^
+                                                 source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation

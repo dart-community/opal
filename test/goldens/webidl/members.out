@@ -1,0 +1,522 @@
+[Exposed=Window]
+^
+source-code-webidl-punctuation
+ ^^^^^^^
+ source-code-webidl-metadata-annotation
+        ^
+        source-code-webidl-keyword-operator
+         ^^^^^^
+         source-code-webidl-identifier
+               ^
+               source-code-webidl-punctuation
+interface NamedFields {
+^^^^^^^^^
+source-code-webidl-keyword-declaration-interface
+         ^
+         source-code-webidl-whitespace
+          ^^^^^^^^^^^
+          source-code-webidl-identifier-type
+                     ^
+                     source-code-webidl-whitespace
+                      ^
+                      source-code-webidl-punctuation
+  getter Field? item(unsigned long index);
+^^
+source-code-webidl-whitespace
+  ^^^^^^
+  source-code-webidl-keyword-modifier-getter
+        ^
+        source-code-webidl-whitespace
+         ^^^^^
+         source-code-webidl-identifier-type
+              ^
+              source-code-webidl-keyword-operator
+               ^
+               source-code-webidl-whitespace
+                ^^^^
+                source-code-webidl-identifier-function
+                    ^
+                    source-code-webidl-punctuation
+                     ^^^^^^^^
+                     source-code-webidl-identifier-type-built-in
+                             ^
+                             source-code-webidl-whitespace
+                              ^^^^
+                              source-code-webidl-identifier-type-built-in
+                                  ^
+                                  source-code-webidl-whitespace
+                                   ^^^^^
+                                   source-code-webidl-identifier-variable-parameter
+                                        ^
+                                        source-code-webidl-punctuation
+                                         ^
+                                         source-code-webidl-punctuation
+  getter Field (DOMString name);
+^^
+source-code-webidl-whitespace
+  ^^^^^^
+  source-code-webidl-keyword-modifier-getter
+        ^
+        source-code-webidl-whitespace
+         ^^^^^
+         source-code-webidl-identifier-type
+              ^
+              source-code-webidl-whitespace
+               ^
+               source-code-webidl-punctuation
+                ^^^^^^^^^
+                source-code-webidl-identifier-type-built-in
+                         ^
+                         source-code-webidl-whitespace
+                          ^^^^
+                          source-code-webidl-identifier-variable-parameter
+                              ^
+                              source-code-webidl-punctuation
+                               ^
+                               source-code-webidl-punctuation
+  setter undefined (DOMString name, Field value);
+^^
+source-code-webidl-whitespace
+  ^^^^^^
+  source-code-webidl-keyword-modifier-setter
+        ^
+        source-code-webidl-whitespace
+         ^^^^^^^^^
+         source-code-webidl-identifier-type-built-in
+                  ^
+                  source-code-webidl-whitespace
+                   ^
+                   source-code-webidl-punctuation
+                    ^^^^^^^^^
+                    source-code-webidl-identifier-type-built-in
+                             ^
+                             source-code-webidl-whitespace
+                              ^^^^
+                              source-code-webidl-identifier-variable-parameter
+                                  ^
+                                  source-code-webidl-punctuation-separator
+                                   ^
+                                   source-code-webidl-whitespace
+                                    ^^^^^
+                                    source-code-webidl-identifier-type
+                                         ^
+                                         source-code-webidl-whitespace
+                                          ^^^^^
+                                          source-code-webidl-identifier-variable-parameter
+                                               ^
+                                               source-code-webidl-punctuation
+                                                ^
+                                                source-code-webidl-punctuation
+  deleter boolean (DOMString name);
+^^
+source-code-webidl-whitespace
+  ^^^^^^^
+  source-code-webidl-keyword-modifier-deleter
+         ^
+         source-code-webidl-whitespace
+          ^^^^^^^
+          source-code-webidl-identifier-type-built-in
+                 ^
+                 source-code-webidl-whitespace
+                  ^
+                  source-code-webidl-punctuation
+                   ^^^^^^^^^
+                   source-code-webidl-identifier-type-built-in
+                            ^
+                            source-code-webidl-whitespace
+                             ^^^^
+                             source-code-webidl-identifier-variable-parameter
+                                 ^
+                                 source-code-webidl-punctuation
+                                  ^
+                                  source-code-webidl-punctuation
+  boolean includes(Field field);
+^^
+source-code-webidl-whitespace
+  ^^^^^^^
+  source-code-webidl-identifier-type-built-in
+         ^
+         source-code-webidl-whitespace
+          ^^^^^^^^
+          source-code-webidl-identifier-function
+                  ^
+                  source-code-webidl-punctuation
+                   ^^^^^
+                   source-code-webidl-identifier-type
+                        ^
+                        source-code-webidl-whitespace
+                         ^^^^^
+                         source-code-webidl-identifier-variable-parameter
+                              ^
+                              source-code-webidl-punctuation
+                               ^
+                               source-code-webidl-punctuation
+  iterable<Field>;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^
+  source-code-webidl-keyword-declaration-iterable
+          ^
+          source-code-webidl-punctuation
+           ^^^^^
+           source-code-webidl-identifier-type
+                ^
+                source-code-webidl-punctuation
+                 ^
+                 source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+interface Field {
+^^^^^^^^^
+source-code-webidl-keyword-declaration-interface
+         ^
+         source-code-webidl-whitespace
+          ^^^^^
+          source-code-webidl-identifier-type
+               ^
+               source-code-webidl-whitespace
+                ^
+                source-code-webidl-punctuation
+  [CEReactions, Reflect] attribute boolean required;
+^^
+source-code-webidl-whitespace
+  ^
+  source-code-webidl-punctuation
+   ^^^^^^^^^^^
+   source-code-webidl-metadata-annotation
+              ^
+              source-code-webidl-punctuation-separator
+               ^
+               source-code-webidl-whitespace
+                ^^^^^^^
+                source-code-webidl-metadata-annotation
+                       ^
+                       source-code-webidl-punctuation
+                        ^
+                        source-code-webidl-whitespace
+                         ^^^^^^^^^
+                         source-code-webidl-keyword-declaration-attribute
+                                  ^
+                                  source-code-webidl-whitespace
+                                   ^^^^^^^
+                                   source-code-webidl-identifier-type-built-in
+                                          ^
+                                          source-code-webidl-whitespace
+                                           ^^^^^^^^
+                                           source-code-webidl-identifier-property
+                                                   ^
+                                                   source-code-webidl-punctuation
+  [PutForwards=value] readonly attribute FieldLabel label;
+^^
+source-code-webidl-whitespace
+  ^
+  source-code-webidl-punctuation
+   ^^^^^^^^^^^
+   source-code-webidl-metadata-annotation
+              ^
+              source-code-webidl-keyword-operator
+               ^^^^^
+               source-code-webidl-identifier
+                    ^
+                    source-code-webidl-punctuation
+                     ^
+                     source-code-webidl-whitespace
+                      ^^^^^^^^
+                      source-code-webidl-keyword-modifier-readonly
+                              ^
+                              source-code-webidl-whitespace
+                               ^^^^^^^^^
+                               source-code-webidl-keyword-declaration-attribute
+                                        ^
+                                        source-code-webidl-whitespace
+                                         ^^^^^^^^^^
+                                         source-code-webidl-identifier-type
+                                                   ^
+                                                   source-code-webidl-whitespace
+                                                    ^^^^^
+                                                    source-code-webidl-identifier-property
+                                                         ^
+                                                         source-code-webidl-punctuation
+  stringifier attribute DOMString value;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^
+  source-code-webidl-keyword-modifier-stringifier
+             ^
+             source-code-webidl-whitespace
+              ^^^^^^^^^
+              source-code-webidl-keyword-declaration-attribute
+                       ^
+                       source-code-webidl-whitespace
+                        ^^^^^^^^^
+                        source-code-webidl-identifier-type-built-in
+                                 ^
+                                 source-code-webidl-whitespace
+                                  ^^^^^
+                                  source-code-webidl-identifier-property
+                                       ^
+                                       source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+interface FieldErrors {
+^^^^^^^^^
+source-code-webidl-keyword-declaration-interface
+         ^
+         source-code-webidl-whitespace
+          ^^^^^^^^^^^
+          source-code-webidl-identifier-type
+                     ^
+                     source-code-webidl-whitespace
+                      ^
+                      source-code-webidl-punctuation
+  readonly maplike<DOMString, DOMString>;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^
+  source-code-webidl-keyword-modifier-readonly
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^
+           source-code-webidl-keyword-declaration-maplike
+                  ^
+                  source-code-webidl-punctuation
+                   ^^^^^^^^^
+                   source-code-webidl-identifier-type-built-in
+                            ^
+                            source-code-webidl-punctuation-separator
+                             ^
+                             source-code-webidl-whitespace
+                              ^^^^^^^^^
+                              source-code-webidl-identifier-type-built-in
+                                       ^
+                                       source-code-webidl-punctuation
+                                        ^
+                                        source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+interface FieldNames {
+^^^^^^^^^
+source-code-webidl-keyword-declaration-interface
+         ^
+         source-code-webidl-whitespace
+          ^^^^^^^^^^
+          source-code-webidl-identifier-type
+                    ^
+                    source-code-webidl-whitespace
+                     ^
+                     source-code-webidl-punctuation
+  setlike<DOMString>;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^
+  source-code-webidl-keyword-declaration-setlike
+         ^
+         source-code-webidl-punctuation
+          ^^^^^^^^^
+          source-code-webidl-identifier-type-built-in
+                   ^
+                   source-code-webidl-punctuation
+                    ^
+                    source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+[Exposed=*]
+^
+source-code-webidl-punctuation
+ ^^^^^^^
+ source-code-webidl-metadata-annotation
+        ^
+        source-code-webidl-keyword-operator
+         ^
+         source-code-webidl-keyword-operator
+          ^
+          source-code-webidl-punctuation
+namespace console {
+^^^^^^^^^
+source-code-webidl-keyword-declaration-namespace
+         ^
+         source-code-webidl-whitespace
+          ^^^^^^^
+          source-code-webidl-identifier
+                 ^
+                 source-code-webidl-whitespace
+                  ^
+                  source-code-webidl-punctuation
+  undefined log(any... data);
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^
+            source-code-webidl-identifier-function
+               ^
+               source-code-webidl-punctuation
+                ^^^
+                source-code-webidl-identifier-type-built-in
+                   ^^^
+                   source-code-webidl-keyword-operator
+                      ^
+                      source-code-webidl-whitespace
+                       ^^^^
+                       source-code-webidl-identifier-variable-parameter
+                           ^
+                           source-code-webidl-punctuation
+                            ^
+                            source-code-webidl-punctuation
+  undefined count(optional DOMString label = "default");
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^^
+            source-code-webidl-identifier-function
+                 ^
+                 source-code-webidl-punctuation
+                  ^^^^^^^^
+                  source-code-webidl-keyword-modifier-optional
+                          ^
+                          source-code-webidl-whitespace
+                           ^^^^^^^^^
+                           source-code-webidl-identifier-type-built-in
+                                    ^
+                                    source-code-webidl-whitespace
+                                     ^^^^^
+                                     source-code-webidl-identifier-variable-parameter
+                                          ^
+                                          source-code-webidl-whitespace
+                                           ^
+                                           source-code-webidl-keyword-operator
+                                            ^
+                                            source-code-webidl-whitespace
+                                             ^
+                                             source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                                              ^^^^^^^
+                                              source-code-webidl-literal-string-quoted-double-literal-string-unquoted
+                                                     ^
+                                                     source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-end
+                                                      ^
+                                                      source-code-webidl-punctuation
+                                                       ^
+                                                       source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+[Exposed=(Window, Worker,
+^
+source-code-webidl-punctuation
+ ^^^^^^^
+ source-code-webidl-metadata-annotation
+        ^
+        source-code-webidl-keyword-operator
+         ^
+         source-code-webidl-punctuation
+          ^^^^^^
+          source-code-webidl-identifier
+                ^
+                source-code-webidl-punctuation-separator
+                 ^
+                 source-code-webidl-whitespace
+                  ^^^^^^
+                  source-code-webidl-identifier
+                        ^
+                        source-code-webidl-punctuation-separator
+          PaintWorklet, LayoutWorklet)]
+^^^^^^^^^^
+source-code-webidl-whitespace
+          ^^^^^^^^^^^^
+          source-code-webidl-identifier
+                      ^
+                      source-code-webidl-punctuation-separator
+                       ^
+                       source-code-webidl-whitespace
+                        ^^^^^^^^^^^^^
+                        source-code-webidl-identifier
+                                     ^
+                                     source-code-webidl-punctuation
+                                      ^
+                                      source-code-webidl-punctuation
+partial namespace CSS {
+^^^^^^^
+source-code-webidl-keyword-modifier-partial
+       ^
+       source-code-webidl-whitespace
+        ^^^^^^^^^
+        source-code-webidl-keyword-declaration-namespace
+                 ^
+                 source-code-webidl-whitespace
+                  ^^^
+                  source-code-webidl-identifier-type
+                     ^
+                     source-code-webidl-whitespace
+                      ^
+                      source-code-webidl-punctuation
+  CSSUnitValue Q(double value);
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^^
+  source-code-webidl-identifier-type
+              ^
+              source-code-webidl-whitespace
+               ^
+               source-code-webidl-identifier-function
+                ^
+                source-code-webidl-punctuation
+                 ^^^^^^
+                 source-code-webidl-identifier-type-built-in
+                       ^
+                       source-code-webidl-whitespace
+                        ^^^^^
+                        source-code-webidl-identifier-variable-parameter
+                             ^
+                             source-code-webidl-punctuation
+                              ^
+                              source-code-webidl-punctuation
+  CSSUnitValue Hz(double value);
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^^
+  source-code-webidl-identifier-type
+              ^
+              source-code-webidl-whitespace
+               ^^
+               source-code-webidl-identifier-function
+                 ^
+                 source-code-webidl-punctuation
+                  ^^^^^^
+                  source-code-webidl-identifier-type-built-in
+                        ^
+                        source-code-webidl-whitespace
+                         ^^^^^
+                         source-code-webidl-identifier-variable-parameter
+                              ^
+                              source-code-webidl-punctuation
+                               ^
+                               source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation

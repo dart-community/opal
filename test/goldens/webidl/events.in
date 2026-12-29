@@ -1,0 +1,23 @@
+callback interface EventListener {
+  undefined handleEvent(Event event);
+};
+
+callback ErrorHandler = undefined (DOMString message, USVString origin);
+
+dictionary ListenerOptions : EventListenerOptions {
+  required DOMString type;
+  boolean once = false;
+  AbortSignal? signal = null;
+};
+
+interface mixin EventDispatcher {
+  attribute ErrorHandler? onerror;
+  undefined listen(ListenerOptions options, EventListener? callback);
+};
+
+partial interface Document {
+  readonly attribute USVString URL;
+  [SameObject] readonly attribute EventTarget events;
+  DOMString? lookupPrefix(DOMString? namespace);
+};
+Document includes EventDispatcher;

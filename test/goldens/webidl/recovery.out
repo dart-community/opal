@@ -1,0 +1,234 @@
+[Exposed=(Window,Worker
+^
+source-code-webidl-punctuation
+ ^^^^^^^
+ source-code-webidl-metadata-annotation
+        ^
+        source-code-webidl-keyword-operator
+         ^
+         source-code-webidl-punctuation
+          ^^^^^^
+          source-code-webidl-identifier
+                ^
+                source-code-webidl-punctuation-separator
+                 ^^^^^^
+                 source-code-webidl-identifier
+interface Draft {
+^^^^^^^^^
+source-code-webidl-keyword-declaration-interface
+         ^
+         source-code-webidl-whitespace
+          ^^^^^
+          source-code-webidl-identifier-type
+               ^
+               source-code-webidl-whitespace
+                ^
+                source-code-webidl-punctuation
+  [SecureContext
+^^
+source-code-webidl-whitespace
+  ^
+  source-code-webidl-punctuation
+   ^^^^^^^^^^^^^
+   source-code-webidl-metadata-annotation
+  constructor();
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^^^
+  source-code-webidl-identifier-function-constructor
+             ^
+             source-code-webidl-punctuation
+              ^
+              source-code-webidl-punctuation
+               ^
+               source-code-webidl-punctuation
+  [SameObject
+^^
+source-code-webidl-whitespace
+  ^
+  source-code-webidl-punctuation
+   ^^^^^^^^^^
+   source-code-webidl-metadata-annotation
+  readonly attribute Document owner;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^
+  source-code-webidl-keyword-modifier-readonly
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^^^
+           source-code-webidl-keyword-declaration-attribute
+                    ^
+                    source-code-webidl-whitespace
+                     ^^^^^^^^
+                     source-code-webidl-identifier-type
+                             ^
+                             source-code-webidl-whitespace
+                              ^^^^^
+                              source-code-webidl-identifier-property
+                                   ^
+                                   source-code-webidl-punctuation
+  [NewObject
+^^
+source-code-webidl-whitespace
+  ^
+  source-code-webidl-punctuation
+   ^^^^^^^^^
+   source-code-webidl-metadata-annotation
+  Promise<Blob> toBlob();
+^^
+source-code-webidl-whitespace
+  ^^^^^^^
+  source-code-webidl-identifier-type-built-in
+         ^
+         source-code-webidl-punctuation
+          ^^^^
+          source-code-webidl-identifier-type
+              ^
+              source-code-webidl-punctuation
+               ^
+               source-code-webidl-whitespace
+                ^^^^^^
+                source-code-webidl-identifier-function
+                      ^
+                      source-code-webidl-punctuation
+                       ^
+                       source-code-webidl-punctuation
+                        ^
+                        source-code-webidl-punctuation
+  undefined save(optional DOMString name = "Untitled
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^
+            source-code-webidl-identifier-function
+                ^
+                source-code-webidl-punctuation
+                 ^^^^^^^^
+                 source-code-webidl-keyword-modifier-optional
+                         ^
+                         source-code-webidl-whitespace
+                          ^^^^^^^^^
+                          source-code-webidl-identifier-type-built-in
+                                   ^
+                                   source-code-webidl-whitespace
+                                    ^^^^
+                                    source-code-webidl-identifier-variable-parameter
+                                        ^
+                                        source-code-webidl-whitespace
+                                         ^
+                                         source-code-webidl-keyword-operator
+                                          ^
+                                          source-code-webidl-whitespace
+                                           ^
+                                           source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                                            ^^^^^^^^
+                                            source-code-webidl-literal-string-quoted-double-literal-string-unquoted
+  );
+^^
+source-code-webidl-whitespace
+  ^
+  source-code-webidl-punctuation
+   ^
+   source-code-webidl-punctuation
+  undefined update(sequence<DOMString names;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^^^
+            source-code-webidl-identifier-function
+                  ^
+                  source-code-webidl-punctuation
+                   ^^^^^^^^
+                   source-code-webidl-identifier-type-built-in
+                           ^
+                           source-code-webidl-punctuation
+                            ^^^^^^^^^
+                            source-code-webidl-identifier-type-built-in
+                                     ^
+                                     source-code-webidl-whitespace
+                                      ^^^^^
+                                      source-code-webidl-identifier-variable-parameter
+                                           ^
+                                           source-code-webidl-punctuation
+  boolean isSaved();
+^^
+source-code-webidl-whitespace
+  ^^^^^^^
+  source-code-webidl-identifier-type-built-in
+         ^
+         source-code-webidl-whitespace
+          ^^^^^^^
+          source-code-webidl-identifier-function
+                 ^
+                 source-code-webidl-punctuation
+                  ^
+                  source-code-webidl-punctuation
+                   ^
+                   source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation
+
+dictionary DraftOptions {
+^^^^^^^^^^
+source-code-webidl-keyword-declaration-dictionary
+          ^
+          source-code-webidl-whitespace
+           ^^^^^^^^^^^^
+           source-code-webidl-identifier-type
+                       ^
+                       source-code-webidl-whitespace
+                        ^
+                        source-code-webidl-punctuation
+  DOMString title = "Missing quote
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^^
+            source-code-webidl-identifier-property
+                 ^
+                 source-code-webidl-whitespace
+                  ^
+                  source-code-webidl-keyword-operator
+                   ^
+                   source-code-webidl-whitespace
+                    ^
+                    source-code-webidl-literal-string-quoted-double-literal-string-quoted-double-begin
+                     ^^^^^^^^^^^^^
+                     source-code-webidl-literal-string-quoted-double-literal-string-unquoted
+  boolean publish = false;
+^^
+source-code-webidl-whitespace
+  ^^^^^^^
+  source-code-webidl-identifier-type-built-in
+         ^
+         source-code-webidl-whitespace
+          ^^^^^^^
+          source-code-webidl-identifier-property
+                 ^
+                 source-code-webidl-whitespace
+                  ^
+                  source-code-webidl-keyword-operator
+                   ^
+                   source-code-webidl-whitespace
+                    ^^^^^
+                    source-code-webidl-literal-boolean-false
+                         ^
+                         source-code-webidl-punctuation
+};
+^
+source-code-webidl-punctuation
+ ^
+ source-code-webidl-punctuation

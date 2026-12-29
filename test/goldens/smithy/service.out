@@ -1,0 +1,297 @@
+$version: "2.0"
+^^^^^^^^
+source-code-smithy-metadata-preprocessor-directive
+        ^
+        source-code-smithy-punctuation-separator
+         ^
+         source-code-smithy-whitespace
+          ^
+          source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^
+           source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+              ^
+              source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+$operationInputSuffix: "Request"
+^^^^^^^^^^^^^^^^^^^^^
+source-code-smithy-metadata-preprocessor-directive
+                     ^
+                     source-code-smithy-punctuation-separator
+                      ^
+                      source-code-smithy-whitespace
+                       ^
+                       source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                        ^^^^^^^
+                        source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                               ^
+                               source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+
+namespace example.weather
+^^^^^^^^^
+source-code-smithy-keyword-declaration-namespace
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier
+                 ^
+                 source-code-smithy-punctuation-accessor
+                  ^^^^^^^
+                  source-code-smithy-identifier
+
+use example.errors#CityNotFound
+^^^
+source-code-smithy-keyword-declaration-use
+   ^
+   source-code-smithy-whitespace
+    ^^^^^^^
+    source-code-smithy-identifier
+           ^
+           source-code-smithy-punctuation-accessor
+            ^^^^^^
+            source-code-smithy-identifier
+                  ^
+                  source-code-smithy-punctuation-accessor
+                   ^^^^^^^^^^^^
+                   source-code-smithy-identifier-type
+
+/// Weather observations by city.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-smithy-comment-block-doc
+service Weather {
+^^^^^^^
+source-code-smithy-keyword-declaration-service
+       ^
+       source-code-smithy-whitespace
+        ^^^^^^^
+        source-code-smithy-identifier-type
+               ^
+               source-code-smithy-whitespace
+                ^
+                source-code-smithy-punctuation
+    version: "2025-03-01"
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^
+    source-code-smithy-identifier-property
+           ^
+           source-code-smithy-punctuation-separator
+            ^
+            source-code-smithy-whitespace
+             ^
+             source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+              ^^^^^^^^^^
+              source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                        ^
+                        source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+    resources: [City]
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^
+    source-code-smithy-identifier-property
+             ^
+             source-code-smithy-punctuation-separator
+              ^
+              source-code-smithy-whitespace
+               ^
+               source-code-smithy-punctuation
+                ^^^^
+                source-code-smithy-identifier-type
+                    ^
+                    source-code-smithy-punctuation
+}
+^
+source-code-smithy-punctuation
+
+resource City {
+^^^^^^^^
+source-code-smithy-keyword-declaration-resource
+        ^
+        source-code-smithy-whitespace
+         ^^^^
+         source-code-smithy-identifier-type
+             ^
+             source-code-smithy-whitespace
+              ^
+              source-code-smithy-punctuation
+    identifiers: { cityId: CityId }
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^^^
+    source-code-smithy-identifier-property
+               ^
+               source-code-smithy-punctuation-separator
+                ^
+                source-code-smithy-whitespace
+                 ^
+                 source-code-smithy-punctuation
+                  ^
+                  source-code-smithy-whitespace
+                   ^^^^^^
+                   source-code-smithy-identifier-property
+                         ^
+                         source-code-smithy-punctuation-separator
+                          ^
+                          source-code-smithy-whitespace
+                           ^^^^^^
+                           source-code-smithy-identifier-type
+                                 ^
+                                 source-code-smithy-whitespace
+                                  ^
+                                  source-code-smithy-punctuation
+    read: GetCity
+^^^^
+source-code-smithy-whitespace
+    ^^^^
+    source-code-smithy-identifier-property
+        ^
+        source-code-smithy-punctuation-separator
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier-type
+    list: ListCities
+^^^^
+source-code-smithy-whitespace
+    ^^^^
+    source-code-smithy-identifier-property
+        ^
+        source-code-smithy-punctuation-separator
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^^^^
+          source-code-smithy-identifier-type
+}
+^
+source-code-smithy-punctuation
+
+@readonly
+^^^^^^^^^
+source-code-smithy-metadata-annotation
+@http(method: "GET", uri: "/cities/{cityId}", code: 200)
+^^^^^
+source-code-smithy-metadata-annotation
+     ^
+     source-code-smithy-punctuation
+      ^^^^^^
+      source-code-smithy-identifier-property
+            ^
+            source-code-smithy-punctuation-separator
+             ^
+             source-code-smithy-whitespace
+              ^
+              source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+               ^^^
+               source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                  ^
+                  source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+                   ^
+                   source-code-smithy-punctuation-separator
+                    ^
+                    source-code-smithy-whitespace
+                     ^^^
+                     source-code-smithy-identifier-property
+                        ^
+                        source-code-smithy-punctuation-separator
+                         ^
+                         source-code-smithy-whitespace
+                          ^
+                          source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                           ^^^^^^^^^^^^^^^^
+                           source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                                           ^
+                                           source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+                                            ^
+                                            source-code-smithy-punctuation-separator
+                                             ^
+                                             source-code-smithy-whitespace
+                                              ^^^^
+                                              source-code-smithy-identifier-property
+                                                  ^
+                                                  source-code-smithy-punctuation-separator
+                                                   ^
+                                                   source-code-smithy-whitespace
+                                                    ^^^
+                                                    source-code-smithy-literal-number-integer
+                                                       ^
+                                                       source-code-smithy-punctuation
+operation GetCity {
+^^^^^^^^^
+source-code-smithy-keyword-declaration-operation
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier-type
+                 ^
+                 source-code-smithy-whitespace
+                  ^
+                  source-code-smithy-punctuation
+    input := for City {
+^^^^
+source-code-smithy-whitespace
+    ^^^^^
+    source-code-smithy-identifier-property
+         ^
+         source-code-smithy-whitespace
+          ^^
+          source-code-smithy-keyword-operator
+            ^
+            source-code-smithy-whitespace
+             ^^^
+             source-code-smithy-keyword-modifier-for
+                ^
+                source-code-smithy-whitespace
+                 ^^^^
+                 source-code-smithy-identifier-type
+                     ^
+                     source-code-smithy-whitespace
+                      ^
+                      source-code-smithy-punctuation
+        @required @httpLabel
+^^^^^^^^
+source-code-smithy-whitespace
+        ^^^^^^^^^
+        source-code-smithy-metadata-annotation
+                 ^
+                 source-code-smithy-whitespace
+                  ^^^^^^^^^^
+                  source-code-smithy-metadata-annotation
+        $cityId
+^^^^^^^^
+source-code-smithy-whitespace
+        ^
+        source-code-smithy-punctuation-accessor
+         ^^^^^^
+         source-code-smithy-identifier-property
+    }
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-punctuation
+    output: CitySummary
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^
+    source-code-smithy-identifier-property
+          ^
+          source-code-smithy-punctuation-separator
+           ^
+           source-code-smithy-whitespace
+            ^^^^^^^^^^^
+            source-code-smithy-identifier-type
+    errors: [CityNotFound]
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^
+    source-code-smithy-identifier-property
+          ^
+          source-code-smithy-punctuation-separator
+           ^
+           source-code-smithy-whitespace
+            ^
+            source-code-smithy-punctuation
+             ^^^^^^^^^^^^
+             source-code-smithy-identifier-type
+                         ^
+                         source-code-smithy-punctuation
+}
+^
+source-code-smithy-punctuation

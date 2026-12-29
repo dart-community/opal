@@ -1,0 +1,14 @@
+metadata limits = {
+    "offsets": [-12, 0, 1.5, -2.5e-3, 1E+6]
+    enabled: true
+    fallback: null
+}
+metadata "example.message" = "C:\\logs\\\"today\"\n\t\u2603"
+
+namespace example.logs
+
+@documentation("""
+    Log entry for "today".
+    Format: level\tmessage\u000A
+    Use \""" to quote a delimiter.""")
+string Entry

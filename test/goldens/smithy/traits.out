@@ -1,0 +1,455 @@
+$version: "2"
+^^^^^^^^
+source-code-smithy-metadata-preprocessor-directive
+        ^
+        source-code-smithy-punctuation-separator
+         ^
+         source-code-smithy-whitespace
+          ^
+          source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^
+           source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+            ^
+            source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+
+namespace example.service.files
+^^^^^^^^^
+source-code-smithy-keyword-declaration-namespace
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier
+                 ^
+                 source-code-smithy-punctuation-accessor
+                  ^^^^^^^
+                  source-code-smithy-identifier
+                         ^
+                         source-code-smithy-punctuation-accessor
+                          ^^^^^
+                          source-code-smithy-identifier
+
+@trait(selector: "structure")
+^^^^^^
+source-code-smithy-metadata-annotation
+      ^
+      source-code-smithy-punctuation
+       ^^^^^^^^
+       source-code-smithy-identifier-property
+               ^
+               source-code-smithy-punctuation-separator
+                ^
+                source-code-smithy-whitespace
+                 ^
+                 source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                  ^^^^^^^^^
+                  source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                           ^
+                           source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+                            ^
+                            source-code-smithy-punctuation
+structure audited {}
+^^^^^^^^^
+source-code-smithy-keyword-declaration-structure
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier-type
+                 ^
+                 source-code-smithy-whitespace
+                  ^
+                  source-code-smithy-punctuation
+                   ^
+                   source-code-smithy-punctuation
+
+@mixin
+^^^^^^
+source-code-smithy-metadata-annotation
+structure Named {
+^^^^^^^^^
+source-code-smithy-keyword-declaration-structure
+         ^
+         source-code-smithy-whitespace
+          ^^^^^
+          source-code-smithy-identifier-type
+               ^
+               source-code-smithy-whitespace
+                ^
+                source-code-smithy-punctuation
+    @required
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^
+    source-code-smithy-metadata-annotation
+    name: String
+^^^^
+source-code-smithy-whitespace
+    ^^^^
+    source-code-smithy-identifier-property
+        ^
+        source-code-smithy-punctuation-separator
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^
+          source-code-smithy-identifier-type-built-in
+}
+^
+source-code-smithy-punctuation
+
+@audited
+^^^^^^^^
+source-code-smithy-metadata-annotation
+@references([{resource: Folder}])
+^^^^^^^^^^^
+source-code-smithy-metadata-annotation
+           ^
+           source-code-smithy-punctuation
+            ^
+            source-code-smithy-punctuation
+             ^
+             source-code-smithy-punctuation
+              ^^^^^^^^
+              source-code-smithy-identifier-property
+                      ^
+                      source-code-smithy-punctuation-separator
+                       ^
+                       source-code-smithy-whitespace
+                        ^^^^^^
+                        source-code-smithy-identifier-type
+                              ^
+                              source-code-smithy-punctuation
+                               ^
+                               source-code-smithy-punctuation
+                                ^
+                                source-code-smithy-punctuation
+structure File with [Named] {
+^^^^^^^^^
+source-code-smithy-keyword-declaration-structure
+         ^
+         source-code-smithy-whitespace
+          ^^^^
+          source-code-smithy-identifier-type
+              ^
+              source-code-smithy-whitespace
+               ^^^^
+               source-code-smithy-keyword-modifier-with
+                   ^
+                   source-code-smithy-whitespace
+                    ^
+                    source-code-smithy-punctuation
+                     ^^^^^
+                     source-code-smithy-identifier-type
+                          ^
+                          source-code-smithy-punctuation
+                           ^
+                           source-code-smithy-whitespace
+                            ^
+                            source-code-smithy-punctuation
+    @smithy.api#length(min: 1)
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^^^^^^^^^^
+    source-code-smithy-metadata-annotation
+                      ^
+                      source-code-smithy-punctuation
+                       ^^^
+                       source-code-smithy-identifier-property
+                          ^
+                          source-code-smithy-punctuation-separator
+                           ^
+                           source-code-smithy-whitespace
+                            ^
+                            source-code-smithy-literal-number-integer
+                             ^
+                             source-code-smithy-punctuation
+    $name
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-punctuation-accessor
+     ^^^^
+     source-code-smithy-identifier-property
+    folder: example.storage#FolderId
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^
+    source-code-smithy-identifier-property
+          ^
+          source-code-smithy-punctuation-separator
+           ^
+           source-code-smithy-whitespace
+            ^^^^^^^
+            source-code-smithy-identifier
+                   ^
+                   source-code-smithy-punctuation-accessor
+                    ^^^^^^^
+                    source-code-smithy-identifier
+                           ^
+                           source-code-smithy-punctuation-accessor
+                            ^^^^^^^^
+                            source-code-smithy-identifier-type
+    // Members can share names with keywords.
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    source-code-smithy-comment-line
+    namespace: String
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^
+    source-code-smithy-identifier-property
+             ^
+             source-code-smithy-punctuation-separator
+              ^
+              source-code-smithy-whitespace
+               ^^^^^^
+               source-code-smithy-identifier-type-built-in
+    string: Boolean = false
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^
+    source-code-smithy-identifier-property
+          ^
+          source-code-smithy-punctuation-separator
+           ^
+           source-code-smithy-whitespace
+            ^^^^^^^
+            source-code-smithy-identifier-type-built-in
+                   ^
+                   source-code-smithy-whitespace
+                    ^
+                    source-code-smithy-keyword-operator
+                     ^
+                     source-code-smithy-whitespace
+                      ^^^^^
+                      source-code-smithy-literal-boolean-false
+}
+^
+source-code-smithy-punctuation
+
+@examples([{
+^^^^^^^^^
+source-code-smithy-metadata-annotation
+         ^
+         source-code-smithy-punctuation
+          ^
+          source-code-smithy-punctuation
+           ^
+           source-code-smithy-punctuation
+    title: "Create a visible file"
+^^^^
+source-code-smithy-whitespace
+    ^^^^^
+    source-code-smithy-identifier-property
+         ^
+         source-code-smithy-punctuation-separator
+          ^
+          source-code-smithy-whitespace
+           ^
+           source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+            ^^^^^^^^^^^^^^^^^^^^^
+            source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                                 ^
+                                 source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+    input: { Name: "a.txt", Hidden: false }
+^^^^
+source-code-smithy-whitespace
+    ^^^^^
+    source-code-smithy-identifier-property
+         ^
+         source-code-smithy-punctuation-separator
+          ^
+          source-code-smithy-whitespace
+           ^
+           source-code-smithy-punctuation
+            ^
+            source-code-smithy-whitespace
+             ^^^^
+             source-code-smithy-identifier-property
+                 ^
+                 source-code-smithy-punctuation-separator
+                  ^
+                  source-code-smithy-whitespace
+                   ^
+                   source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^
+                    source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                         ^
+                         source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+                          ^
+                          source-code-smithy-punctuation-separator
+                           ^
+                           source-code-smithy-whitespace
+                            ^^^^^^
+                            source-code-smithy-identifier-property
+                                  ^
+                                  source-code-smithy-punctuation-separator
+                                   ^
+                                   source-code-smithy-whitespace
+                                    ^^^^^
+                                    source-code-smithy-literal-boolean-false
+                                         ^
+                                         source-code-smithy-whitespace
+                                          ^
+                                          source-code-smithy-punctuation
+}])
+^
+source-code-smithy-punctuation
+ ^
+ source-code-smithy-punctuation
+  ^
+  source-code-smithy-punctuation
+operation CreateFile {
+^^^^^^^^^
+source-code-smithy-keyword-declaration-operation
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^^^^
+          source-code-smithy-identifier-type
+                    ^
+                    source-code-smithy-whitespace
+                     ^
+                     source-code-smithy-punctuation
+    input := {
+^^^^
+source-code-smithy-whitespace
+    ^^^^^
+    source-code-smithy-identifier-property
+         ^
+         source-code-smithy-whitespace
+          ^^
+          source-code-smithy-keyword-operator
+            ^
+            source-code-smithy-whitespace
+             ^
+             source-code-smithy-punctuation
+        @required
+^^^^^^^^
+source-code-smithy-whitespace
+        ^^^^^^^^^
+        source-code-smithy-metadata-annotation
+        Name: String
+^^^^^^^^
+source-code-smithy-whitespace
+        ^^^^
+        source-code-smithy-identifier-property
+            ^
+            source-code-smithy-punctuation-separator
+             ^
+             source-code-smithy-whitespace
+              ^^^^^^
+              source-code-smithy-identifier-type-built-in
+        Hidden: Boolean = false
+^^^^^^^^
+source-code-smithy-whitespace
+        ^^^^^^
+        source-code-smithy-identifier-property
+              ^
+              source-code-smithy-punctuation-separator
+               ^
+               source-code-smithy-whitespace
+                ^^^^^^^
+                source-code-smithy-identifier-type-built-in
+                       ^
+                       source-code-smithy-whitespace
+                        ^
+                        source-code-smithy-keyword-operator
+                         ^
+                         source-code-smithy-whitespace
+                          ^^^^^
+                          source-code-smithy-literal-boolean-false
+    }
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-punctuation
+    output: File
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^
+    source-code-smithy-identifier-property
+          ^
+          source-code-smithy-punctuation-separator
+           ^
+           source-code-smithy-whitespace
+            ^^^^
+            source-code-smithy-identifier-type
+}
+^
+source-code-smithy-punctuation
+
+apply audited @private
+^^^^^
+source-code-smithy-keyword-declaration-apply
+     ^
+     source-code-smithy-whitespace
+      ^^^^^^^
+      source-code-smithy-identifier-type
+             ^
+             source-code-smithy-whitespace
+              ^^^^^^^^
+              source-code-smithy-metadata-annotation
+apply File$name @sensitive
+^^^^^
+source-code-smithy-keyword-declaration-apply
+     ^
+     source-code-smithy-whitespace
+      ^^^^
+      source-code-smithy-identifier-type
+          ^
+          source-code-smithy-punctuation-accessor
+           ^^^^
+           source-code-smithy-identifier-property
+               ^
+               source-code-smithy-whitespace
+                ^^^^^^^^^^
+                source-code-smithy-metadata-annotation
+apply example.service.files#File$folder {
+^^^^^
+source-code-smithy-keyword-declaration-apply
+     ^
+     source-code-smithy-whitespace
+      ^^^^^^^
+      source-code-smithy-identifier
+             ^
+             source-code-smithy-punctuation-accessor
+              ^^^^^^^
+              source-code-smithy-identifier
+                     ^
+                     source-code-smithy-punctuation-accessor
+                      ^^^^^
+                      source-code-smithy-identifier
+                           ^
+                           source-code-smithy-punctuation-accessor
+                            ^^^^
+                            source-code-smithy-identifier-type
+                                ^
+                                source-code-smithy-punctuation-accessor
+                                 ^^^^^^
+                                 source-code-smithy-identifier-property
+                                       ^
+                                       source-code-smithy-whitespace
+                                        ^
+                                        source-code-smithy-punctuation
+    @required
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^
+    source-code-smithy-metadata-annotation
+    @documentation("The parent folder.")
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^^^^^^
+    source-code-smithy-metadata-annotation
+                  ^
+                  source-code-smithy-punctuation
+                   ^
+                   source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^^^^^^^^^^^^^^
+                    source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                                      ^
+                                      source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+                                       ^
+                                       source-code-smithy-punctuation
+}
+^
+source-code-smithy-punctuation

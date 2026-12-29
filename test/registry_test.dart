@@ -293,6 +293,14 @@ void main() {
         expect(BuiltInLanguages.sass, isNot(same(BuiltInLanguages.scss)));
       });
 
+      test('includes Smithy IDL', () {
+        for (final name in ['smithy', 'SMITHY', ' Smithy ']) {
+          expect(registry[name], same(BuiltInLanguages.smithy));
+        }
+        expect(BuiltInLanguages.smithy.name, 'smithy');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.smithy));
+      });
+
       test('includes objective-c language and fallbacks', () {
         for (final name in [
           'objective-c',

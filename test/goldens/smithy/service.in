@@ -1,0 +1,29 @@
+$version: "2.0"
+$operationInputSuffix: "Request"
+
+namespace example.weather
+
+use example.errors#CityNotFound
+
+/// Weather observations by city.
+service Weather {
+    version: "2025-03-01"
+    resources: [City]
+}
+
+resource City {
+    identifiers: { cityId: CityId }
+    read: GetCity
+    list: ListCities
+}
+
+@readonly
+@http(method: "GET", uri: "/cities/{cityId}", code: 200)
+operation GetCity {
+    input := for City {
+        @required @httpLabel
+        $cityId
+    }
+    output: CitySummary
+    errors: [CityNotFound]
+}

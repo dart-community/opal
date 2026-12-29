@@ -1,0 +1,39 @@
+namespace example.events
+
+@length(min: 1, max: 64)
+string EventId
+
+enum State {
+    QUEUED
+    IN_PROGRESS = "in progress"
+}
+
+intEnum Priority {
+    LOW = 1
+    HIGH = 2
+}
+
+list Events {
+    member: Event
+}
+
+map Labels {
+    key: String
+    value: String
+}
+
+union Payload {
+    message: String
+    details: Document
+    heartbeat: Unit
+}
+
+structure Event {
+    @required
+    id: EventId
+    state: State = "QUEUED"
+    priority: Priority
+    labels: Labels = {}
+    payload: Payload
+    created: Timestamp
+}

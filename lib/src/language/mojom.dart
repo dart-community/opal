@@ -7,7 +7,7 @@ import 'schema_shared.dart';
 /// A grammar for highlighting Mojom, the language that
 /// Chromium uses to define its Mojo IPC interfaces.
 ///
-/// The syntax follows the [Mojom language reference].
+/// The syntax follows the [Mojom language reference][].
 ///
 /// [Mojom language reference]:
 ///   https://chromium.googlesource.com/chromium/src/+/HEAD/mojo/public/tools/bindings/README.md

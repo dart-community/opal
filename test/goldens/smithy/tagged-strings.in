@@ -1,0 +1,17 @@
+$version: "2.1"
+namespace example.archive
+
+use example.encoding#hex
+
+@pattern(#re "^\d+\.bin$")
+string FileName
+
+@hex
+structure Header {
+    magic: Blob = #b"\x89PNG\015\n"
+    created: Timestamp = #timestamp "2025-01-01T00:00:00Z"
+    flags: Blob = #hex """
+        01 00  # version
+        ff 00  # reserved
+        """
+}

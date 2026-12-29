@@ -90,7 +90,7 @@ abstract final class SchemaTokens {
   ///
   /// Any character can follow the backslash,
   /// so an escaped quote doesn't end the string.
-  static final Matcher _escape = Matcher.regex(
+  static final Matcher escape = Matcher.regex(
     r'\\(?:[0-7]{1,3}|'
     '[xX]$_hexDigit{1,2}|u$_hexDigit{4}|U$_hexDigit{8}|.)',
     tag: Tags.stringEscape,
@@ -104,7 +104,7 @@ abstract final class SchemaTokens {
     // An unfinished string ends with its line so the next field stays visible.
     end: Matcher.regex('$quote|\$', tag: Tag('end', parent: tag)),
     content: Matcher.options([
-      _escape,
+      escape,
       // A trailing backslash has nothing to escape.
       Matcher.regex('[^$quote\\\\]+|\\\\', tag: Tags.stringContent),
     ]),

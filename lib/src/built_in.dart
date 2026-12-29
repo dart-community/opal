@@ -39,6 +39,7 @@ import 'language/ruby.dart';
 import 'language/rust.dart';
 import 'language/sass.dart';
 import 'language/scss.dart';
+import 'language/smithy.dart';
 import 'language/swift.dart';
 import 'language/text.dart';
 import 'language/text_proto.dart';
@@ -95,6 +96,7 @@ abstract final class BuiltInLanguages {
     rust,
     sass,
     scss,
+    smithy,
     swift,
     text,
     textProto,
@@ -373,6 +375,13 @@ abstract final class BuiltInLanguages {
     name: 'scss',
     grammar: const ScssGrammar(),
     baseTag: const Tag('scss', parent: Tags.codeSource),
+  );
+
+  /// A tokenizing language implementation for Smithy IDL.
+  static final Language smithy = MatcherLanguage(
+    name: 'smithy',
+    grammar: const SmithyGrammar(),
+    baseTag: const Tag('smithy', parent: Tags.codeSource),
   );
 
   /// A tokenizing language implementation for the Swift programming language.

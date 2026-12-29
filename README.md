@@ -88,6 +88,7 @@ the specified default and alternative IDs:
 - Rust (`rust`, `rs`)
 - Sass (`sass`)
 - SCSS (`scss`)
+- Smithy IDL (`smithy`)
 - Swift (`swift`)
 - Text (`text`, `plaintext`, `none`, `txt`)
 - TOML (`toml`; TOML 1.1)

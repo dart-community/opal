@@ -1,0 +1,242 @@
+$version: "2.1"
+^^^^^^^^
+source-code-smithy-metadata-preprocessor-directive
+        ^
+        source-code-smithy-punctuation-separator
+         ^
+         source-code-smithy-whitespace
+          ^
+          source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+           ^^^
+           source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+              ^
+              source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+namespace example.catalog
+^^^^^^^^^
+source-code-smithy-keyword-declaration-namespace
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier
+                 ^
+                 source-code-smithy-punctuation-accessor
+                  ^^^^^^^
+                  source-code-smithy-identifier
+
+@mixin
+^^^^^^
+source-code-smithy-metadata-annotation
+structure Identified {
+^^^^^^^^^
+source-code-smithy-keyword-declaration-structure
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^^^^
+          source-code-smithy-identifier-type
+                    ^
+                    source-code-smithy-whitespace
+                     ^
+                     source-code-smithy-punctuation
+    id: String
+^^^^
+source-code-smithy-whitespace
+    ^^
+    source-code-smithy-identifier-property
+      ^
+      source-code-smithy-punctuation-separator
+       ^
+       source-code-smithy-whitespace
+        ^^^^^^
+        source-code-smithy-identifier-type-built-in
+}
+^
+source-code-smithy-punctuation
+
+structure Product with [Identified] {
+^^^^^^^^^
+source-code-smithy-keyword-declaration-structure
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier-type
+                 ^
+                 source-code-smithy-whitespace
+                  ^^^^
+                  source-code-smithy-keyword-modifier-with
+                      ^
+                      source-code-smithy-whitespace
+                       ^
+                       source-code-smithy-punctuation
+                        ^^^^^^^^^^
+                        source-code-smithy-identifier-type
+                                  ^
+                                  source-code-smithy-punctuation
+                                   ^
+                                   source-code-smithy-whitespace
+                                    ^
+                                    source-code-smithy-punctuation
+    1. $id
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-literal-number-integer-index
+     ^
+     source-code-smithy-punctuation
+      ^
+      source-code-smithy-whitespace
+       ^
+       source-code-smithy-punctuation-accessor
+        ^^
+        source-code-smithy-identifier-property
+    @required
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^
+    source-code-smithy-metadata-annotation
+    2. title: String
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-literal-number-integer-index
+     ^
+     source-code-smithy-punctuation
+      ^
+      source-code-smithy-whitespace
+       ^^^^^
+       source-code-smithy-identifier-property
+            ^
+            source-code-smithy-punctuation-separator
+             ^
+             source-code-smithy-whitespace
+              ^^^^^^
+              source-code-smithy-identifier-type-built-in
+    3. tags: [String]
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-literal-number-integer-index
+     ^
+     source-code-smithy-punctuation
+      ^
+      source-code-smithy-whitespace
+       ^^^^
+       source-code-smithy-identifier-property
+           ^
+           source-code-smithy-punctuation-separator
+            ^
+            source-code-smithy-whitespace
+             ^
+             source-code-smithy-punctuation
+              ^^^^^^
+              source-code-smithy-identifier-type-built-in
+                    ^
+                    source-code-smithy-punctuation
+    4. names: {Locale: String}
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-literal-number-integer-index
+     ^
+     source-code-smithy-punctuation
+      ^
+      source-code-smithy-whitespace
+       ^^^^^
+       source-code-smithy-identifier-property
+            ^
+            source-code-smithy-punctuation-separator
+             ^
+             source-code-smithy-whitespace
+              ^
+              source-code-smithy-punctuation
+               ^^^^^^
+               source-code-smithy-identifier-type
+                     ^
+                     source-code-smithy-punctuation-separator
+                      ^
+                      source-code-smithy-whitespace
+                       ^^^^^^
+                       source-code-smithy-identifier-type-built-in
+                             ^
+                             source-code-smithy-punctuation
+    5. related: {String: [example.catalog#Product]}
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-literal-number-integer-index
+     ^
+     source-code-smithy-punctuation
+      ^
+      source-code-smithy-whitespace
+       ^^^^^^^
+       source-code-smithy-identifier-property
+              ^
+              source-code-smithy-punctuation-separator
+               ^
+               source-code-smithy-whitespace
+                ^
+                source-code-smithy-punctuation
+                 ^^^^^^
+                 source-code-smithy-identifier-type-built-in
+                       ^
+                       source-code-smithy-punctuation-separator
+                        ^
+                        source-code-smithy-whitespace
+                         ^
+                         source-code-smithy-punctuation
+                          ^^^^^^^
+                          source-code-smithy-identifier
+                                 ^
+                                 source-code-smithy-punctuation-accessor
+                                  ^^^^^^^
+                                  source-code-smithy-identifier
+                                         ^
+                                         source-code-smithy-punctuation-accessor
+                                          ^^^^^^^
+                                          source-code-smithy-identifier-type
+                                                 ^
+                                                 source-code-smithy-punctuation
+                                                  ^
+                                                  source-code-smithy-punctuation
+    6. weight: Double = 1.5
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-literal-number-integer-index
+     ^
+     source-code-smithy-punctuation
+      ^
+      source-code-smithy-whitespace
+       ^^^^^^
+       source-code-smithy-identifier-property
+             ^
+             source-code-smithy-punctuation-separator
+              ^
+              source-code-smithy-whitespace
+               ^^^^^^
+               source-code-smithy-identifier-type-built-in
+                     ^
+                     source-code-smithy-whitespace
+                      ^
+                      source-code-smithy-keyword-operator
+                       ^
+                       source-code-smithy-whitespace
+                        ^^^
+                        source-code-smithy-literal-number-float
+    7.color: String
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-literal-number-integer-index
+     ^
+     source-code-smithy-punctuation
+      ^^^^^
+      source-code-smithy-identifier-property
+           ^
+           source-code-smithy-punctuation-separator
+            ^
+            source-code-smithy-whitespace
+             ^^^^^^
+             source-code-smithy-identifier-type-built-in
+}
+^
+source-code-smithy-punctuation

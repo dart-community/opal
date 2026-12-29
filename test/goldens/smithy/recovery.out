@@ -1,0 +1,173 @@
+metadata title = "Work in progress
+^^^^^^^^
+source-code-smithy-keyword-declaration-metadata
+        ^
+        source-code-smithy-whitespace
+         ^^^^^
+         source-code-smithy-identifier-property
+              ^
+              source-code-smithy-whitespace
+               ^
+               source-code-smithy-keyword-operator
+                ^
+                source-code-smithy-whitespace
+                 ^
+                 source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                  ^^^^^^^^^^^^^^^^
+                  source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+namespace example.drafts
+^^^^^^^^^
+source-code-smithy-keyword-declaration-namespace
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier
+                 ^
+                 source-code-smithy-punctuation-accessor
+                  ^^^^^^
+                  source-code-smithy-identifier
+
+@length(min: 1
+^^^^^^^
+source-code-smithy-metadata-annotation
+       ^
+       source-code-smithy-punctuation
+        ^^^
+        source-code-smithy-identifier-property
+           ^
+           source-code-smithy-punctuation-separator
+            ^
+            source-code-smithy-whitespace
+             ^
+             source-code-smithy-literal-number-integer
+structure Draft {
+^^^^^^^^^
+source-code-smithy-keyword-declaration-structure
+         ^
+         source-code-smithy-whitespace
+          ^^^^^
+          source-code-smithy-identifier-type
+               ^
+               source-code-smithy-whitespace
+                ^
+                source-code-smithy-punctuation
+    title: String = "Untitled\
+^^^^
+source-code-smithy-whitespace
+    ^^^^^
+    source-code-smithy-identifier-property
+         ^
+         source-code-smithy-punctuation-separator
+          ^
+          source-code-smithy-whitespace
+           ^^^^^^
+           source-code-smithy-identifier-type-built-in
+                 ^
+                 source-code-smithy-whitespace
+                  ^
+                  source-code-smithy-keyword-operator
+                   ^
+                   source-code-smithy-whitespace
+                    ^
+                    source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                     ^^^^^^^^
+                     source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                             ^
+                             source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+    @documentation("""Visible to readers
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^^^^^^
+    source-code-smithy-metadata-annotation
+                  ^
+                  source-code-smithy-punctuation
+                   ^
+                   source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^
+                    source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+                     ^
+                     source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                      ^^^^^^^^^^^^^^^^^^
+                      source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+    published: Boolean = false
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^^
+    source-code-smithy-identifier-property
+             ^
+             source-code-smithy-punctuation-separator
+              ^
+              source-code-smithy-whitespace
+               ^^^^^^^
+               source-code-smithy-identifier-type-built-in
+                      ^
+                      source-code-smithy-whitespace
+                       ^
+                       source-code-smithy-keyword-operator
+                        ^
+                        source-code-smithy-whitespace
+                         ^^^^^
+                         source-code-smithy-literal-boolean-false
+    tags: [String
+^^^^
+source-code-smithy-whitespace
+    ^^^^
+    source-code-smithy-identifier-property
+        ^
+        source-code-smithy-punctuation-separator
+         ^
+         source-code-smithy-whitespace
+          ^
+          source-code-smithy-punctuation
+           ^^^^^^
+           source-code-smithy-identifier-type-built-in
+    owner: User
+^^^^
+source-code-smithy-whitespace
+    ^^^^^
+    source-code-smithy-identifier-property
+         ^
+         source-code-smithy-punctuation-separator
+          ^
+          source-code-smithy-whitespace
+           ^^^^
+           source-code-smithy-identifier-type
+}
+^
+source-code-smithy-punctuation
+
+@documentation("""
+^^^^^^^^^^^^^^
+source-code-smithy-metadata-annotation
+              ^
+              source-code-smithy-punctuation
+               ^^^
+               source-code-smithy-literal-string-quoted-triple-literal-string-quoted-triple-begin
+    Still drafting this.
+^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+operation SaveDraft {
+^^^^^^^^^
+source-code-smithy-keyword-declaration-operation
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^^^
+          source-code-smithy-identifier-type
+                   ^
+                   source-code-smithy-whitespace
+                    ^
+                    source-code-smithy-punctuation
+    input: Draft
+^^^^
+source-code-smithy-whitespace
+    ^^^^^
+    source-code-smithy-identifier-property
+         ^
+         source-code-smithy-punctuation-separator
+          ^
+          source-code-smithy-whitespace
+           ^^^^^
+           source-code-smithy-identifier-type
+}
+^
+source-code-smithy-punctuation

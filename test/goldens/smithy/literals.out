@@ -1,0 +1,186 @@
+metadata limits = {
+^^^^^^^^
+source-code-smithy-keyword-declaration-metadata
+        ^
+        source-code-smithy-whitespace
+         ^^^^^^
+         source-code-smithy-identifier-property
+               ^
+               source-code-smithy-whitespace
+                ^
+                source-code-smithy-keyword-operator
+                 ^
+                 source-code-smithy-whitespace
+                  ^
+                  source-code-smithy-punctuation
+    "offsets": [-12, 0, 1.5, -2.5e-3, 1E+6]
+^^^^
+source-code-smithy-whitespace
+    ^
+    source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+     ^^^^^^^
+     source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+            ^
+            source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+             ^
+             source-code-smithy-punctuation-separator
+              ^
+              source-code-smithy-whitespace
+               ^
+               source-code-smithy-punctuation
+                ^^^
+                source-code-smithy-literal-number-integer
+                   ^
+                   source-code-smithy-punctuation-separator
+                    ^
+                    source-code-smithy-whitespace
+                     ^
+                     source-code-smithy-literal-number-integer
+                      ^
+                      source-code-smithy-punctuation-separator
+                       ^
+                       source-code-smithy-whitespace
+                        ^^^
+                        source-code-smithy-literal-number-float
+                           ^
+                           source-code-smithy-punctuation-separator
+                            ^
+                            source-code-smithy-whitespace
+                             ^^^^^^^
+                             source-code-smithy-literal-number-float
+                                    ^
+                                    source-code-smithy-punctuation-separator
+                                     ^
+                                     source-code-smithy-whitespace
+                                      ^^^^
+                                      source-code-smithy-literal-number-float
+                                          ^
+                                          source-code-smithy-punctuation
+    enabled: true
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^
+    source-code-smithy-identifier-property
+           ^
+           source-code-smithy-punctuation-separator
+            ^
+            source-code-smithy-whitespace
+             ^^^^
+             source-code-smithy-literal-boolean-true
+    fallback: null
+^^^^
+source-code-smithy-whitespace
+    ^^^^^^^^
+    source-code-smithy-identifier-property
+            ^
+            source-code-smithy-punctuation-separator
+             ^
+             source-code-smithy-whitespace
+              ^^^^
+              source-code-smithy-literal-null
+}
+^
+source-code-smithy-punctuation
+metadata "example.message" = "C:\\logs\\\"today\"\n\t\u2603"
+^^^^^^^^
+source-code-smithy-keyword-declaration-metadata
+        ^
+        source-code-smithy-whitespace
+         ^
+         source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+          ^^^^^^^^^^^^^^^
+          source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                         ^
+                         source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+                          ^
+                          source-code-smithy-whitespace
+                           ^
+                           source-code-smithy-keyword-operator
+                            ^
+                            source-code-smithy-whitespace
+                             ^
+                             source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-begin
+                              ^^
+                              source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                                ^^
+                                source-code-smithy-literal-string-quoted-double-literal-string-escape
+                                  ^^^^
+                                  source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                                      ^^
+                                      source-code-smithy-literal-string-quoted-double-literal-string-escape
+                                        ^^
+                                        source-code-smithy-literal-string-quoted-double-literal-string-escape
+                                          ^^^^^
+                                          source-code-smithy-literal-string-quoted-double-literal-string-unquoted
+                                               ^^
+                                               source-code-smithy-literal-string-quoted-double-literal-string-escape
+                                                 ^^
+                                                 source-code-smithy-literal-string-quoted-double-literal-string-escape
+                                                   ^^
+                                                   source-code-smithy-literal-string-quoted-double-literal-string-escape
+                                                     ^^^^^^
+                                                     source-code-smithy-literal-string-quoted-double-literal-string-escape
+                                                           ^
+                                                           source-code-smithy-literal-string-quoted-double-literal-string-quoted-double-end
+
+namespace example.logs
+^^^^^^^^^
+source-code-smithy-keyword-declaration-namespace
+         ^
+         source-code-smithy-whitespace
+          ^^^^^^^
+          source-code-smithy-identifier
+                 ^
+                 source-code-smithy-punctuation-accessor
+                  ^^^^
+                  source-code-smithy-identifier
+
+@documentation("""
+^^^^^^^^^^^^^^
+source-code-smithy-metadata-annotation
+              ^
+              source-code-smithy-punctuation
+               ^^^
+               source-code-smithy-literal-string-quoted-triple-literal-string-quoted-triple-begin
+    Log entry for "today".
+^^^^^^^^^^^^^^^^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+                  ^
+                  source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+                   ^^^^^
+                   source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+                        ^
+                        source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+                         ^
+                         source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+    Format: level\tmessage\u000A
+^^^^^^^^^^^^^^^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+                 ^^
+                 source-code-smithy-literal-string-quoted-triple-literal-string-escape
+                   ^^^^^^^
+                   source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+                          ^^^^^^
+                          source-code-smithy-literal-string-quoted-triple-literal-string-escape
+    Use \""" to quote a delimiter.""")
+^^^^^^^^
+source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+        ^^
+        source-code-smithy-literal-string-quoted-triple-literal-string-escape
+          ^
+          source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+           ^
+           source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+            ^^^^^^^^^^^^^^^^^^^^^^
+            source-code-smithy-literal-string-quoted-triple-literal-string-unquoted
+                                  ^^^
+                                  source-code-smithy-literal-string-quoted-triple-literal-string-quoted-triple-end
+                                     ^
+                                     source-code-smithy-punctuation
+string Entry
+^^^^^^
+source-code-smithy-keyword-declaration-string
+      ^
+      source-code-smithy-whitespace
+       ^^^^^
+       source-code-smithy-identifier-type

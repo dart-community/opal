@@ -11,6 +11,7 @@
 - Add support for Web IDL (`webidl`).
 - Add support for Android Interface Definition Language (`aidl`).
 - Add support for Mojom Interface Definition Language (`mojom`).
+- Add support for Smithy IDL (`smithy`).
 - Fix `defined?` in `ruby` being split into two tokens and
   names such as `define` being highlighted as keywords.
 

@@ -106,6 +106,7 @@ final Map<String, String> _defaultFallbackLanguageNames = {
   'xhtml': BuiltInLanguages.xml.name,
   'javascript': BuiltInLanguages.js.name,
   'ts': BuiltInLanguages.typescript.name,
+  'tsp': BuiltInLanguages.typeSpec.name,
   'kt': BuiltInLanguages.kotlin.name,
   'll': BuiltInLanguages.llvm.name,
   'llvm-ir': BuiltInLanguages.llvm.name,

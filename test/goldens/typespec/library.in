@@ -1,0 +1,24 @@
+import "./decorators.js";
+using TypeSpec.Reflection;
+
+internal extern dec cached(target: Operation, ttl?: valueof int32);
+auto dec label(target: Model, text: valueof string);
+extern fn defaultName(): valueof string;
+
+scalar ipv4 extends string {
+  init fromInt(value: uint32);
+}
+
+#deprecated "Use Host instead"
+@Docs.étiquette("Serveur")
+model Server {
+  address: ipv4;
+  name: string = defaultName();
+}
+
+#suppress "deprecated" "Keep the original response shape."
+@cached(60)
+op getServer(): Server;
+
+@@doc(Server.name, "The public host name.");
+@@Docs.`public-name`(Server.name, "hostname");

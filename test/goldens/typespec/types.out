@@ -1,0 +1,521 @@
+namespace Contoso.Pets {
+^^^^^^^^^
+source-code-typespec-keyword-declaration-namespace
+         ^
+         source-code-typespec-whitespace
+          ^^^^^^^
+          source-code-typespec-identifier
+                 ^
+                 source-code-typespec-punctuation-accessor
+                  ^^^^
+                  source-code-typespec-identifier
+                      ^
+                      source-code-typespec-whitespace
+                       ^
+                       source-code-typespec-punctuation
+  scalar PetId extends uint64;
+^^
+source-code-typespec-whitespace
+  ^^^^^^
+  source-code-typespec-keyword-declaration-scalar
+        ^
+        source-code-typespec-whitespace
+         ^^^^^
+         source-code-typespec-identifier-type
+              ^
+              source-code-typespec-whitespace
+               ^^^^^^^
+               source-code-typespec-keyword-modifier-extends
+                      ^
+                      source-code-typespec-whitespace
+                       ^^^^^^
+                       source-code-typespec-identifier-type-built-in
+                             ^
+                             source-code-typespec-punctuation
+
+  enum Status {
+^^
+source-code-typespec-whitespace
+  ^^^^
+  source-code-typespec-keyword-declaration-enum
+      ^
+      source-code-typespec-whitespace
+       ^^^^^^
+       source-code-typespec-identifier-type
+             ^
+             source-code-typespec-whitespace
+              ^
+              source-code-typespec-punctuation
+    Waiting: "waiting",
+^^^^
+source-code-typespec-whitespace
+    ^^^^^^^
+    source-code-typespec-identifier-special-constant
+           ^
+           source-code-typespec-punctuation-separator
+            ^
+            source-code-typespec-whitespace
+             ^
+             source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+              ^^^^^^^
+              source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                     ^
+                     source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                      ^
+                      source-code-typespec-punctuation-separator
+    Admitted: "admitted",
+^^^^
+source-code-typespec-whitespace
+    ^^^^^^^^
+    source-code-typespec-identifier-special-constant
+            ^
+            source-code-typespec-punctuation-separator
+             ^
+             source-code-typespec-whitespace
+              ^
+              source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+               ^^^^^^^^
+               source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                       ^
+                       source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                        ^
+                        source-code-typespec-punctuation-separator
+    Released,
+^^^^
+source-code-typespec-whitespace
+    ^^^^^^^^
+    source-code-typespec-identifier-special-constant
+            ^
+            source-code-typespec-punctuation-separator
+  }
+^^
+source-code-typespec-whitespace
+  ^
+  source-code-typespec-punctuation
+
+  enum VisitStatus { ...Status, Cancelled }
+^^
+source-code-typespec-whitespace
+  ^^^^
+  source-code-typespec-keyword-declaration-enum
+      ^
+      source-code-typespec-whitespace
+       ^^^^^^^^^^^
+       source-code-typespec-identifier-type
+                  ^
+                  source-code-typespec-whitespace
+                   ^
+                   source-code-typespec-punctuation
+                    ^
+                    source-code-typespec-whitespace
+                     ^^^
+                     source-code-typespec-keyword-operator
+                        ^^^^^^
+                        source-code-typespec-identifier-type
+                              ^
+                              source-code-typespec-punctuation-separator
+                               ^
+                               source-code-typespec-whitespace
+                                ^^^^^^^^^
+                                source-code-typespec-identifier-special-constant
+                                         ^
+                                         source-code-typespec-whitespace
+                                          ^
+                                          source-code-typespec-punctuation
+
+  model Pet {
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-keyword-declaration-model
+       ^
+       source-code-typespec-whitespace
+        ^^^
+        source-code-typespec-identifier-type
+           ^
+           source-code-typespec-whitespace
+            ^
+            source-code-typespec-punctuation
+    @key id: PetId;
+^^^^
+source-code-typespec-whitespace
+    ^^^^
+    source-code-typespec-metadata-annotation
+        ^
+        source-code-typespec-whitespace
+         ^^
+         source-code-typespec-identifier-property
+           ^
+           source-code-typespec-punctuation-separator
+            ^
+            source-code-typespec-whitespace
+             ^^^^^
+             source-code-typespec-identifier-type
+                  ^
+                  source-code-typespec-punctuation
+    name: string;
+^^^^
+source-code-typespec-whitespace
+    ^^^^
+    source-code-typespec-identifier-property
+        ^
+        source-code-typespec-punctuation-separator
+         ^
+         source-code-typespec-whitespace
+          ^^^^^^
+          source-code-typespec-identifier-type-built-in
+                ^
+                source-code-typespec-punctuation
+    status: Status;
+^^^^
+source-code-typespec-whitespace
+    ^^^^^^
+    source-code-typespec-identifier-property
+          ^
+          source-code-typespec-punctuation-separator
+           ^
+           source-code-typespec-whitespace
+            ^^^^^^
+            source-code-typespec-identifier-type
+                  ^
+                  source-code-typespec-punctuation
+    photo?: bytes;
+^^^^
+source-code-typespec-whitespace
+    ^^^^^
+    source-code-typespec-identifier-property
+         ^
+         source-code-typespec-keyword-operator
+          ^
+          source-code-typespec-punctuation-separator
+           ^
+           source-code-typespec-whitespace
+            ^^^^^
+            source-code-typespec-identifier-type-built-in
+                 ^
+                 source-code-typespec-punctuation
+    url?: url;
+^^^^
+source-code-typespec-whitespace
+    ^^^
+    source-code-typespec-identifier-property
+       ^
+       source-code-typespec-keyword-operator
+        ^
+        source-code-typespec-punctuation-separator
+         ^
+         source-code-typespec-whitespace
+          ^^^
+          source-code-typespec-identifier-type-built-in
+             ^
+             source-code-typespec-punctuation
+    `last-visit`?: plainDate;
+^^^^
+source-code-typespec-whitespace
+    ^^^^^^^^^^^^
+    source-code-typespec-identifier-property
+                ^
+                source-code-typespec-keyword-operator
+                 ^
+                 source-code-typespec-punctuation-separator
+                  ^
+                  source-code-typespec-whitespace
+                   ^^^^^^^^^
+                   source-code-typespec-identifier-type-built-in
+                            ^
+                            source-code-typespec-punctuation
+    `model`?: string;
+^^^^
+source-code-typespec-whitespace
+    ^^^^^^^
+    source-code-typespec-identifier-property
+           ^
+           source-code-typespec-keyword-operator
+            ^
+            source-code-typespec-punctuation-separator
+             ^
+             source-code-typespec-whitespace
+              ^^^^^^
+              source-code-typespec-identifier-type-built-in
+                    ^
+                    source-code-typespec-punctuation
+  }
+^^
+source-code-typespec-whitespace
+  ^
+  source-code-typespec-punctuation
+
+  model Cat extends Pet { lives: uint8 = 9; }
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-keyword-declaration-model
+       ^
+       source-code-typespec-whitespace
+        ^^^
+        source-code-typespec-identifier-type
+           ^
+           source-code-typespec-whitespace
+            ^^^^^^^
+            source-code-typespec-keyword-modifier-extends
+                   ^
+                   source-code-typespec-whitespace
+                    ^^^
+                    source-code-typespec-identifier-type
+                       ^
+                       source-code-typespec-whitespace
+                        ^
+                        source-code-typespec-punctuation
+                         ^
+                         source-code-typespec-whitespace
+                          ^^^^^
+                          source-code-typespec-identifier-property
+                               ^
+                               source-code-typespec-punctuation-separator
+                                ^
+                                source-code-typespec-whitespace
+                                 ^^^^^
+                                 source-code-typespec-identifier-type-built-in
+                                      ^
+                                      source-code-typespec-whitespace
+                                       ^
+                                       source-code-typespec-keyword-operator
+                                        ^
+                                        source-code-typespec-whitespace
+                                         ^
+                                         source-code-typespec-literal-number-integer
+                                          ^
+                                          source-code-typespec-punctuation
+                                           ^
+                                           source-code-typespec-whitespace
+                                            ^
+                                            source-code-typespec-punctuation
+  model Dog extends Pet { breed: string; }
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-keyword-declaration-model
+       ^
+       source-code-typespec-whitespace
+        ^^^
+        source-code-typespec-identifier-type
+           ^
+           source-code-typespec-whitespace
+            ^^^^^^^
+            source-code-typespec-keyword-modifier-extends
+                   ^
+                   source-code-typespec-whitespace
+                    ^^^
+                    source-code-typespec-identifier-type
+                       ^
+                       source-code-typespec-whitespace
+                        ^
+                        source-code-typespec-punctuation
+                         ^
+                         source-code-typespec-whitespace
+                          ^^^^^
+                          source-code-typespec-identifier-property
+                               ^
+                               source-code-typespec-punctuation-separator
+                                ^
+                                source-code-typespec-whitespace
+                                 ^^^^^^
+                                 source-code-typespec-identifier-type-built-in
+                                       ^
+                                       source-code-typespec-punctuation
+                                        ^
+                                        source-code-typespec-whitespace
+                                         ^
+                                         source-code-typespec-punctuation
+
+  union Patient {
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-keyword-declaration-union
+       ^
+       source-code-typespec-whitespace
+        ^^^^^^^
+        source-code-typespec-identifier-type
+               ^
+               source-code-typespec-whitespace
+                ^
+                source-code-typespec-punctuation
+    cat: Cat,
+^^^^
+source-code-typespec-whitespace
+    ^^^
+    source-code-typespec-identifier-property
+       ^
+       source-code-typespec-punctuation-separator
+        ^
+        source-code-typespec-whitespace
+         ^^^
+         source-code-typespec-identifier-type
+            ^
+            source-code-typespec-punctuation-separator
+    dog: Dog,
+^^^^
+source-code-typespec-whitespace
+    ^^^
+    source-code-typespec-identifier-property
+       ^
+       source-code-typespec-punctuation-separator
+        ^
+        source-code-typespec-whitespace
+         ^^^
+         source-code-typespec-identifier-type
+            ^
+            source-code-typespec-punctuation-separator
+  }
+^^
+source-code-typespec-whitespace
+  ^
+  source-code-typespec-punctuation
+
+  alias Visit = Pet & { admittedAt: utcDateTime };
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-keyword-declaration-alias
+       ^
+       source-code-typespec-whitespace
+        ^^^^^
+        source-code-typespec-identifier-type
+             ^
+             source-code-typespec-whitespace
+              ^
+              source-code-typespec-keyword-operator
+               ^
+               source-code-typespec-whitespace
+                ^^^
+                source-code-typespec-identifier-type
+                   ^
+                   source-code-typespec-whitespace
+                    ^
+                    source-code-typespec-keyword-operator
+                     ^
+                     source-code-typespec-whitespace
+                      ^
+                      source-code-typespec-punctuation
+                       ^
+                       source-code-typespec-whitespace
+                        ^^^^^^^^^^
+                        source-code-typespec-identifier-property
+                                  ^
+                                  source-code-typespec-punctuation-separator
+                                   ^
+                                   source-code-typespec-whitespace
+                                    ^^^^^^^^^^^
+                                    source-code-typespec-identifier-type-built-in
+                                               ^
+                                               source-code-typespec-whitespace
+                                                ^
+                                                source-code-typespec-punctuation
+                                                 ^
+                                                 source-code-typespec-punctuation
+
+  scalar `Cost (USD)` extends decimal;
+^^
+source-code-typespec-whitespace
+  ^^^^^^
+  source-code-typespec-keyword-declaration-scalar
+        ^
+        source-code-typespec-whitespace
+         ^^^^^^^^^^^^
+         source-code-typespec-identifier-type
+                     ^
+                     source-code-typespec-whitespace
+                      ^^^^^^^
+                      source-code-typespec-keyword-modifier-extends
+                             ^
+                             source-code-typespec-whitespace
+                              ^^^^^^^
+                              source-code-typespec-identifier-type-built-in
+                                     ^
+                                     source-code-typespec-punctuation
+  model `Invoice: Summary` {
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-keyword-declaration-model
+       ^
+       source-code-typespec-whitespace
+        ^^^^^^^^^^^^^^^^^^
+        source-code-typespec-identifier-type
+                          ^
+                          source-code-typespec-whitespace
+                           ^
+                           source-code-typespec-punctuation
+    total: `Cost (USD)`;
+^^^^
+source-code-typespec-whitespace
+    ^^^^^
+    source-code-typespec-identifier-property
+         ^
+         source-code-typespec-punctuation-separator
+          ^
+          source-code-typespec-whitespace
+           ^^^^^^^^^^^^
+           source-code-typespec-identifier-type
+                       ^
+                       source-code-typespec-punctuation
+    paid: boolean;
+^^^^
+source-code-typespec-whitespace
+    ^^^^
+    source-code-typespec-identifier-property
+        ^
+        source-code-typespec-punctuation-separator
+         ^
+         source-code-typespec-whitespace
+          ^^^^^^^
+          source-code-typespec-identifier-type-built-in
+                 ^
+                 source-code-typespec-punctuation
+  }
+^^
+source-code-typespec-whitespace
+  ^
+  source-code-typespec-punctuation
+
+  op getInvoice(id: PetId): `Invoice: Summary` | null;
+^^
+source-code-typespec-whitespace
+  ^^
+  source-code-typespec-keyword-declaration-op
+    ^
+    source-code-typespec-whitespace
+     ^^^^^^^^^^
+     source-code-typespec-identifier-function
+               ^
+               source-code-typespec-punctuation
+                ^^
+                source-code-typespec-identifier-variable-parameter
+                  ^
+                  source-code-typespec-punctuation-separator
+                   ^
+                   source-code-typespec-whitespace
+                    ^^^^^
+                    source-code-typespec-identifier-type
+                         ^
+                         source-code-typespec-punctuation
+                          ^
+                          source-code-typespec-punctuation-separator
+                           ^
+                           source-code-typespec-whitespace
+                            ^^^^^^^^^^^^^^^^^^
+                            source-code-typespec-identifier-type
+                                              ^
+                                              source-code-typespec-whitespace
+                                               ^
+                                               source-code-typespec-keyword-operator
+                                                ^
+                                                source-code-typespec-whitespace
+                                                 ^^^^
+                                                 source-code-typespec-literal-null
+                                                     ^
+                                                     source-code-typespec-punctuation
+}
+^
+source-code-typespec-punctuation

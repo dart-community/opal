@@ -86,6 +86,14 @@ void main() {
         expect(registry['ts'], isNot(same(BuiltInLanguages.js)));
       });
 
+      test('includes TypeSpec and its alias', () {
+        for (final name in ['typespec', 'tsp', 'TypeSpec', ' TSP ']) {
+          expect(registry[name], same(BuiltInLanguages.typeSpec));
+        }
+        expect(BuiltInLanguages.typeSpec.name, 'typespec');
+        expect(BuiltInLanguages.all, contains(BuiltInLanguages.typeSpec));
+      });
+
       test('includes C# language and fallbacks', () {
         for (final name in [
           'csharp',

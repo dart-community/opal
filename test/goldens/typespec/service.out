@@ -1,0 +1,375 @@
+import "@typespec/http";
+^^^^^^
+source-code-typespec-keyword-declaration-import
+      ^
+      source-code-typespec-whitespace
+       ^
+       source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^^^
+        source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                      ^
+                      source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                       ^
+                       source-code-typespec-punctuation
+import "./models.tsp";
+^^^^^^
+source-code-typespec-keyword-declaration-import
+      ^
+      source-code-typespec-whitespace
+       ^
+       source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^
+        source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                    ^
+                    source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                     ^
+                     source-code-typespec-punctuation
+
+using TypeSpec.Http;
+^^^^^
+source-code-typespec-keyword-declaration-using
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^^
+      source-code-typespec-identifier
+              ^
+              source-code-typespec-punctuation-accessor
+               ^^^^
+               source-code-typespec-identifier
+                   ^
+                   source-code-typespec-punctuation
+
+@service(#{ title: "Pet Clinic" })
+^^^^^^^^
+source-code-typespec-metadata-annotation
+        ^
+        source-code-typespec-punctuation
+         ^^
+         source-code-typespec-punctuation
+           ^
+           source-code-typespec-whitespace
+            ^^^^^
+            source-code-typespec-identifier-property
+                 ^
+                 source-code-typespec-punctuation-separator
+                  ^
+                  source-code-typespec-whitespace
+                   ^
+                   source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                    ^^^^^^^^^^
+                    source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                              ^
+                              source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                               ^
+                               source-code-typespec-whitespace
+                                ^
+                                source-code-typespec-punctuation
+                                 ^
+                                 source-code-typespec-punctuation
+namespace Contoso.Pets;
+^^^^^^^^^
+source-code-typespec-keyword-declaration-namespace
+         ^
+         source-code-typespec-whitespace
+          ^^^^^^^
+          source-code-typespec-identifier
+                 ^
+                 source-code-typespec-punctuation-accessor
+                  ^^^^
+                  source-code-typespec-identifier
+                      ^
+                      source-code-typespec-punctuation
+
+@route("/pets")
+^^^^^^
+source-code-typespec-metadata-annotation
+      ^
+      source-code-typespec-punctuation
+       ^
+       source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^
+        source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+             ^
+             source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+              ^
+              source-code-typespec-punctuation
+interface Pets {
+^^^^^^^^^
+source-code-typespec-keyword-declaration-interface
+         ^
+         source-code-typespec-whitespace
+          ^^^^
+          source-code-typespec-identifier-type
+              ^
+              source-code-typespec-whitespace
+               ^
+               source-code-typespec-punctuation
+  /** Lists the pets in the clinic. */
+^^
+source-code-typespec-whitespace
+  ^^^
+  source-code-typespec-comment-block-doc-comment-block-doc-begin
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     source-code-typespec-comment-block-doc-comment-block-doc-content
+                                    ^^
+                                    source-code-typespec-comment-block-doc-comment-block-doc-end
+  @get list(
+^^
+source-code-typespec-whitespace
+  ^^^^
+  source-code-typespec-metadata-annotation
+      ^
+      source-code-typespec-whitespace
+       ^^^^
+       source-code-typespec-identifier-function
+           ^
+           source-code-typespec-punctuation
+    @query(#{ explode: true }) statuses?: Status[],
+^^^^
+source-code-typespec-whitespace
+    ^^^^^^
+    source-code-typespec-metadata-annotation
+          ^
+          source-code-typespec-punctuation
+           ^^
+           source-code-typespec-punctuation
+             ^
+             source-code-typespec-whitespace
+              ^^^^^^^
+              source-code-typespec-identifier-property
+                     ^
+                     source-code-typespec-punctuation-separator
+                      ^
+                      source-code-typespec-whitespace
+                       ^^^^
+                       source-code-typespec-literal-boolean-true
+                           ^
+                           source-code-typespec-whitespace
+                            ^
+                            source-code-typespec-punctuation
+                             ^
+                             source-code-typespec-punctuation
+                              ^
+                              source-code-typespec-whitespace
+                               ^^^^^^^^
+                               source-code-typespec-identifier-variable-parameter
+                                       ^
+                                       source-code-typespec-keyword-operator
+                                        ^
+                                        source-code-typespec-punctuation-separator
+                                         ^
+                                         source-code-typespec-whitespace
+                                          ^^^^^^
+                                          source-code-typespec-identifier-type
+                                                ^
+                                                source-code-typespec-punctuation
+                                                 ^
+                                                 source-code-typespec-punctuation
+                                                  ^
+                                                  source-code-typespec-punctuation-separator
+    @query limit?: int32,
+^^^^
+source-code-typespec-whitespace
+    ^^^^^^
+    source-code-typespec-metadata-annotation
+          ^
+          source-code-typespec-whitespace
+           ^^^^^
+           source-code-typespec-identifier-variable-parameter
+                ^
+                source-code-typespec-keyword-operator
+                 ^
+                 source-code-typespec-punctuation-separator
+                  ^
+                  source-code-typespec-whitespace
+                   ^^^^^
+                   source-code-typespec-identifier-type-built-in
+                        ^
+                        source-code-typespec-punctuation-separator
+  ): Page<Pet>;
+^^
+source-code-typespec-whitespace
+  ^
+  source-code-typespec-punctuation
+   ^
+   source-code-typespec-punctuation-separator
+    ^
+    source-code-typespec-whitespace
+     ^^^^
+     source-code-typespec-identifier-type
+         ^
+         source-code-typespec-punctuation
+          ^^^
+          source-code-typespec-identifier-type
+             ^
+             source-code-typespec-punctuation
+              ^
+              source-code-typespec-punctuation
+
+  /**
+^^
+source-code-typespec-whitespace
+  ^^^
+  source-code-typespec-comment-block-doc-comment-block-doc-begin
+   * Finds a pet by its tag.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-typespec-comment-block-doc-comment-block-doc-content
+   * @param id The number on the tag.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-typespec-comment-block-doc-comment-block-doc-content
+   */
+^^^
+source-code-typespec-comment-block-doc-comment-block-doc-content
+   ^^
+   source-code-typespec-comment-block-doc-comment-block-doc-end
+  @get @route("/{id}")
+^^
+source-code-typespec-whitespace
+  ^^^^
+  source-code-typespec-metadata-annotation
+      ^
+      source-code-typespec-whitespace
+       ^^^^^^
+       source-code-typespec-metadata-annotation
+             ^
+             source-code-typespec-punctuation
+              ^
+              source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+               ^^^^^
+               source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                    ^
+                    source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                     ^
+                     source-code-typespec-punctuation
+  read(@path id: PetId): Pet | NotFound;
+^^
+source-code-typespec-whitespace
+  ^^^^
+  source-code-typespec-identifier-function
+      ^
+      source-code-typespec-punctuation
+       ^^^^^
+       source-code-typespec-metadata-annotation
+            ^
+            source-code-typespec-whitespace
+             ^^
+             source-code-typespec-identifier-variable-parameter
+               ^
+               source-code-typespec-punctuation-separator
+                ^
+                source-code-typespec-whitespace
+                 ^^^^^
+                 source-code-typespec-identifier-type
+                      ^
+                      source-code-typespec-punctuation
+                       ^
+                       source-code-typespec-punctuation-separator
+                        ^
+                        source-code-typespec-whitespace
+                         ^^^
+                         source-code-typespec-identifier-type
+                            ^
+                            source-code-typespec-whitespace
+                             ^
+                             source-code-typespec-keyword-operator
+                              ^
+                              source-code-typespec-whitespace
+                               ^^^^^^^^
+                               source-code-typespec-identifier-type
+                                       ^
+                                       source-code-typespec-punctuation
+
+  @post
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-metadata-annotation
+  create(@body pet: Pet): { @statusCode status: 201; @body pet: Pet };
+^^
+source-code-typespec-whitespace
+  ^^^^^^
+  source-code-typespec-identifier-function
+        ^
+        source-code-typespec-punctuation
+         ^^^^^
+         source-code-typespec-metadata-annotation
+              ^
+              source-code-typespec-whitespace
+               ^^^
+               source-code-typespec-identifier-variable-parameter
+                  ^
+                  source-code-typespec-punctuation-separator
+                   ^
+                   source-code-typespec-whitespace
+                    ^^^
+                    source-code-typespec-identifier-type
+                       ^
+                       source-code-typespec-punctuation
+                        ^
+                        source-code-typespec-punctuation-separator
+                         ^
+                         source-code-typespec-whitespace
+                          ^
+                          source-code-typespec-punctuation
+                           ^
+                           source-code-typespec-whitespace
+                            ^^^^^^^^^^^
+                            source-code-typespec-metadata-annotation
+                                       ^
+                                       source-code-typespec-whitespace
+                                        ^^^^^^
+                                        source-code-typespec-identifier-property
+                                              ^
+                                              source-code-typespec-punctuation-separator
+                                               ^
+                                               source-code-typespec-whitespace
+                                                ^^^
+                                                source-code-typespec-literal-number-integer
+                                                   ^
+                                                   source-code-typespec-punctuation
+                                                    ^
+                                                    source-code-typespec-whitespace
+                                                     ^^^^^
+                                                     source-code-typespec-metadata-annotation
+                                                          ^
+                                                          source-code-typespec-whitespace
+                                                           ^^^
+                                                           source-code-typespec-identifier-property
+                                                              ^
+                                                              source-code-typespec-punctuation-separator
+                                                               ^
+                                                               source-code-typespec-whitespace
+                                                                ^^^
+                                                                source-code-typespec-identifier-type
+                                                                   ^
+                                                                   source-code-typespec-whitespace
+                                                                    ^
+                                                                    source-code-typespec-punctuation
+                                                                     ^
+                                                                     source-code-typespec-punctuation
+}
+^
+source-code-typespec-punctuation
+
+@TypeSpec.Http.get
+^^^^^^^^^^^^^^^^^^
+source-code-typespec-metadata-annotation
+op health(): void;
+^^
+source-code-typespec-keyword-declaration-op
+  ^
+  source-code-typespec-whitespace
+   ^^^^^^
+   source-code-typespec-identifier-function
+         ^
+         source-code-typespec-punctuation
+          ^
+          source-code-typespec-punctuation
+           ^
+           source-code-typespec-punctuation-separator
+            ^
+            source-code-typespec-whitespace
+             ^^^^
+             source-code-typespec-identifier-type-built-in
+                 ^
+                 source-code-typespec-punctuation

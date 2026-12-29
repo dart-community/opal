@@ -1,0 +1,21 @@
+/** @template Item The records on one page. */
+model Page<Item extends {}, Cursor = string> {
+  items: Item[];
+  next?: Cursor | null;
+}
+
+model Records is Array<Record<string>>;
+alias PetPage = Page<Pet, Cursor = int64>;
+alias PhotoUrl = Pet.url::type;
+
+interface Store<Resource extends {}, Error = never> {
+  read(id: string): Resource | Error;
+  update<Changes>(id: string, changes: Changes): Resource;
+}
+
+interface Pets extends Store<Pet, NotFound> {}
+op updatePet is Pets.update<PetPatch>;
+
+model PetPatch {
+  ...OptionalProperties<Pet>;
+}

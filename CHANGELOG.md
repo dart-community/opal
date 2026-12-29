@@ -12,6 +12,7 @@
 - Add support for Android Interface Definition Language (`aidl`).
 - Add support for Mojom Interface Definition Language (`mojom`).
 - Add support for Smithy IDL (`smithy`).
+- Add support for TypeSpec (`typespec`, `tsp`).
 - Fix `defined?` in `ruby` being split into two tokens and
   names such as `define` being highlighted as keywords.
 

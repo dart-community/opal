@@ -1,0 +1,39 @@
+namespace Contoso.Pets {
+  scalar PetId extends uint64;
+
+  enum Status {
+    Waiting: "waiting",
+    Admitted: "admitted",
+    Released,
+  }
+
+  enum VisitStatus { ...Status, Cancelled }
+
+  model Pet {
+    @key id: PetId;
+    name: string;
+    status: Status;
+    photo?: bytes;
+    url?: url;
+    `last-visit`?: plainDate;
+    `model`?: string;
+  }
+
+  model Cat extends Pet { lives: uint8 = 9; }
+  model Dog extends Pet { breed: string; }
+
+  union Patient {
+    cat: Cat,
+    dog: Dog,
+  }
+
+  alias Visit = Pet & { admittedAt: utcDateTime };
+
+  scalar `Cost (USD)` extends decimal;
+  model `Invoice: Summary` {
+    total: `Cost (USD)`;
+    paid: boolean;
+  }
+
+  op getInvoice(id: PetId): `Invoice: Summary` | null;
+}

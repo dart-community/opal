@@ -1,0 +1,17 @@
+import "./unfinished
+namespace Drafts
+
+model Draft {
+  title: string = "Untitled\
+  active: boolean = true;
+  description: string = "By ${author
+  owner: User;
+  `external-id
+  notes?: string;
+}
+
+op save(id: int32, draft: Draft;
+op load(id: int32): Draft;
+
+@doc("Still drafting this.
+op publish(draft: Draft): void;

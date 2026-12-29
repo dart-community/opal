@@ -1,0 +1,463 @@
+// Default retry policy.
+^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-typespec-comment-line
+const retries: uint8 = 3;
+^^^^^
+source-code-typespec-keyword-declaration-const
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^
+      source-code-typespec-identifier-special-constant
+             ^
+             source-code-typespec-punctuation-separator
+              ^
+              source-code-typespec-whitespace
+               ^^^^^
+               source-code-typespec-identifier-type-built-in
+                    ^
+                    source-code-typespec-whitespace
+                     ^
+                     source-code-typespec-keyword-operator
+                      ^
+                      source-code-typespec-whitespace
+                       ^
+                       source-code-typespec-literal-number-integer
+                        ^
+                        source-code-typespec-punctuation
+const policy = #{
+^^^^^
+source-code-typespec-keyword-declaration-const
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^
+      source-code-typespec-identifier-special-constant
+            ^
+            source-code-typespec-whitespace
+             ^
+             source-code-typespec-keyword-operator
+              ^
+              source-code-typespec-whitespace
+               ^^
+               source-code-typespec-punctuation
+  enabled: true,
+^^
+source-code-typespec-whitespace
+  ^^^^^^^
+  source-code-typespec-identifier-property
+         ^
+         source-code-typespec-punctuation-separator
+          ^
+          source-code-typespec-whitespace
+           ^^^^
+           source-code-typespec-literal-boolean-true
+               ^
+               source-code-typespec-punctuation-separator
+  jitter: false,
+^^
+source-code-typespec-whitespace
+  ^^^^^^
+  source-code-typespec-identifier-property
+        ^
+        source-code-typespec-punctuation-separator
+         ^
+         source-code-typespec-whitespace
+          ^^^^^
+          source-code-typespec-literal-boolean-false
+               ^
+               source-code-typespec-punctuation-separator
+  delays: #[0, 0.25, 1.5e-2],
+^^
+source-code-typespec-whitespace
+  ^^^^^^
+  source-code-typespec-identifier-property
+        ^
+        source-code-typespec-punctuation-separator
+         ^
+         source-code-typespec-whitespace
+          ^^
+          source-code-typespec-punctuation
+            ^
+            source-code-typespec-literal-number-integer
+             ^
+             source-code-typespec-punctuation-separator
+              ^
+              source-code-typespec-whitespace
+               ^^^^
+               source-code-typespec-literal-number-float
+                   ^
+                   source-code-typespec-punctuation-separator
+                    ^
+                    source-code-typespec-whitespace
+                     ^^^^^^
+                     source-code-typespec-literal-number-float
+                           ^
+                           source-code-typespec-punctuation
+                            ^
+                            source-code-typespec-punctuation-separator
+  limit: null,
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-identifier-property
+       ^
+       source-code-typespec-punctuation-separator
+        ^
+        source-code-typespec-whitespace
+         ^^^^
+         source-code-typespec-literal-null
+             ^
+             source-code-typespec-punctuation-separator
+};
+^
+source-code-typespec-punctuation
+ ^
+ source-code-typespec-punctuation
+
+alias Policy = typeof policy;
+^^^^^
+source-code-typespec-keyword-declaration-alias
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^
+      source-code-typespec-identifier-type
+            ^
+            source-code-typespec-whitespace
+             ^
+             source-code-typespec-keyword-operator
+              ^
+              source-code-typespec-whitespace
+               ^^^^^^
+               source-code-typespec-keyword-operator-typeof
+                     ^
+                     source-code-typespec-whitespace
+                      ^^^^^^
+                      source-code-typespec-identifier
+                            ^
+                            source-code-typespec-punctuation
+const preview = #{ ...policy, timeout: 30 };
+^^^^^
+source-code-typespec-keyword-declaration-const
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^
+      source-code-typespec-identifier-special-constant
+             ^
+             source-code-typespec-whitespace
+              ^
+              source-code-typespec-keyword-operator
+               ^
+               source-code-typespec-whitespace
+                ^^
+                source-code-typespec-punctuation
+                  ^
+                  source-code-typespec-whitespace
+                   ^^^
+                   source-code-typespec-keyword-operator
+                      ^^^^^^
+                      source-code-typespec-identifier
+                            ^
+                            source-code-typespec-punctuation-separator
+                             ^
+                             source-code-typespec-whitespace
+                              ^^^^^^^
+                              source-code-typespec-identifier-property
+                                     ^
+                                     source-code-typespec-punctuation-separator
+                                      ^
+                                      source-code-typespec-whitespace
+                                       ^^
+                                       source-code-typespec-literal-number-integer
+                                         ^
+                                         source-code-typespec-whitespace
+                                          ^
+                                          source-code-typespec-punctuation
+                                           ^
+                                           source-code-typespec-punctuation
+const masks = #[0xFF, 0b1010, -1];
+^^^^^
+source-code-typespec-keyword-declaration-const
+     ^
+     source-code-typespec-whitespace
+      ^^^^^
+      source-code-typespec-identifier-special-constant
+           ^
+           source-code-typespec-whitespace
+            ^
+            source-code-typespec-keyword-operator
+             ^
+             source-code-typespec-whitespace
+              ^^
+              source-code-typespec-punctuation
+                ^^^^
+                source-code-typespec-literal-number-integer
+                    ^
+                    source-code-typespec-punctuation-separator
+                     ^
+                     source-code-typespec-whitespace
+                      ^^^^^^
+                      source-code-typespec-literal-number-integer
+                            ^
+                            source-code-typespec-punctuation-separator
+                             ^
+                             source-code-typespec-whitespace
+                              ^^
+                              source-code-typespec-literal-number-integer
+                                ^
+                                source-code-typespec-punctuation
+                                 ^
+                                 source-code-typespec-punctuation
+const cutoff = utcDateTime.fromISO("2026-01-01T00:00:00Z");
+^^^^^
+source-code-typespec-keyword-declaration-const
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^
+      source-code-typespec-identifier-special-constant
+            ^
+            source-code-typespec-whitespace
+             ^
+             source-code-typespec-keyword-operator
+              ^
+              source-code-typespec-whitespace
+               ^^^^^^^^^^^
+               source-code-typespec-identifier-type-built-in
+                          ^
+                          source-code-typespec-punctuation-accessor
+                           ^^^^^^^
+                           source-code-typespec-identifier-function
+                                  ^
+                                  source-code-typespec-punctuation
+                                   ^
+                                   source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                                    ^^^^^^^^^^^^^^^^^^^^
+                                    source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                                                        ^
+                                                        source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                                                         ^
+                                                         source-code-typespec-punctuation
+                                                          ^
+                                                          source-code-typespec-punctuation
+
+/* Labels for the dashboard. */
+^^
+source-code-typespec-comment-block-comment-block-begin
+  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  source-code-typespec-comment-block-comment-block-content
+                             ^^
+                             source-code-typespec-comment-block-comment-block-end
+alias Greeting<Name extends string> = "Hello, ${Name}!";
+^^^^^
+source-code-typespec-keyword-declaration-alias
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^^
+      source-code-typespec-identifier-type
+              ^
+              source-code-typespec-punctuation
+               ^^^^
+               source-code-typespec-identifier-type
+                   ^
+                   source-code-typespec-whitespace
+                    ^^^^^^^
+                    source-code-typespec-keyword-modifier-extends
+                           ^
+                           source-code-typespec-whitespace
+                            ^^^^^^
+                            source-code-typespec-identifier-type-built-in
+                                  ^
+                                  source-code-typespec-punctuation
+                                   ^
+                                   source-code-typespec-whitespace
+                                    ^
+                                    source-code-typespec-keyword-operator
+                                     ^
+                                     source-code-typespec-whitespace
+                                      ^
+                                      source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                                       ^^^^^^^
+                                       source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                                              ^^
+                                              source-code-typespec-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                                                ^^^^
+                                                source-code-typespec-literal-string-quoted-double-literal-string-interpolation-identifier-type
+                                                    ^
+                                                    source-code-typespec-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                                     ^
+                                                     source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                                                      ^
+                                                      source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                                                       ^
+                                                       source-code-typespec-punctuation
+const opération = "lecture";
+^^^^^
+source-code-typespec-keyword-declaration-const
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^^^
+      source-code-typespec-identifier-special-constant
+               ^
+               source-code-typespec-whitespace
+                ^
+                source-code-typespec-keyword-operator
+                 ^
+                 source-code-typespec-whitespace
+                  ^
+                  source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                   ^^^^^^^
+                   source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                          ^
+                          source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                           ^
+                           source-code-typespec-punctuation
+const titre = "Dernière opération : ${opération}";
+^^^^^
+source-code-typespec-keyword-declaration-const
+     ^
+     source-code-typespec-whitespace
+      ^^^^^
+      source-code-typespec-identifier-special-constant
+           ^
+           source-code-typespec-whitespace
+            ^
+            source-code-typespec-keyword-operator
+             ^
+             source-code-typespec-whitespace
+              ^
+              source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+               ^^^^^^^^^^^^^^^^^^^^^
+               source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                                    ^^
+                                    source-code-typespec-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                                      ^^^^^^^^^
+                                      source-code-typespec-literal-string-quoted-double-literal-string-interpolation-identifier
+                                               ^
+                                               source-code-typespec-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                                ^
+                                                source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                                                 ^
+                                                 source-code-typespec-punctuation
+const message = "Retry \"${retries}\" times.\nLog at C:\\logs";
+^^^^^
+source-code-typespec-keyword-declaration-const
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^
+      source-code-typespec-identifier-special-constant
+             ^
+             source-code-typespec-whitespace
+              ^
+              source-code-typespec-keyword-operator
+               ^
+               source-code-typespec-whitespace
+                ^
+                source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                 ^^^^^^
+                 source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                       ^^
+                       source-code-typespec-literal-string-quoted-double-literal-string-escape
+                         ^^
+                         source-code-typespec-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                           ^^^^^^^
+                           source-code-typespec-literal-string-quoted-double-literal-string-interpolation-identifier
+                                  ^
+                                  source-code-typespec-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-end
+                                   ^^
+                                   source-code-typespec-literal-string-quoted-double-literal-string-escape
+                                     ^^^^^^^
+                                     source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                                            ^^
+                                            source-code-typespec-literal-string-quoted-double-literal-string-escape
+                                              ^^^^^^^^^
+                                              source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                                                       ^^
+                                                       source-code-typespec-literal-string-quoted-double-literal-string-escape
+                                                         ^^^^
+                                                         source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                                                             ^
+                                                             source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+                                                              ^
+                                                              source-code-typespec-punctuation
+alias Help<Name extends string> = """
+^^^^^
+source-code-typespec-keyword-declaration-alias
+     ^
+     source-code-typespec-whitespace
+      ^^^^
+      source-code-typespec-identifier-type
+          ^
+          source-code-typespec-punctuation
+           ^^^^
+           source-code-typespec-identifier-type
+               ^
+               source-code-typespec-whitespace
+                ^^^^^^^
+                source-code-typespec-keyword-modifier-extends
+                       ^
+                       source-code-typespec-whitespace
+                        ^^^^^^
+                        source-code-typespec-identifier-type-built-in
+                              ^
+                              source-code-typespec-punctuation
+                               ^
+                               source-code-typespec-whitespace
+                                ^
+                                source-code-typespec-keyword-operator
+                                 ^
+                                 source-code-typespec-whitespace
+                                  ^^^
+                                  source-code-typespec-literal-string-quoted-triple-literal-string-quoted-triple-begin
+  Check that the selected
+^^^^^^^^^^^^^^^^^^^^^^^^^
+source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+  model name is ${Name}.
+^^^^^^^^^^^^^^^^
+source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+                ^^
+                source-code-typespec-literal-string-quoted-triple-literal-string-interpolation-literal-string-interpolation-begin
+                  ^^^^
+                  source-code-typespec-literal-string-quoted-triple-literal-string-interpolation-identifier-type
+                      ^
+                      source-code-typespec-literal-string-quoted-triple-literal-string-interpolation-literal-string-interpolation-end
+                       ^
+                       source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+  Wait ${retries} attempts before reporting "failed".
+^^^^^^^
+source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+       ^^
+       source-code-typespec-literal-string-quoted-triple-literal-string-interpolation-literal-string-interpolation-begin
+         ^^^^^^^
+         source-code-typespec-literal-string-quoted-triple-literal-string-interpolation-identifier
+                ^
+                source-code-typespec-literal-string-quoted-triple-literal-string-interpolation-literal-string-interpolation-end
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+                                            ^
+                                            source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+                                             ^^^^^^
+                                             source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+                                                   ^
+                                                   source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+                                                    ^
+                                                    source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+  Use \${name} for a placeholder.\tCost: $5
+^^^^^^
+source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+      ^^
+      source-code-typespec-literal-string-quoted-triple-literal-string-escape
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+        source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+                                 ^^
+                                 source-code-typespec-literal-string-quoted-triple-literal-string-escape
+                                   ^^^^^^
+                                   source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+                                         ^
+                                         source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+                                          ^
+                                          source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+  """;
+^^
+source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+  ^^^
+  source-code-typespec-literal-string-quoted-triple-literal-string-quoted-triple-end
+     ^
+     source-code-typespec-punctuation

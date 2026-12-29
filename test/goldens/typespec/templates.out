@@ -1,0 +1,395 @@
+/** @template Item The records on one page. */
+^^^
+source-code-typespec-comment-block-doc-comment-block-doc-begin
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   source-code-typespec-comment-block-doc-comment-block-doc-content
+                                            ^^
+                                            source-code-typespec-comment-block-doc-comment-block-doc-end
+model Page<Item extends {}, Cursor = string> {
+^^^^^
+source-code-typespec-keyword-declaration-model
+     ^
+     source-code-typespec-whitespace
+      ^^^^
+      source-code-typespec-identifier-type
+          ^
+          source-code-typespec-punctuation
+           ^^^^
+           source-code-typespec-identifier-type
+               ^
+               source-code-typespec-whitespace
+                ^^^^^^^
+                source-code-typespec-keyword-modifier-extends
+                       ^
+                       source-code-typespec-whitespace
+                        ^
+                        source-code-typespec-punctuation
+                         ^
+                         source-code-typespec-punctuation
+                          ^
+                          source-code-typespec-punctuation-separator
+                           ^
+                           source-code-typespec-whitespace
+                            ^^^^^^
+                            source-code-typespec-identifier-type
+                                  ^
+                                  source-code-typespec-whitespace
+                                   ^
+                                   source-code-typespec-keyword-operator
+                                    ^
+                                    source-code-typespec-whitespace
+                                     ^^^^^^
+                                     source-code-typespec-identifier-type-built-in
+                                           ^
+                                           source-code-typespec-punctuation
+                                            ^
+                                            source-code-typespec-whitespace
+                                             ^
+                                             source-code-typespec-punctuation
+  items: Item[];
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-identifier-property
+       ^
+       source-code-typespec-punctuation-separator
+        ^
+        source-code-typespec-whitespace
+         ^^^^
+         source-code-typespec-identifier-type
+             ^
+             source-code-typespec-punctuation
+              ^
+              source-code-typespec-punctuation
+               ^
+               source-code-typespec-punctuation
+  next?: Cursor | null;
+^^
+source-code-typespec-whitespace
+  ^^^^
+  source-code-typespec-identifier-property
+      ^
+      source-code-typespec-keyword-operator
+       ^
+       source-code-typespec-punctuation-separator
+        ^
+        source-code-typespec-whitespace
+         ^^^^^^
+         source-code-typespec-identifier-type
+               ^
+               source-code-typespec-whitespace
+                ^
+                source-code-typespec-keyword-operator
+                 ^
+                 source-code-typespec-whitespace
+                  ^^^^
+                  source-code-typespec-literal-null
+                      ^
+                      source-code-typespec-punctuation
+}
+^
+source-code-typespec-punctuation
+
+model Records is Array<Record<string>>;
+^^^^^
+source-code-typespec-keyword-declaration-model
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^
+      source-code-typespec-identifier-type
+             ^
+             source-code-typespec-whitespace
+              ^^
+              source-code-typespec-keyword-modifier-is
+                ^
+                source-code-typespec-whitespace
+                 ^^^^^
+                 source-code-typespec-identifier-type-built-in
+                      ^
+                      source-code-typespec-punctuation
+                       ^^^^^^
+                       source-code-typespec-identifier-type-built-in
+                             ^
+                             source-code-typespec-punctuation
+                              ^^^^^^
+                              source-code-typespec-identifier-type-built-in
+                                    ^
+                                    source-code-typespec-punctuation
+                                     ^
+                                     source-code-typespec-punctuation
+                                      ^
+                                      source-code-typespec-punctuation
+alias PetPage = Page<Pet, Cursor = int64>;
+^^^^^
+source-code-typespec-keyword-declaration-alias
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^
+      source-code-typespec-identifier-type
+             ^
+             source-code-typespec-whitespace
+              ^
+              source-code-typespec-keyword-operator
+               ^
+               source-code-typespec-whitespace
+                ^^^^
+                source-code-typespec-identifier-type
+                    ^
+                    source-code-typespec-punctuation
+                     ^^^
+                     source-code-typespec-identifier-type
+                        ^
+                        source-code-typespec-punctuation-separator
+                         ^
+                         source-code-typespec-whitespace
+                          ^^^^^^
+                          source-code-typespec-identifier-type
+                                ^
+                                source-code-typespec-whitespace
+                                 ^
+                                 source-code-typespec-keyword-operator
+                                  ^
+                                  source-code-typespec-whitespace
+                                   ^^^^^
+                                   source-code-typespec-identifier-type-built-in
+                                        ^
+                                        source-code-typespec-punctuation
+                                         ^
+                                         source-code-typespec-punctuation
+alias PhotoUrl = Pet.url::type;
+^^^^^
+source-code-typespec-keyword-declaration-alias
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^^
+      source-code-typespec-identifier-type
+              ^
+              source-code-typespec-whitespace
+               ^
+               source-code-typespec-keyword-operator
+                ^
+                source-code-typespec-whitespace
+                 ^^^
+                 source-code-typespec-identifier-type
+                    ^
+                    source-code-typespec-punctuation-accessor
+                     ^^^
+                     source-code-typespec-identifier-property
+                        ^^
+                        source-code-typespec-punctuation-accessor
+                          ^^^^
+                          source-code-typespec-identifier-property
+                              ^
+                              source-code-typespec-punctuation
+
+interface Store<Resource extends {}, Error = never> {
+^^^^^^^^^
+source-code-typespec-keyword-declaration-interface
+         ^
+         source-code-typespec-whitespace
+          ^^^^^
+          source-code-typespec-identifier-type
+               ^
+               source-code-typespec-punctuation
+                ^^^^^^^^
+                source-code-typespec-identifier-type
+                        ^
+                        source-code-typespec-whitespace
+                         ^^^^^^^
+                         source-code-typespec-keyword-modifier-extends
+                                ^
+                                source-code-typespec-whitespace
+                                 ^
+                                 source-code-typespec-punctuation
+                                  ^
+                                  source-code-typespec-punctuation
+                                   ^
+                                   source-code-typespec-punctuation-separator
+                                    ^
+                                    source-code-typespec-whitespace
+                                     ^^^^^
+                                     source-code-typespec-identifier-type
+                                          ^
+                                          source-code-typespec-whitespace
+                                           ^
+                                           source-code-typespec-keyword-operator
+                                            ^
+                                            source-code-typespec-whitespace
+                                             ^^^^^
+                                             source-code-typespec-identifier-type-built-in
+                                                  ^
+                                                  source-code-typespec-punctuation
+                                                   ^
+                                                   source-code-typespec-whitespace
+                                                    ^
+                                                    source-code-typespec-punctuation
+  read(id: string): Resource | Error;
+^^
+source-code-typespec-whitespace
+  ^^^^
+  source-code-typespec-identifier-function
+      ^
+      source-code-typespec-punctuation
+       ^^
+       source-code-typespec-identifier-variable-parameter
+         ^
+         source-code-typespec-punctuation-separator
+          ^
+          source-code-typespec-whitespace
+           ^^^^^^
+           source-code-typespec-identifier-type-built-in
+                 ^
+                 source-code-typespec-punctuation
+                  ^
+                  source-code-typespec-punctuation-separator
+                   ^
+                   source-code-typespec-whitespace
+                    ^^^^^^^^
+                    source-code-typespec-identifier-type
+                            ^
+                            source-code-typespec-whitespace
+                             ^
+                             source-code-typespec-keyword-operator
+                              ^
+                              source-code-typespec-whitespace
+                               ^^^^^
+                               source-code-typespec-identifier-type
+                                    ^
+                                    source-code-typespec-punctuation
+  update<Changes>(id: string, changes: Changes): Resource;
+^^
+source-code-typespec-whitespace
+  ^^^^^^
+  source-code-typespec-identifier-function
+        ^
+        source-code-typespec-punctuation
+         ^^^^^^^
+         source-code-typespec-identifier-type
+                ^
+                source-code-typespec-punctuation
+                 ^
+                 source-code-typespec-punctuation
+                  ^^
+                  source-code-typespec-identifier-variable-parameter
+                    ^
+                    source-code-typespec-punctuation-separator
+                     ^
+                     source-code-typespec-whitespace
+                      ^^^^^^
+                      source-code-typespec-identifier-type-built-in
+                            ^
+                            source-code-typespec-punctuation-separator
+                             ^
+                             source-code-typespec-whitespace
+                              ^^^^^^^
+                              source-code-typespec-identifier-variable-parameter
+                                     ^
+                                     source-code-typespec-punctuation-separator
+                                      ^
+                                      source-code-typespec-whitespace
+                                       ^^^^^^^
+                                       source-code-typespec-identifier-type
+                                              ^
+                                              source-code-typespec-punctuation
+                                               ^
+                                               source-code-typespec-punctuation-separator
+                                                ^
+                                                source-code-typespec-whitespace
+                                                 ^^^^^^^^
+                                                 source-code-typespec-identifier-type
+                                                         ^
+                                                         source-code-typespec-punctuation
+}
+^
+source-code-typespec-punctuation
+
+interface Pets extends Store<Pet, NotFound> {}
+^^^^^^^^^
+source-code-typespec-keyword-declaration-interface
+         ^
+         source-code-typespec-whitespace
+          ^^^^
+          source-code-typespec-identifier-type
+              ^
+              source-code-typespec-whitespace
+               ^^^^^^^
+               source-code-typespec-keyword-modifier-extends
+                      ^
+                      source-code-typespec-whitespace
+                       ^^^^^
+                       source-code-typespec-identifier-type
+                            ^
+                            source-code-typespec-punctuation
+                             ^^^
+                             source-code-typespec-identifier-type
+                                ^
+                                source-code-typespec-punctuation-separator
+                                 ^
+                                 source-code-typespec-whitespace
+                                  ^^^^^^^^
+                                  source-code-typespec-identifier-type
+                                          ^
+                                          source-code-typespec-punctuation
+                                           ^
+                                           source-code-typespec-whitespace
+                                            ^
+                                            source-code-typespec-punctuation
+                                             ^
+                                             source-code-typespec-punctuation
+op updatePet is Pets.update<PetPatch>;
+^^
+source-code-typespec-keyword-declaration-op
+  ^
+  source-code-typespec-whitespace
+   ^^^^^^^^^
+   source-code-typespec-identifier-function
+            ^
+            source-code-typespec-whitespace
+             ^^
+             source-code-typespec-keyword-modifier-is
+               ^
+               source-code-typespec-whitespace
+                ^^^^
+                source-code-typespec-identifier-type
+                    ^
+                    source-code-typespec-punctuation-accessor
+                     ^^^^^^
+                     source-code-typespec-identifier-function
+                           ^
+                           source-code-typespec-punctuation
+                            ^^^^^^^^
+                            source-code-typespec-identifier-type
+                                    ^
+                                    source-code-typespec-punctuation
+                                     ^
+                                     source-code-typespec-punctuation
+
+model PetPatch {
+^^^^^
+source-code-typespec-keyword-declaration-model
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^^
+      source-code-typespec-identifier-type
+              ^
+              source-code-typespec-whitespace
+               ^
+               source-code-typespec-punctuation
+  ...OptionalProperties<Pet>;
+^^
+source-code-typespec-whitespace
+  ^^^
+  source-code-typespec-keyword-operator
+     ^^^^^^^^^^^^^^^^^^
+     source-code-typespec-identifier-type
+                       ^
+                       source-code-typespec-punctuation
+                        ^^^
+                        source-code-typespec-identifier-type
+                           ^
+                           source-code-typespec-punctuation
+                            ^
+                            source-code-typespec-punctuation
+}
+^
+source-code-typespec-punctuation

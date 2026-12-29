@@ -1,0 +1,229 @@
+import "./unfinished
+^^^^^^
+source-code-typespec-keyword-declaration-import
+      ^
+      source-code-typespec-whitespace
+       ^
+       source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^
+        source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+namespace Drafts
+^^^^^^^^^
+source-code-typespec-keyword-declaration-namespace
+         ^
+         source-code-typespec-whitespace
+          ^^^^^^
+          source-code-typespec-identifier
+
+model Draft {
+^^^^^
+source-code-typespec-keyword-declaration-model
+     ^
+     source-code-typespec-whitespace
+      ^^^^^
+      source-code-typespec-identifier-type
+           ^
+           source-code-typespec-whitespace
+            ^
+            source-code-typespec-punctuation
+  title: string = "Untitled\
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-identifier-property
+       ^
+       source-code-typespec-punctuation-separator
+        ^
+        source-code-typespec-whitespace
+         ^^^^^^
+         source-code-typespec-identifier-type-built-in
+               ^
+               source-code-typespec-whitespace
+                ^
+                source-code-typespec-keyword-operator
+                 ^
+                 source-code-typespec-whitespace
+                  ^
+                  source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                   ^^^^^^^^
+                   source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                           ^
+                           source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+  active: boolean = true;
+^^
+source-code-typespec-whitespace
+  ^^^^^^
+  source-code-typespec-identifier-property
+        ^
+        source-code-typespec-punctuation-separator
+         ^
+         source-code-typespec-whitespace
+          ^^^^^^^
+          source-code-typespec-identifier-type-built-in
+                 ^
+                 source-code-typespec-whitespace
+                  ^
+                  source-code-typespec-keyword-operator
+                   ^
+                   source-code-typespec-whitespace
+                    ^^^^
+                    source-code-typespec-literal-boolean-true
+                        ^
+                        source-code-typespec-punctuation
+  description: string = "By ${author
+^^
+source-code-typespec-whitespace
+  ^^^^^^^^^^^
+  source-code-typespec-identifier-property
+             ^
+             source-code-typespec-punctuation-separator
+              ^
+              source-code-typespec-whitespace
+               ^^^^^^
+               source-code-typespec-identifier-type-built-in
+                     ^
+                     source-code-typespec-whitespace
+                      ^
+                      source-code-typespec-keyword-operator
+                       ^
+                       source-code-typespec-whitespace
+                        ^
+                        source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+                         ^^^
+                         source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+                            ^^
+                            source-code-typespec-literal-string-quoted-double-literal-string-interpolation-literal-string-interpolation-begin
+                              ^^^^^^
+                              source-code-typespec-literal-string-quoted-double-literal-string-interpolation-identifier
+  owner: User;
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-identifier-property
+       ^
+       source-code-typespec-punctuation-separator
+        ^
+        source-code-typespec-whitespace
+         ^^^^
+         source-code-typespec-identifier-type
+             ^
+             source-code-typespec-punctuation
+  `external-id
+^^
+source-code-typespec-whitespace
+  ^^^^^^^^^^^^
+  source-code-typespec-identifier
+  notes?: string;
+^^
+source-code-typespec-whitespace
+  ^^^^^
+  source-code-typespec-identifier-property
+       ^
+       source-code-typespec-keyword-operator
+        ^
+        source-code-typespec-punctuation-separator
+         ^
+         source-code-typespec-whitespace
+          ^^^^^^
+          source-code-typespec-identifier-type-built-in
+                ^
+                source-code-typespec-punctuation
+}
+^
+source-code-typespec-punctuation
+
+op save(id: int32, draft: Draft;
+^^
+source-code-typespec-keyword-declaration-op
+  ^
+  source-code-typespec-whitespace
+   ^^^^
+   source-code-typespec-identifier-function
+       ^
+       source-code-typespec-punctuation
+        ^^
+        source-code-typespec-identifier-variable-parameter
+          ^
+          source-code-typespec-punctuation-separator
+           ^
+           source-code-typespec-whitespace
+            ^^^^^
+            source-code-typespec-identifier-type-built-in
+                 ^
+                 source-code-typespec-punctuation-separator
+                  ^
+                  source-code-typespec-whitespace
+                   ^^^^^
+                   source-code-typespec-identifier-variable-parameter
+                        ^
+                        source-code-typespec-punctuation-separator
+                         ^
+                         source-code-typespec-whitespace
+                          ^^^^^
+                          source-code-typespec-identifier-type
+                               ^
+                               source-code-typespec-punctuation
+op load(id: int32): Draft;
+^^
+source-code-typespec-keyword-declaration-op
+  ^
+  source-code-typespec-whitespace
+   ^^^^
+   source-code-typespec-identifier-function
+       ^
+       source-code-typespec-punctuation
+        ^^
+        source-code-typespec-identifier-variable-parameter
+          ^
+          source-code-typespec-punctuation-separator
+           ^
+           source-code-typespec-whitespace
+            ^^^^^
+            source-code-typespec-identifier-type-built-in
+                 ^
+                 source-code-typespec-punctuation
+                  ^
+                  source-code-typespec-punctuation-separator
+                   ^
+                   source-code-typespec-whitespace
+                    ^^^^^
+                    source-code-typespec-identifier-type
+                         ^
+                         source-code-typespec-punctuation
+
+@doc("Still drafting this.
+^^^^
+source-code-typespec-metadata-annotation
+    ^
+    source-code-typespec-punctuation
+     ^
+     source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+      ^^^^^^^^^^^^^^^^^^^^
+      source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+op publish(draft: Draft): void;
+^^
+source-code-typespec-keyword-declaration-op
+  ^
+  source-code-typespec-whitespace
+   ^^^^^^^
+   source-code-typespec-identifier-function
+          ^
+          source-code-typespec-punctuation
+           ^^^^^
+           source-code-typespec-identifier-variable-parameter
+                ^
+                source-code-typespec-punctuation-separator
+                 ^
+                 source-code-typespec-whitespace
+                  ^^^^^
+                  source-code-typespec-identifier-type
+                       ^
+                       source-code-typespec-punctuation
+                        ^
+                        source-code-typespec-punctuation-separator
+                         ^
+                         source-code-typespec-whitespace
+                          ^^^^
+                          source-code-typespec-identifier-type-built-in
+                              ^
+                              source-code-typespec-punctuation

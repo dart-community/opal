@@ -1,0 +1,25 @@
+// Default retry policy.
+const retries: uint8 = 3;
+const policy = #{
+  enabled: true,
+  jitter: false,
+  delays: #[0, 0.25, 1.5e-2],
+  limit: null,
+};
+
+alias Policy = typeof policy;
+const preview = #{ ...policy, timeout: 30 };
+const masks = #[0xFF, 0b1010, -1];
+const cutoff = utcDateTime.fromISO("2026-01-01T00:00:00Z");
+
+/* Labels for the dashboard. */
+alias Greeting<Name extends string> = "Hello, ${Name}!";
+const opération = "lecture";
+const titre = "Dernière opération : ${opération}";
+const message = "Retry \"${retries}\" times.\nLog at C:\\logs";
+alias Help<Name extends string> = """
+  Check that the selected
+  model name is ${Name}.
+  Wait ${retries} attempts before reporting "failed".
+  Use \${name} for a placeholder.\tCost: $5
+  """;

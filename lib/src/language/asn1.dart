@@ -47,7 +47,8 @@ final class Asn1Grammar extends MatcherGrammar {
     content: Matcher.options([
       // An unindented assignment likely follows a missing `}`,
       // so the name that starts it is a constant instead of a field.
-      Matcher.regex('^$_value(?=[\\w. \\t-]*::=)', tag: SchemaTokens.constant),
+      // Check for `::=` first to avoid rescanning every suffix of a long name.
+      Matcher.regex('^(?=[\\w. \\t-]*::=)$_value', tag: SchemaTokens.constant),
       // The first name in an object identifier isn't a field,
       // such as in `{ id-shows 14 }` or `{ iso member-body(2) }`.
       // Recognize the identifier by its contents,

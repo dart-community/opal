@@ -1,4 +1,4 @@
-## 0.4.1-wip
+## 0.4.1
 
 This release adds highlighting for 14 languages and data formats,
 with a focus on schemas and interface definitions.

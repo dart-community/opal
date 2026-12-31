@@ -1,21 +1,40 @@
 ## 0.4.1-wip
 
-- Add support for Protocol Buffers (`protobuf`, `proto`).
+This release adds highlighting for 14 languages and data formats,
+with a focus on schemas and interface definitions.
+
+### New languages
+
+**Serialization and messaging:**
+
+- Add support for Protocol Buffers schemas (`protobuf`, `proto`).
 - Add support for Protobuf Text Format
   (`textproto`, `txtpb`, `pbtxt`, `textpb`).
-- Add support for FIDL (`fidl`).
 - Add support for FlatBuffers schemas (`flatbuffers`, `fbs`).
-- Add support for Apache Thrift IDL (`thrift`).
 - Add support for Cap'n Proto schemas (`capnp`, `capnproto`).
-- Add support for CDDL (`cddl`).
-- Add support for Web IDL (`webidl`).
+- Add support for Apache Thrift IDL (`thrift`).
+
+**Interfaces and APIs:**
+
 - Add support for Android Interface Definition Language (`aidl`).
-- Add support for Mojom Interface Definition Language (`mojom`).
+- Add support for Fuchsia Interface Definition Language (`fidl`).
+- Add support for Mojom Interface Definition Language (`mojom`),
+  used by Chromium.
+- Add support for Web IDL (`webidl`).
 - Add support for Smithy IDL (`smithy`).
 - Add support for TypeSpec (`typespec`, `tsp`).
-- Add support for RELAX NG Compact Syntax (`rnc`, `relaxng-compact`).
+
+**Data and document schemas:**
+
 - Add support for ASN.1 (`asn1`, `asn`).
+- Add support for CDDL (`cddl`).
+- Add support for RELAX NG Compact Syntax (`rnc`, `relaxng-compact`).
+
+### Improvements to existing languages
+
 - Add `rng` (RELAX NG) and `xsd` (XML Schema) as aliases for `xml`.
+- Improve highlighting performance for several languages,
+  such as `glsl`, `java`, `kotlin`, and `python`.
 - Fix `defined?` in `ruby` being split into two tokens and
   names such as `define` being highlighted as keywords.
 

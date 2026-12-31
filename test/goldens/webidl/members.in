@@ -1,17 +1,18 @@
 [Exposed=Window]
 interface NamedFields {
   getter Field? item(unsigned long index);
-  getter Field (DOMString name);
+  getter X-Ref (DOMString name);
   setter undefined (DOMString name, Field value);
   deleter boolean (DOMString name);
   boolean includes(Field field);
+  undefined long-poll(long long-timeout);
   iterable<Field>;
 };
 
 interface Field {
   [CEReactions, Reflect] attribute boolean required;
   [PutForwards=value] readonly attribute FieldLabel label;
-  stringifier attribute DOMString value;
+  stringifier attribute DOMString X-Key;
 };
 
 interface FieldErrors {

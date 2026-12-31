@@ -4,7 +4,7 @@ import '../matcher.dart';
 import '../tag.dart';
 import 'schema_shared.dart';
 
-/// Lexical highlighting for Protobuf Text Format messages.
+/// A grammar for highlighting Protobuf Text Format messages.
 ///
 /// The schema of a message isn't available,
 /// so names are tagged by their casing and the tokens next to them.
@@ -12,7 +12,7 @@ import 'schema_shared.dart';
 final class TextProtoGrammar extends MatcherGrammar {
   const TextProtoGrammar();
 
-  /// The colon or opening delimiter that follows a field's name.
+  /// The pattern for the colon or opening delimiter after a field's name.
   ///
   /// Messages and lists of messages can omit the colon,
   /// so an opening `{`, `<`, or `[` is enough to identify a field.
@@ -23,7 +23,8 @@ final class TextProtoGrammar extends MatcherGrammar {
   /// so `READY` stays an enum value in `state: READY [jobs.retry]: 3`.
   static const String _valueStart = r'\s*(?:\]\s*)?(?:[:{<]|\[(?!\s*\w))';
 
-  /// Two or more names joined by dots, such as `jobs.retry_count`.
+  /// The pattern for two or more names joined by dots,
+  /// such as `jobs.retry_count`.
   static const String _dottedName = '${SchemaTokens.identifier}(?:\\.\\w+)+';
 
   @override
@@ -39,10 +40,11 @@ final class TextProtoGrammar extends MatcherGrammar {
     ),
     SchemaTokens.strings,
     Matcher.regex(r'#.*', tag: Tags.lineComment),
-    // Only extension names and the type URLs of `Any` messages
-    // join names with dots,
-    // so they're recognized even without a closing bracket.
-    Matcher.regex('$_dottedName/[\\w./]*', tag: Tags.type),
+    // A slash distinguishes an `Any` type URL such as `[types-v2/jobs.Job]`
+    // from an extension, even if the opening bracket is on the previous line.
+    // Without the check for what's before it, each part of a long
+    // hyphenated name would rescan the rest of the name for a slash.
+    Matcher.regex(r'(?<=(?:^|\[)\s*)[\w.~-]+/[\w./~-]*', tag: Tags.type),
     Matcher.regex(_dottedName, tag: Tags.property),
     Matcher.regex(r'(?:true|True|t)\b', tag: Tags.trueLiteral),
     Matcher.regex(r'(?:false|False|f)\b', tag: Tags.falseLiteral),

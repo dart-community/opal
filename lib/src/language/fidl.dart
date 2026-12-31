@@ -2,8 +2,9 @@ import 'package:meta/meta.dart';
 
 import '../matcher.dart';
 import '../tag.dart';
+import 'schema_shared.dart';
 
-/// Lexical highlighting for FIDL (Fuchsia Interface Definition Language).
+/// A grammar for highlighting FIDL (Fuchsia Interface Definition Language).
 ///
 /// FIDL has no reserved words, so the tokens next to a word such as `type`
 /// help decide whether it's a keyword or a name.
@@ -11,11 +12,8 @@ import '../tag.dart';
 final class FidlGrammar extends MatcherGrammar {
   const FidlGrammar();
 
-  /// A single name, such as `io` or `Path` in `io.Path`.
-  static const String _identifier = r'[a-zA-Z]\w*';
-
-  /// The tag for constants, including `bits` and `enum` members.
-  static const Tag _constant = Tag('constant', parent: Tags.specialIdentifier);
+  /// The pattern for a single name, such as `io` or `Path` in `io.Path`.
+  static const String _identifier = SchemaTokens.identifier;
 
   @override
   List<Matcher> get matchers => [
@@ -35,7 +33,7 @@ final class FidlGrammar extends MatcherGrammar {
   /// Keywords, types, and other names, with contextual uses tried first.
   static final Matcher _names = Matcher.options([
     // A library path can contain keywords, such as `service` in `a.service`.
-    Matcher.regex(r'(?<=\.)[a-z]\w*|[a-z]\w*(?=\.)', tag: Tags.identifier),
+    SchemaTokens.qualifiedNamePart,
     // A name after an ordinal is always a field, even if it's also a keyword,
     // such as `strict` in `1: strict bool;`.
     Matcher.regex('(?<=\\b\\d+\\s*:\\s*)$_identifier', tag: Tags.property),
@@ -74,7 +72,7 @@ final class FidlGrammar extends MatcherGrammar {
       r'[a-z]\w*(?=\s+(?!bits\b|enum\b)\w+\s*[;.:<])',
       tag: Tags.property,
     ),
-    _declaration('const', _constant),
+    _declaration('const', SchemaTokens.constant),
     for (final word in const ['protocol', 'service'])
       _declaration(word, Tags.type),
     _modifiers,
@@ -86,15 +84,17 @@ final class FidlGrammar extends MatcherGrammar {
     _layoutKeywords,
     Matcher.keywords(['optional', 'nonzero'], baseTag: Tags.modifierKeyword),
     _builtInTypes,
-    Matcher.regex(r'true\b', tag: Tags.trueLiteral),
-    Matcher.regex(r'false\b', tag: Tags.falseLiteral),
+    SchemaTokens.booleans,
 
     // By convention, constants and `bits` and `enum` members use all caps.
-    Matcher.regex(r'[A-Z][A-Z0-9_]+\b', tag: _constant),
+    Matcher.regex(r'[A-Z][A-Z0-9_]+\b', tag: SchemaTokens.constant),
     // A single capital letter is a member if
     // it starts an assignment, such as `X = 0;`.
     // Otherwise it's more likely a type, such as `T` in `const N T = 1;`.
-    Matcher.regex(r'(?<=^\s*|[{;]\s*)[A-Z](?=\s*=)', tag: _constant),
+    Matcher.regex(
+      r'(?<=^\s*|[{;]\s*)[A-Z](?=\s*=)',
+      tag: SchemaTokens.constant,
+    ),
     Matcher.regex(r'[A-Z]\w*', tag: Tags.type),
     Matcher.regex(_identifier, tag: Tags.identifier),
   ]);
@@ -120,7 +120,7 @@ final class FidlGrammar extends MatcherGrammar {
     ]);
   }
 
-  /// Keywords that modify a protocol, method, event, or layout.
+  /// The keywords that modify a protocol, method, event, or layout.
   static final Matcher _modifiers = Matcher.keywords([
     'ajar',
     'closed',
@@ -130,7 +130,7 @@ final class FidlGrammar extends MatcherGrammar {
     'resource',
   ], baseTag: Tags.modifierKeyword);
 
-  /// Keywords that introduce a layout or the `properties` of a resource.
+  /// The keywords that introduce a layout or the `properties` of a resource.
   static final Matcher _layoutKeywords = Matcher.keywords([
     'bits',
     'enum',
@@ -140,7 +140,7 @@ final class FidlGrammar extends MatcherGrammar {
     'union',
   ], baseTag: Tags.declarationKeyword);
 
-  /// Names of built-in types, including containers and protocol endpoints.
+  /// The names of built-in types, including containers and protocol endpoints.
   static final Matcher _builtInTypes = Matcher.builtInTypes([
     'array',
     'bool',
@@ -172,24 +172,13 @@ final class FidlGrammar extends MatcherGrammar {
   ]);
 
   /// A double-quoted string, including escapes such as `\n` and `\u{1F642}`.
-  static final Matcher _string = Matcher.wrapped(
-    begin: Matcher.verbatim(
-      '"',
-      tag: const Tag('begin', parent: Tags.doubleQuoteString),
+  static final Matcher _string = SchemaTokens.string(
+    '"',
+    Tags.doubleQuoteString,
+    // A backslash that doesn't start a valid escape is ordinary content.
+    escapes: Matcher.regex(
+      r'\\(?:["\\nrt]|u\{[\da-fA-F]{1,6}\})',
+      tag: Tags.stringEscape,
     ),
-    // An unfinished string ends with its line so the next line stays visible.
-    end: Matcher.regex(
-      r'"|$',
-      tag: const Tag('end', parent: Tags.doubleQuoteString),
-    ),
-    content: Matcher.options([
-      Matcher.regex(
-        r'\\(?:["\\nrt]|u\{[\da-fA-F]{1,6}\})',
-        tag: Tags.stringEscape,
-      ),
-      // A backslash that doesn't start a valid escape is ordinary content.
-      Matcher.regex(r'[^"\\]+|\\', tag: Tags.stringContent),
-    ]),
-    tag: Tags.doubleQuoteString,
   );
 }

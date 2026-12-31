@@ -395,8 +395,8 @@ source-code-grammar-asn1-identifier-special-constant
                     source-code-grammar-asn1-literal-string-quoted-double-literal-string-quoted-double-begin
                      ^^^^^^^^^^^^^^^^^^^^^^
                      source-code-grammar-asn1-literal-string-quoted-double-literal-string-unquoted
-  count INTEGER ::= 5 /* still text */
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+count INTEGER ::= 5 /* still text */
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 source-code-grammar-asn1-literal-string-quoted-double-literal-string-unquoted
 END"
 ^^^

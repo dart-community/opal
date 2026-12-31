@@ -4,4 +4,5 @@ start = element log:entry {
   element message { text }
 }
 
+entry = element item
 details = element summary, element note { text }

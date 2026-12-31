@@ -48,7 +48,7 @@ final class AidlGrammar extends MatcherGrammar {
     ]),
   );
 
-  /// The rules that apply both inside and outside of [_parentheses].
+  /// The rules that apply both inside and outside [_parentheses].
   ///
   /// The tokens next to a name are checked before its casing,
   /// since a type can be in all caps and a method can be capitalized.
@@ -65,9 +65,9 @@ final class AidlGrammar extends MatcherGrammar {
     _numbers,
     Matcher.verbatim('.', tag: Tags.accessor),
     Matcher.verbatim(',', tag: Tags.separator),
-    // A `<`, `>`, or `>>` with whitespace around it is an operator,
-    // such as in `SIZE < 8`. Otherwise, it likely encloses type arguments,
-    // such as in `Map<String, List<Track>>`.
+    // A number can't be a type argument, so `FLAGS>>4` is a shift.
+    // Otherwise, use spacing to distinguish operators from type arguments.
+    Matcher.regex(r'(?:>>|[<>])(?=\s*\d)', tag: Tags.operator),
     Matcher.regex(r'(?<=\s)(?:>>|[<>])(?=\s|$)', tag: Tags.operator),
     Matcher.regex(
       r'<<|&&|\|\||[!=<>]=|[=+*/%&|^!~-]',
@@ -77,7 +77,7 @@ final class AidlGrammar extends MatcherGrammar {
 
     // A lowercase part of a qualified name is an ordinary name,
     // even if it's also a keyword, such as `package` in `my.package.Foo`.
-    Matcher.regex(r'[a-z_]\w*(?=\.)|(?<=\.)[a-z_]\w*', tag: Tags.identifier),
+    SchemaTokens.qualifiedNamePart,
     // Without this, `app` in `package app;` would look like a field.
     SchemaTokens.declaration('package', Tags.identifier),
     for (final keyword in const ['interface', 'parcelable', 'union', 'enum'])
@@ -98,11 +98,12 @@ final class AidlGrammar extends MatcherGrammar {
       'ndk_header',
       'rust_type',
     ], baseTag: Tags.modifierKeyword),
-    Matcher.regex(r'true\b', tag: Tags.trueLiteral),
-    Matcher.regex(r'false\b', tag: Tags.falseLiteral),
+    SchemaTokens.booleans,
     // A method can be capitalized like a type, such as `GetVersion()`.
     Matcher.regex('$_identifier(?=\\s*\\()', tag: Tags.function),
     _builtInTypes,
+    // Check for a constant before `>` or `>>` followed by a number.
+    Matcher.regex(r'[A-Z][A-Z0-9_]*(?=>>?\s*\d)', tag: SchemaTokens.constant),
     // A type can be in all caps like a constant,
     // such as `UUID` in `UUID id` or `List<UUID>`.
     Matcher.regex(r'[A-Z]\w*(?=\s+\w|[.\[>])', tag: Tags.type),

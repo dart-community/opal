@@ -19,7 +19,7 @@ source-code-flatbuffers-keyword-declaration-namespace
                 ^
                 source-code-flatbuffers-punctuation
 
-enum State:byte { Open, Closed
+enum State:byte { Open, Closed (deprecated,
 ^^^^
 source-code-flatbuffers-keyword-declaration-enum
     ^
@@ -44,6 +44,14 @@ source-code-flatbuffers-keyword-declaration-enum
                        source-code-flatbuffers-whitespace
                         ^^^^^^
                         source-code-flatbuffers-identifier-special-constant
+                              ^
+                              source-code-flatbuffers-whitespace
+                               ^
+                               source-code-flatbuffers-punctuation
+                                ^^^^^^^^^^
+                                source-code-flatbuffers-metadata-annotation
+                                          ^
+                                          source-code-flatbuffers-punctuation-separator
 table Draft {
 ^^^^^
 source-code-flatbuffers-keyword-declaration-table

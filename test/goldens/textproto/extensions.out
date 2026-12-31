@@ -72,6 +72,35 @@ source-text-data-textproto-punctuation
                             source-text-data-textproto-whitespace
                              ^
                              source-text-data-textproto-punctuation
+trace { [
+^^^^^
+source-text-data-textproto-identifier-property
+     ^
+     source-text-data-textproto-whitespace
+      ^
+      source-text-data-textproto-punctuation
+       ^
+       source-text-data-textproto-whitespace
+        ^
+        source-text-data-textproto-punctuation
+  types-v2/jobs.Trace
+^^
+source-text-data-textproto-whitespace
+  ^^^^^^^^^^^^^^^^^^^
+  source-text-data-textproto-identifier-type
+] {} }
+^
+source-text-data-textproto-punctuation
+ ^
+ source-text-data-textproto-whitespace
+  ^
+  source-text-data-textproto-punctuation
+   ^
+   source-text-data-textproto-punctuation
+    ^
+    source-text-data-textproto-whitespace
+     ^
+     source-text-data-textproto-punctuation
 payload {
 ^^^^^^^
 source-text-data-textproto-identifier-property

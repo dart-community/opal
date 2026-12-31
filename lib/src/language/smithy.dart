@@ -21,7 +21,7 @@ final class SmithyGrammar extends MatcherGrammar {
   /// The keywords that declare a shape, such as `structure` and `string`.
   ///
   /// Besides matching declarations,
-  /// [_string] uses these to recover from an unfinished text block.
+  /// these help [_string] recover from an unfinished text block.
   static const List<String> _shapes = [
     'blob',
     'boolean',
@@ -103,8 +103,7 @@ final class SmithyGrammar extends MatcherGrammar {
     Matcher.keywords(['use', 'apply'], baseTag: Tags.declarationKeyword),
     Matcher.keywords(['for', 'with'], baseTag: Tags.modifierKeyword),
     for (final shape in _shapes) SchemaTokens.declaration(shape, Tags.type),
-    Matcher.regex(r'true\b', tag: Tags.trueLiteral),
-    Matcher.regex(r'false\b', tag: Tags.falseLiteral),
+    SchemaTokens.booleans,
     Matcher.regex(r'null\b', tag: Tags.nullLiteral),
     // A name in all caps is a constant, such as an enum member,
     // unless it's directly after `:` or `[`, as in `id: SKU` or `ids: [SKU]`.
@@ -116,7 +115,7 @@ final class SmithyGrammar extends MatcherGrammar {
     Matcher.regex(_identifier, tag: Tags.identifier),
   ]);
 
-  /// A name that its position identifies as a type,
+  /// A name whose position identifies it as a type,
   /// such as `City` in `example#City` or `Region` in `{Region: City}`.
   ///
   /// The names in [_builtInTypes] keep their more specific tag.
@@ -166,7 +165,7 @@ final class SmithyGrammar extends MatcherGrammar {
 
   /// A text block or single-line string.
   ///
-  /// Both forms pass [escape] and [hex] to [_string].
+  /// The [escape] and [hex] options work the same as in [_string].
   static Matcher _quoted({Matcher? escape, bool hex = false}) =>
       Matcher.options([
         // Try `"""` first so it isn't matched as an empty string.

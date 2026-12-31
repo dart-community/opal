@@ -182,14 +182,14 @@ source-code-grammar-cddl-identifier-function
                source-code-grammar-cddl-whitespace
                 ^
                 source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
-  stamp = date "T" hour ; Always in UTC.
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stamp = date "T" hour ; Always in UTC.
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
-  date  = 4DIGIT 2DIGIT 2DIGIT
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+date  = 4DIGIT 2DIGIT 2DIGIT
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
-  hour  = 2DIGIT
-^^^^^^^^^^^^^^^^
+hour  = 2DIGIT
+^^^^^^^^^^^^^^
 source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
 ' .det core-grammar
 ^
@@ -202,7 +202,7 @@ source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-sing
       source-code-grammar-cddl-whitespace
        ^^^^^^^^^^^^
        source-code-grammar-cddl-identifier-variable
-core-grammar = 'DIGIT = %x30-39'
+core-grammar = 'DIGIT = %x30-39
 ^^^^^^^^^^^^
 source-code-grammar-cddl-identifier-function
             ^
@@ -215,8 +215,11 @@ source-code-grammar-cddl-identifier-function
                source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-begin
                 ^^^^^^^^^^^^^^^
                 source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
-                               ^
-                               source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-end
+BIT = "0" / "1"'
+^^^^^^^^^^^^^^^
+source-code-grammar-cddl-literal-string-quoted-single-literal-string-unquoted
+               ^
+               source-code-grammar-cddl-literal-string-quoted-single-literal-string-quoted-single-end
 
 marker = h'
 ^^^^^^

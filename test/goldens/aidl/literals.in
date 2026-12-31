@@ -4,7 +4,7 @@ parcelable EncoderSettings {
     const int CHANNELS = 2;
     const int SAMPLE_RATE = 48_000;
     const int FORMAT = (SAMPLE_RATE << 8) | (CHANNELS & CHANNEL_MASK);
-    const int FORMAT_RATE = FORMAT >> 8;
+    const int FORMAT_RATE = FORMAT>>8;
     const long TIMEOUT_NS = 5_000_000L;
     const @utf8InCpp String HEADER = "name\t\"level\"\n";
 

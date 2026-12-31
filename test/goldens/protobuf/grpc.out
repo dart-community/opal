@@ -143,6 +143,27 @@ source-code-protobuf-whitespace
                    source-code-protobuf-whitespace
                     ^
                     source-code-protobuf-literal-number-integer
+      strategy: BACKOFF jitter: true
+^^^^^^
+source-code-protobuf-whitespace
+      ^^^^^^^^
+      source-code-protobuf-identifier-property
+              ^
+              source-code-protobuf-punctuation-separator
+               ^
+               source-code-protobuf-whitespace
+                ^^^^^^^
+                source-code-protobuf-identifier-special-constant
+                       ^
+                       source-code-protobuf-whitespace
+                        ^^^^^^
+                        source-code-protobuf-identifier-property
+                              ^
+                              source-code-protobuf-punctuation-separator
+                               ^
+                               source-code-protobuf-whitespace
+                                ^^^^
+                                source-code-protobuf-literal-boolean-true
       codes: [UNAVAILABLE, ABORTED]
 ^^^^^^
 source-code-protobuf-whitespace
@@ -343,15 +364,15 @@ source-code-protobuf-keyword-declaration-message
                   source-code-protobuf-whitespace
                    ^
                    source-code-protobuf-punctuation
-  string id = 1;
+  UUID uuid = 1;
 ^^
 source-code-protobuf-whitespace
-  ^^^^^^
-  source-code-protobuf-identifier-type-built-in
-        ^
-        source-code-protobuf-whitespace
-         ^^
-         source-code-protobuf-identifier-property
+  ^^^^
+  source-code-protobuf-identifier-type
+      ^
+      source-code-protobuf-whitespace
+       ^^^^
+       source-code-protobuf-identifier-property
            ^
            source-code-protobuf-whitespace
             ^

@@ -461,3 +461,32 @@ source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
   source-code-typespec-literal-string-quoted-triple-literal-string-quoted-triple-end
      ^
      source-code-typespec-punctuation
+const example = """
+^^^^^
+source-code-typespec-keyword-declaration-const
+     ^
+     source-code-typespec-whitespace
+      ^^^^^^^
+      source-code-typespec-identifier-special-constant
+             ^
+             source-code-typespec-whitespace
+              ^
+              source-code-typespec-keyword-operator
+               ^
+               source-code-typespec-whitespace
+                ^^^
+                source-code-typespec-literal-string-quoted-triple-literal-string-quoted-triple-begin
+model Pet {
+^^^^^^^^^^^
+source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+  name: string;
+^^^^^^^^^^^^^^^
+source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+}
+^
+source-code-typespec-literal-string-quoted-triple-literal-string-unquoted
+""";
+^^^
+source-code-typespec-literal-string-quoted-triple-literal-string-quoted-triple-end
+   ^
+   source-code-typespec-punctuation

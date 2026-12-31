@@ -191,15 +191,19 @@ source-code-typespec-keyword-declaration-op
                          ^
                          source-code-typespec-punctuation
 
-@doc("Still drafting this.
+@doc("""Still drafting this.
 ^^^^
 source-code-typespec-metadata-annotation
     ^
     source-code-typespec-punctuation
      ^
      source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
-      ^^^^^^^^^^^^^^^^^^^^
-      source-code-typespec-literal-string-quoted-double-literal-string-unquoted
+      ^
+      source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-end
+       ^
+       source-code-typespec-literal-string-quoted-double-literal-string-quoted-double-begin
+        ^^^^^^^^^^^^^^^^^^^^
+        source-code-typespec-literal-string-quoted-double-literal-string-unquoted
 op publish(draft: Draft): void;
 ^^
 source-code-typespec-keyword-declaration-op

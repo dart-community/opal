@@ -186,7 +186,7 @@ source-code-thrift-whitespace
    ^
    source-code-thrift-punctuation-separator
 
-  list<catalog.Book> search(
+  list<catalog.Book> search( // Search by title or author.
 ^^
 source-code-thrift-whitespace
   ^^^^
@@ -207,6 +207,10 @@ source-code-thrift-whitespace
                      source-code-thrift-identifier-function
                            ^
                            source-code-thrift-punctuation
+                            ^
+                            source-code-thrift-whitespace
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             source-code-thrift-comment-line
     1: string query,
 ^^^^
 source-code-thrift-whitespace

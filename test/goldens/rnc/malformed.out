@@ -82,6 +82,21 @@ source-code-grammar-rnc-whitespace
 ^
 source-code-grammar-rnc-punctuation
 
+entry = element item
+^^^^^
+source-code-grammar-rnc-identifier-function
+     ^
+     source-code-grammar-rnc-whitespace
+      ^
+      source-code-grammar-rnc-keyword-operator
+       ^
+       source-code-grammar-rnc-whitespace
+        ^^^^^^^
+        source-code-grammar-rnc-keyword-element
+               ^
+               source-code-grammar-rnc-whitespace
+                ^^^^
+                source-code-grammar-rnc-tag-name
 details = element summary, element note { text }
 ^^^^^^^
 source-code-grammar-rnc-identifier-function

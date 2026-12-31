@@ -36,10 +36,16 @@ final class CapnProtoGrammar extends MatcherGrammar {
     Matcher.regex(r'->|[=*!+@$-]', tag: Tags.operator),
   ];
 
-  /// Keywords, types, and other names, with contextual uses tried first.
+  /// Types, keywords, and other names.
   ///
-  /// No word is reserved, so even `struct` can name a field.
+  /// Rules that check a name's neighbors come before the keywords,
+  /// since no word is reserved and even `struct` can name a field.
   static final Matcher _names = Matcher.options([
+    // Types must be capitalized, including aliases and type parameters.
+    // Any other name starts with a lowercase letter.
+    _builtInTypes,
+    Matcher.regex(r'[A-Z]\w*', tag: Tags.type),
+
     // Only a method has parameters or a type directly after its ordinal.
     Matcher.regex(
       r'[a-z]\w*(?=\s*@\d+\b\s*[(\[.a-zA-Z])',
@@ -64,6 +70,14 @@ final class CapnProtoGrammar extends MatcherGrammar {
     // References to constants are always qualified, such as `Probe.limit`,
     // or `.limit` for a constant at the top level of the file.
     Matcher.regex(r'(?<=\.)[a-z]\w*', tag: SchemaTokens.constant),
+
+    SchemaTokens.booleans,
+    Matcher.regex(r'null\b', tag: Tags.nullLiteral),
+    Matcher.keywords(['void'], baseTag: Tags.literal),
+    Matcher.regex(r'(?:-?inf|nan)\b', tag: Tags.floatLiteral),
+    // An enum default can share a name with a keyword, such as `struct`.
+    // Require a delimiter since an import path can be on the next line.
+    Matcher.regex(r'(?<==\s*)[a-z]\w*(?=\s*[,;)])', tag: SchemaTokens.constant),
 
     for (final keyword in const ['struct', 'enum', 'interface'])
       SchemaTokens.declaration(keyword, Tags.type),
@@ -90,14 +104,6 @@ final class CapnProtoGrammar extends MatcherGrammar {
         '(?<=[(,]\\s*)$word(?=\\s*[,)])',
         tag: Tag(word, parent: Tags.keyword),
       ),
-    _builtInTypes,
-    // Types must be capitalized, including aliases and type parameters.
-    Matcher.regex(r'[A-Z]\w*', tag: Tags.type),
-    Matcher.regex(r'true\b', tag: Tags.trueLiteral),
-    Matcher.regex(r'false\b', tag: Tags.falseLiteral),
-    Matcher.regex(r'null\b', tag: Tags.nullLiteral),
-    Matcher.regex(r'void\b', tag: const Tag('void', parent: Tags.literal)),
-    Matcher.regex(r'(?:-?inf|nan)\b', tag: Tags.floatLiteral),
     // An unqualified name in a default or list is an enum value,
     // such as `queued` in `= queued`.
     Matcher.regex(r'(?<=[=,\[]\s*)[a-z]\w*', tag: SchemaTokens.constant),

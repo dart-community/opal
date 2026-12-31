@@ -45,6 +45,9 @@ final class Asn1Grammar extends MatcherGrammar {
     nestable: true,
     literal: false,
     content: Matcher.options([
+      // An unindented assignment likely follows a missing `}`,
+      // so the name that starts it is a constant instead of a field.
+      Matcher.regex('^$_value(?=[\\w. \\t-]*::=)', tag: SchemaTokens.constant),
       // The first name in an object identifier isn't a field,
       // such as in `{ id-shows 14 }` or `{ iso member-body(2) }`.
       // Recognize the identifier by its contents,
@@ -65,7 +68,7 @@ final class Asn1Grammar extends MatcherGrammar {
     ]),
   );
 
-  /// The rules that apply both at the top level and inside of [_braces].
+  /// The rules that apply both at the top level and inside [_braces].
   ///
   /// Names come before symbols because they're the most common tokens.
   static final Matcher _common = Matcher.options([
@@ -288,8 +291,8 @@ final class Asn1Grammar extends MatcherGrammar {
 
   /// A string that starts with [quote] and can span multiple lines.
   ///
-  /// The [end] pattern matches the closing delimiter,
-  /// or the start of a line to recover from an unfinished string.
+  /// The [end] pattern matches the closing delimiter.
+  /// It can also match the start of a line to recover from a missing one.
   /// The whole string is tagged with [tag], including any [escape] sequences.
   static Matcher _string(
     String quote,

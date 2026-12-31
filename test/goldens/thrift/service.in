@@ -16,7 +16,7 @@ service Library extends shared.Health {
     1: NotFound error
   ),
 
-  list<catalog.Book> search(
+  list<catalog.Book> search( // Search by title or author.
     1: string query,
     2: i32 limit = 10
   ) (cache.ttl = "60", audited),

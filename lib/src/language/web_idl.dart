@@ -4,8 +4,8 @@ import '../matcher.dart';
 import '../tag.dart';
 import 'schema_shared.dart';
 
-/// A grammar for highlighting Web IDL, the language that
-/// web standards use to define their APIs.
+/// A grammar for highlighting Web IDL,
+/// the language that web standards use to define their APIs.
 ///
 /// The syntax follows the [Web IDL Standard](https://webidl.spec.whatwg.org/).
 @internal
@@ -17,22 +17,30 @@ final class WebIdlGrammar extends MatcherGrammar {
   /// A leading underscore lets a name reuse a keyword, such as `_interface`.
   static const String _identifier = r'[_-]?[a-zA-Z][\w-]*';
 
+  /// The pattern for the start of a hyphenated name,
+  /// such as `long-` in `long-poll`.
+  ///
+  /// The rules for keywords and built-in types end a word at a hyphen,
+  /// so names that start like this are matched first.
+  static const String _hyphenated = r'[a-zA-Z]\w*-';
+
   @override
   List<Matcher> get matchers => [
     _parentheses,
+    // An attribute name can look like a keyword or a type.
+    // Require a semicolon so `long` in `attribute unsigned long id;`
+    // keeps its type tag.
+    Matcher.regex(
+      '(?<=\\battribute\\s+[\\w-]+\\??\\s+)$_identifier(?=\\s*;)',
+      tag: Tags.property,
+    ),
+    Matcher.select(_hyphenated, (_) => _name),
     _common,
     // A `)` or `]` can be left over if its list was ended early.
     Matcher.regex(r'[;)\]]', tag: Tags.punctuation),
     // An operation can also be named `includes`,
     // so check for its arguments before matching the keyword.
     Matcher.regex(r'includes(?=\s*\()', tag: Tags.function),
-    // An attribute's name can look like a keyword or a type,
-    // such as `required` or `URL`, so look for `attribute` and
-    // a single-word type before it.
-    Matcher.regex(
-      '(?<=\\battribute\\s+\\w+\\??\\s+)$_identifier',
-      tag: Tags.property,
-    ),
     Matcher.regex(r'constructor\b', tag: Tags.constructor),
     Matcher.keywords([
       'interface',
@@ -61,6 +69,11 @@ final class WebIdlGrammar extends MatcherGrammar {
       'deleter',
       'stringifier',
     ], baseTag: Tags.modifierKeyword),
+    _name,
+  ];
+
+  /// A name outside [_parentheses].
+  static final Matcher _name = Matcher.options([
     // Match the name and return type of a callback, such as `A = B (`,
     // and the type of an unnamed getter, such as `getter A (`,
     // before the next rules take them as constants or operations.
@@ -75,7 +88,7 @@ final class WebIdlGrammar extends MatcherGrammar {
     _namedType,
     Matcher.regex('$_identifier(?=\\s*[;=])', tag: Tags.property),
     Matcher.regex(_identifier, tag: Tags.identifier),
-  ];
+  ]);
 
   /// An argument list or a union type, such as `(Node or DOMString)`.
   ///
@@ -88,13 +101,21 @@ final class WebIdlGrammar extends MatcherGrammar {
     nestable: true,
     literal: false,
     content: Matcher.options([
+      Matcher.select(_hyphenated, (_) => _typeOrParameter),
       _common,
       Matcher.keywords(['optional'], baseTag: Tags.modifierKeyword),
       Matcher.regex(r'or\b', tag: Tags.operator),
-      _namedType,
-      Matcher.regex(_identifier, tag: Tags.parameter),
+      _typeOrParameter,
     ]),
   );
+
+  /// A name inside [_parentheses].
+  ///
+  /// If it's capitalized, it's likely a type. Otherwise, it's a parameter.
+  static final Matcher _typeOrParameter = Matcher.options([
+    _namedType,
+    Matcher.regex(_identifier, tag: Tags.parameter),
+  ]);
 
   /// A capitalized name, which is a type by convention, such as `EventTarget`.
   static final Matcher _namedType = Matcher.regex(
@@ -102,7 +123,7 @@ final class WebIdlGrammar extends MatcherGrammar {
     tag: Tags.type,
   );
 
-  /// The tokens that can appear both inside and outside of [_parentheses].
+  /// The tokens that can appear both inside and outside [_parentheses].
   static final Matcher _common = Matcher.options([
     _extendedAttributes,
     Matcher.regex(r'[{}<>]', tag: Tags.punctuation),
@@ -117,8 +138,8 @@ final class WebIdlGrammar extends MatcherGrammar {
     _builtInTypes,
   ]);
 
-  /// The pattern for where
-  /// unclosed [_extendedAttributes] or [_attributeValues] end.
+  /// The pattern for where a list of
+  /// [_extendedAttributes] or [_attributeValues] ends if it's unclosed.
   ///
   /// Besides certain punctuation,
   /// this matches before a line that starts like a member,
@@ -163,8 +184,7 @@ final class WebIdlGrammar extends MatcherGrammar {
     SchemaTokens.blockComment,
     SchemaTokens.numbers,
     Matcher.regex(r'(?:-?Infinity|NaN)\b', tag: Tags.floatLiteral),
-    Matcher.regex(r'true\b', tag: Tags.trueLiteral),
-    Matcher.regex(r'false\b', tag: Tags.falseLiteral),
+    SchemaTokens.booleans,
     Matcher.regex(r'null\b', tag: Tags.nullLiteral),
     _string,
   ]);

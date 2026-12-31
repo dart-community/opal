@@ -10,11 +10,12 @@ second line'
 
 stamp = text .abnf ("stamp" .det stamp-grammar)
 stamp-grammar = '
-  stamp = date "T" hour ; Always in UTC.
-  date  = 4DIGIT 2DIGIT 2DIGIT
-  hour  = 2DIGIT
+stamp = date "T" hour ; Always in UTC.
+date  = 4DIGIT 2DIGIT 2DIGIT
+hour  = 2DIGIT
 ' .det core-grammar
-core-grammar = 'DIGIT = %x30-39'
+core-grammar = 'DIGIT = %x30-39
+BIT = "0" / "1"'
 
 marker = h'
   89 50 4e 47

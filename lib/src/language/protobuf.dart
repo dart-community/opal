@@ -4,8 +4,9 @@ import '../matcher.dart';
 import '../tag.dart';
 import 'schema_shared.dart';
 
-/// Lexical highlighting for Protocol Buffers schemas.
-/// The same rules apply to a whole file and a snippet without a header.
+/// A grammar for highlighting Protocol Buffers schemas.
+///
+/// The same rules apply to a whole file and to a snippet without a header.
 @internal
 final class ProtobufGrammar extends MatcherGrammar {
   const ProtobufGrammar();
@@ -21,10 +22,11 @@ final class ProtobufGrammar extends MatcherGrammar {
     SchemaTokens.numbers,
     Matcher.regex(r'[=+-]', tag: Tags.operator),
     Matcher.verbatim('.', tag: Tags.accessor),
-    _names,
     Matcher.regex(r'//.*', tag: Tags.lineComment),
     SchemaTokens.blockComment,
     SchemaTokens.strings,
+    // Names have the most rules, so try them after the other tokens.
+    _names,
   ];
 
   /// Keywords, types, and other names, with contextual uses tried first.
@@ -45,15 +47,27 @@ final class ProtobufGrammar extends MatcherGrammar {
     ),
     // Part of a dotted name can also be a keyword or a built-in type,
     // such as `service` in `envoy.service.auth`.
-    Matcher.select(
-      '(?<!\\.)${SchemaTokens.identifier}\\b(?!\\.)',
-      (match) => _knownNames[match[0]] ?? _ordinaryName,
-    ),
-    _ordinaryName,
+    SchemaTokens.qualifiedNamePart,
+    _builtInTypes,
+    _keywords,
+    Matcher.regex(r'(?:inf|nan)\b', tag: Tags.floatLiteral),
+    SchemaTokens.booleans,
+
+    // A nested option can omit its colon, such as `additional_bindings {`.
+    // Unlike other properties, it's tried after the keywords so that
+    // an unfinished `message {` keeps its tag.
+    Matcher.regex(r'[a-z_]\w*(?=\s*\{)', tag: Tags.property),
+    // The `=` distinguishes a type in `UUID id = 1` from an enum value
+    // followed by another option, such as `state: READY retry: true`.
+    Matcher.regex(r'[A-Z]\w*(?=\s+\w+\s*=)', tag: Tags.type),
+    Matcher.regex(r'[A-Z](?=\s*=)', tag: SchemaTokens.constant),
+    Matcher.regex(r'[A-Z][A-Z0-9_]+\b', tag: SchemaTokens.constant),
+    Matcher.regex(r'[A-Z]\w*', tag: Tags.type),
+    Matcher.regex(SchemaTokens.identifier, tag: Tags.identifier),
   ]);
 
-  /// The names of the scalar types, such as `int32`, and of `map`.
-  static final List<String> _builtInTypes = [
+  /// The names of built-in types: the scalar types, such as `int32`, and `map`.
+  static final Matcher _builtInTypes = Matcher.builtInTypes([
     'bool',
     'bytes',
     'double',
@@ -62,29 +76,31 @@ final class ProtobufGrammar extends MatcherGrammar {
     'string',
     for (final family in const ['int', 'uint', 'sint', 'fixed', 'sfixed'])
       for (final width in const [32, 64]) '$family$width',
-  ];
+  ]);
 
-  /// The matchers for keywords, built-in types, and named literals,
-  /// keyed by the name they match.
-  static final Map<String, Matcher> _knownNames = {
+  /// The keywords, such as `repeated`, `returns`, and `message`.
+  ///
+  /// Those that declare something, such as `message`,
+  /// also match the name that follows them.
+  static final Matcher _keywords = Matcher.options([
     for (final (keyword, nameTag) in const [
       ('enum', Tags.type),
       ('group', Tags.type),
       ('message', Tags.type),
       ('oneof', Tags.property),
+      ('package', Tags.identifier),
       ('rpc', Tags.function),
       ('service', Tags.type),
     ])
-      keyword: SchemaTokens.declaration(keyword, nameTag),
-    ..._keywords([
+      SchemaTokens.declaration(keyword, nameTag),
+    Matcher.keywords([
       'extend',
       'extensions',
       'import',
       'option',
-      'package',
       'reserved',
-    ], Tags.declarationKeyword),
-    ..._keywords([
+    ], baseTag: Tags.declarationKeyword),
+    Matcher.keywords([
       'export',
       'local',
       'optional',
@@ -93,31 +109,7 @@ final class ProtobufGrammar extends MatcherGrammar {
       'required',
       'stream',
       'weak',
-    ], Tags.modifierKeyword),
-    ..._keywords(['max', 'returns', 'to'], Tags.keyword),
-    for (final type in _builtInTypes)
-      type: Matcher.verbatim(type, tag: Tags.builtInType),
-    for (final literal in const ['inf', 'nan'])
-      literal: Matcher.verbatim(literal, tag: Tags.floatLiteral),
-    'true': Matcher.verbatim('true', tag: Tags.trueLiteral),
-    'false': Matcher.verbatim('false', tag: Tags.falseLiteral),
-  };
-
-  /// Matchers for [words], each tagged with its own name under [parent].
-  static Map<String, Matcher> _keywords(List<String> words, Tag parent) => {
-    for (final word in words)
-      word: Matcher.verbatim(word, tag: Tag(word, parent: parent)),
-  };
-
-  /// A name with no special meaning, tagged by its casing or a following `{`.
-  static final Matcher _ordinaryName = Matcher.options([
-    // A nested option can omit its colon, such as `additional_bindings {`.
-    // Unlike other properties, it's tried after the keywords so that
-    // an unfinished `message {` keeps its tag.
-    Matcher.regex(r'[a-z_]\w*(?=\s*\{)', tag: Tags.property),
-    // Enum values and feature settings conventionally use all caps.
-    Matcher.regex(r'[A-Z][A-Z0-9_]+\b', tag: SchemaTokens.constant),
-    Matcher.regex(r'[A-Z]\w*', tag: Tags.type),
-    Matcher.regex(SchemaTokens.identifier, tag: Tags.identifier),
+    ], baseTag: Tags.modifierKeyword),
+    Matcher.keywords(['max', 'returns', 'to']),
   ]);
 }

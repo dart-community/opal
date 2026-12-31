@@ -6,18 +6,32 @@ import '../tag.dart';
 /// Lexical rules shared by grammars for schema languages, such as Thrift.
 @internal
 abstract final class SchemaTokens {
-  /// Tag for constants and enum values, such as `UNAVAILABLE`.
+  /// The tag for constants and enum values, such as `UNAVAILABLE`.
   static const Tag constant = Tag('constant', parent: Tags.specialIdentifier);
 
-  /// A single name, such as `user_id` or `SearchRequest`.
+  /// The pattern for a single name, such as `user_id` or `SearchRequest`.
   ///
   /// A dotted name, such as `jobs.v1.Job`, is made up of several of these.
   static const String identifier = r'[a-zA-Z_]\w*';
 
+  /// A lowercase part of a qualified name, such as `service` in `app.service`.
+  ///
+  /// It's an ordinary name, even if it's also a keyword or built-in type.
+  static final Matcher qualifiedNamePart = Matcher.regex(
+    r'[a-z_]\w*(?=\.)|(?<=\.)[a-z_]\w*',
+    tag: Tags.identifier,
+  );
+
+  /// The boolean literals `true` and `false`.
+  static final Matcher booleans = Matcher.options([
+    Matcher.regex(r'true\b', tag: Tags.trueLiteral),
+    Matcher.regex(r'false\b', tag: Tags.falseLiteral),
+  ]);
+
   /// The declaration [keyword] and the name it declares, such as `enum Color`.
   ///
   /// The name is tagged with [nameTag] regardless of its casing.
-  /// If it doesn't match the pattern [name] or is on the next line,
+  /// If the name doesn't match the pattern [name] or is on the next line,
   /// the keyword matches alone.
   static Matcher declaration(
     String keyword,
@@ -53,13 +67,13 @@ abstract final class SchemaTokens {
     literal: false,
   );
 
-  /// A single hexadecimal digit of either case.
+  /// The pattern for a hexadecimal digit of either case.
   static const String _hexDigit = r'[\da-fA-F]';
 
-  /// Digits with a decimal point, such as `1.5`, `1.`, or `.5`.
+  /// The pattern for digits with a decimal point, such as `1.5`, `1.`, or `.5`.
   static const String _fraction = r'(?:\d+\.\d*|\.\d+)';
 
-  /// A decimal exponent, such as `e10` or `E-5`.
+  /// The pattern for a decimal exponent, such as `e10` or `E-5`.
   static const String _exponent = r'[eE][+-]?\d+';
 
   /// Optionally signed numbers, such as `42`, `0xFF`, or `-1.5e3`.
@@ -99,24 +113,29 @@ abstract final class SchemaTokens {
   /// A string delimited by [quote], such as `"` or `'`.
   ///
   /// The whole string is tagged with [tag], including its quotes and escapes.
-  static Matcher string(String quote, Tag tag) => Matcher.wrapped(
+  /// Pass [escapes] for languages with stricter rules than [escape].
+  static Matcher string(
+    String quote,
+    Tag tag, {
+    Matcher? escapes,
+  }) => Matcher.wrapped(
     begin: Matcher.verbatim(quote, tag: Tag('begin', parent: tag)),
     // An unfinished string ends with its line so the next field stays visible.
     end: Matcher.regex('$quote|\$', tag: Tag('end', parent: tag)),
     content: Matcher.options([
-      escape,
+      escapes ?? escape,
       // A trailing backslash has nothing to escape.
       Matcher.regex('[^$quote\\\\]+|\\\\', tag: Tags.stringContent),
     ]),
     tag: tag,
   );
 
-  /// A `/* ... */` comment ends at the first `*/` without nesting.
+  /// A `/* ... */` comment, which can't contain other block comments.
   static final Matcher blockComment = _blockComment(r'/\*', Tags.blockComment);
 
   /// A `/** ... */` comment that documents the declaration after it.
   ///
-  /// Leave `/**/` to [blockComment] so its closing `*/` stays intact.
+  /// This doesn't match `/**/`, which is an empty [blockComment].
   static final Matcher docComment = _blockComment(
     r'/\*\*(?!/)',
     Tags.docComment,

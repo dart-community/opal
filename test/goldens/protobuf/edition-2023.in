@@ -3,6 +3,8 @@ package sensors.v1;
 
 option features.repeated_field_encoding = EXPANDED;
 
+enum Axis { X = 0; Y = 1; }
+
 /* Calibration values use degrees Celsius.
    A missing reading has no numeric value. */
 message Readings {

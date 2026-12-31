@@ -142,7 +142,7 @@ source-code-aidl-whitespace
                                                                     source-code-aidl-punctuation
                                                                      ^
                                                                      source-code-aidl-punctuation
-    const int FORMAT_RATE = FORMAT >> 8;
+    const int FORMAT_RATE = FORMAT>>8;
 ^^^^
 source-code-aidl-whitespace
     ^^^^^
@@ -163,16 +163,12 @@ source-code-aidl-whitespace
                            source-code-aidl-whitespace
                             ^^^^^^
                             source-code-aidl-identifier-special-constant
-                                  ^
-                                  source-code-aidl-whitespace
-                                   ^^
-                                   source-code-aidl-keyword-operator
+                                  ^^
+                                  source-code-aidl-keyword-operator
+                                    ^
+                                    source-code-aidl-literal-number-integer
                                      ^
-                                     source-code-aidl-whitespace
-                                      ^
-                                      source-code-aidl-literal-number-integer
-                                       ^
-                                       source-code-aidl-punctuation
+                                     source-code-aidl-punctuation
     const long TIMEOUT_NS = 5_000_000L;
 ^^^^
 source-code-aidl-whitespace

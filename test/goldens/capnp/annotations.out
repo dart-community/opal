@@ -1,4 +1,4 @@
-using Cxx = import "/capnp/c++.capnp";
+using Cxx = import
 ^^^^^
 source-code-capnp-keyword-declaration-using
      ^
@@ -13,16 +13,17 @@ source-code-capnp-keyword-declaration-using
            source-code-capnp-whitespace
             ^^^^^^
             source-code-capnp-keyword-declaration-import
-                  ^
-                  source-code-capnp-whitespace
-                   ^
-                   source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
-                    ^^^^^^^^^^^^^^^^
-                    source-code-capnp-literal-string-quoted-double-literal-string-unquoted
-                                    ^
-                                    source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
-                                     ^
-                                     source-code-capnp-punctuation
+    "/capnp/c++.capnp";
+^^^^
+source-code-capnp-whitespace
+    ^
+    source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-begin
+     ^^^^^^^^^^^^^^^^
+     source-code-capnp-literal-string-quoted-double-literal-string-unquoted
+                     ^
+                     source-code-capnp-literal-string-quoted-double-literal-string-quoted-double-end
+                      ^
+                      source-code-capnp-punctuation
 $Cxx.namespace("events::wire");
 ^^^^^^^^^^^^^^
 source-code-capnp-metadata-annotation
@@ -150,6 +151,17 @@ source-code-capnp-whitespace
                       ^
                       source-code-capnp-punctuation
   stream @2;
+^^
+source-code-capnp-whitespace
+  ^^^^^^
+  source-code-capnp-identifier-special-constant
+        ^
+        source-code-capnp-whitespace
+         ^^
+         source-code-capnp-literal-number-integer-ordinal
+           ^
+           source-code-capnp-punctuation
+  import @3;
 ^^
 source-code-capnp-whitespace
   ^^^^^^
@@ -309,7 +321,7 @@ source-code-capnp-whitespace
 source-code-capnp-whitespace
   ^
   source-code-capnp-punctuation
-  source @4 :Source = file;
+  source @4 :Source = import;
 ^^
 source-code-capnp-whitespace
   ^^^^^^
@@ -330,10 +342,10 @@ source-code-capnp-whitespace
                     source-code-capnp-keyword-operator
                      ^
                      source-code-capnp-whitespace
-                      ^^^^
+                      ^^^^^^
                       source-code-capnp-identifier-special-constant
-                          ^
-                          source-code-capnp-punctuation
+                            ^
+                            source-code-capnp-punctuation
   fallbacks @5 :List(Source) = [stream, network, stream];
 ^^
 source-code-capnp-whitespace

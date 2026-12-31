@@ -2,6 +2,9 @@ state: READY [jobs.retry_count]: 2
 notify_on: [FAILED]
 [priority]: HIGH
 [jobs.audit] { enabled: true }
+trace { [
+  types-v2/jobs.Trace
+] {} }
 payload {
   [type.googleapis.com/jobs.v1.ResizeImage] {
     width: 640

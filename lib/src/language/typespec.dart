@@ -15,11 +15,11 @@ import 'schema_shared.dart';
 final class TypeSpecGrammar extends MatcherGrammar {
   const TypeSpecGrammar();
 
-  /// A character that can start an unquoted name,
+  /// The pattern for a character that can start an unquoted name,
   /// such as a letter, `_`, `$`, or an emoji.
   static const String _identifierStart = r'[_$\p{ID_Start}\p{So}]';
 
-  /// A character that can come after [_identifierStart] in a name.
+  /// The pattern for a character that can follow [_identifierStart] in a name.
   static const String _identifierPart = r'[$\p{ID_Continue}\p{So}]';
 
   /// The pattern for a single name, such as `Pet` or `` `last visit` ``.
@@ -35,7 +35,7 @@ final class TypeSpecGrammar extends MatcherGrammar {
   /// refers to an existing member instead, so it doesn't match.
   static const String _member = '$_identifier(?=\\s*(?:\\?\\s*)?:(?!:))';
 
-  /// The keywords that declare a name, each with the tag for that name.
+  /// The keywords that declare a name, mapped to the tag for that name.
   ///
   /// The `enum` and `namespace` keywords aren't included,
   /// since [_enum] and [_namespace] also match what follows the name.
@@ -93,7 +93,7 @@ final class TypeSpecGrammar extends MatcherGrammar {
   /// A parenthesized list, such as parameters or decorator arguments.
   ///
   /// Names before a colon are parameters here instead of properties.
-  /// Try this before [_common], which matches `(` as plain punctuation.
+  /// This must come before [_common], which matches `(` as plain punctuation.
   static final Matcher _parentheses = Matcher.wrapped(
     begin: Matcher.verbatim('(', tag: Tags.punctuation),
     // Stop at a `;` or `}` to recover from a missing `)`.
@@ -168,8 +168,10 @@ final class TypeSpecGrammar extends MatcherGrammar {
     ),
     Matcher.regex(r'::|\.', tag: Tags.accessor),
     Matcher.regex(r'[,:]', tag: Tags.separator),
-    // Try `"""` first so it isn't matched as an empty string.
-    _string('"""', '"""', Tags.tripleQuoteString),
+    // A multiline string's opening quotes end their line.
+    // It can contain any text, even an unindented declaration,
+    // so only its closing quotes end it.
+    _string(r'"""(?=\s*$)', '"""', Tags.tripleQuoteString),
     // An unfinished single-line string ends with its line.
     _string('"', r'"|$', Tags.doubleQuoteString),
   ]);
@@ -190,14 +192,12 @@ final class TypeSpecGrammar extends MatcherGrammar {
       'auto',
     ], baseTag: Tags.modifierKeyword),
     Matcher.keywords(['valueof', 'typeof'], baseTag: Tags.operator),
-    Matcher.regex(r'true\b', tag: Tags.trueLiteral),
-    Matcher.regex(r'false\b', tag: Tags.falseLiteral),
+    SchemaTokens.booleans,
     Matcher.regex(r'null\b', tag: Tags.nullLiteral),
     _builtInTypes,
   ]);
 
-  /// The names of types that are built in to TypeSpec,
-  /// such as `string`, `Record`, and `void`.
+  /// The names of built-in types, such as `string`, `Record`, and `void`.
   static final Matcher _builtInTypes = Matcher.builtInTypes([
     'bytes',
     'string',
@@ -228,11 +228,10 @@ final class TypeSpecGrammar extends MatcherGrammar {
 
   /// A string that supports escapes and [_interpolation].
   ///
-  /// The [begin] delimiter is matched literally,
-  /// while [end] is a regular expression pattern.
+  /// The [begin] and [end] patterns match its delimiters.
   /// The whole string is tagged with [tag], including its delimiters.
   static Matcher _string(String begin, String end, Tag tag) => Matcher.wrapped(
-    begin: Matcher.verbatim(begin, tag: Tag('begin', parent: tag)),
+    begin: Matcher.regex(begin, tag: Tag('begin', parent: tag)),
     end: Matcher.regex(end, tag: Tag('end', parent: tag)),
     content: Matcher.options([
       SchemaTokens.escape,

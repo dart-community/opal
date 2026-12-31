@@ -27,10 +27,10 @@ final class ThriftGrammar extends MatcherGrammar {
   /// apart from a list of annotations.
   static const String _fieldStart = '(?:[+\\d-]|$_fieldType)';
 
-  /// The pattern for a numeric ID and the part of its field before a `(`.
+  /// The pattern for a numbered field up to a `(`, such as `1: string name`.
   static const String _numberedField = r'\d\s*:[^(){}]*';
 
-  /// The pattern for the keyword at the start of a declaration.
+  /// The pattern for the keyword that starts a declaration, such as `struct`.
   ///
   /// These keywords are reserved, so they can't name a type or an enum value.
   static const String _declarationStart =
@@ -64,10 +64,12 @@ final class ThriftGrammar extends MatcherGrammar {
     // and the service after `extends` would look like a field's name.
     Matcher.keywords(['extends', 'throws']),
     Matcher.regex(r'(?<=\bextends\s+)\w+', tag: Tags.type),
-    // The parentheses after a method's name are empty or start with a field.
-    // After the name of a numbered field, they have annotations instead.
+    // A parameter list can be empty or start with a field.
+    // If a comment comes first, a space before `(` suggests annotations.
+    // After a numbered field the parentheses always contain annotations.
     Matcher.regex(
-      '$_identifier(?=\\s*\\(\\s*(?:\\)|$_fieldStart))'
+      '$_identifier(?=\\s*\\(\\s*(?:\\)|$_fieldStart)'
+      r'|\(\s*(?:#|/[*/]))'
       '(?<!$_numberedField)',
       tag: Tags.function,
     ),
@@ -100,8 +102,7 @@ final class ThriftGrammar extends MatcherGrammar {
       'optional',
       'oneway',
     ], baseTag: Tags.modifierKeyword),
-    Matcher.regex(r'true\b', tag: Tags.trueLiteral),
-    Matcher.regex(r'false\b', tag: Tags.falseLiteral),
+    SchemaTokens.booleans,
     // Any other name in the position of a type is one,
     // even if it's lowercase, such as `user_id` in `user_id owner`.
     Matcher.regex(
@@ -176,8 +177,10 @@ final class ThriftGrammar extends MatcherGrammar {
   /// A list of annotations that ends on the same line,
   /// such as `(deprecated immutable)`.
   ///
-  /// Since two names in a row also look like a field,
-  /// only use this where a list of parameters can't start.
+  /// Two names in a row look like the start of a field,
+  /// so [_annotations] stops before them.
+  /// This matches them as annotations instead,
+  /// so only use it where a list of parameters can't start.
   static final Matcher _closedAnnotations = Matcher.wrapped(
     begin: Matcher.regex(r'\((?=[^(){}]*\))', tag: Tags.punctuation),
     end: Matcher.verbatim(')', tag: Tags.punctuation),

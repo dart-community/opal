@@ -4,8 +4,8 @@ import '../matcher.dart';
 import '../tag.dart';
 import 'schema_shared.dart';
 
-/// A grammar for highlighting Mojom, the language that
-/// Chromium uses to define its Mojo IPC interfaces.
+/// A grammar for highlighting Mojom,
+/// the language that Chromium uses to define its Mojo IPC interfaces.
 ///
 /// The syntax follows the [Mojom language reference][].
 ///
@@ -78,9 +78,9 @@ final class MojomGrammar extends MatcherGrammar {
   );
 
   /// The rules that apply at the top level and
-  /// inside of [_parameters] and [_attributes].
+  /// inside [_parameters] and [_attributes].
   ///
-  /// Each of those has its own rules for the names that these don't match.
+  /// Each of those contexts has its own rules for any other names.
   static final Matcher _common = Matcher.options([
     Matcher.regex(r'[;{})\]<>]', tag: Tags.punctuation),
     Matcher.regex(
@@ -101,8 +101,7 @@ final class MojomGrammar extends MatcherGrammar {
       r'(?:float|double)\.(?:INFINITY|NEGATIVE_INFINITY|NAN)\b',
       tag: Tags.floatLiteral,
     ),
-    Matcher.regex(r'true\b', tag: Tags.trueLiteral),
-    Matcher.regex(r'false\b', tag: Tags.falseLiteral),
+    SchemaTokens.booleans,
     Matcher.keywords(['default'], baseTag: Tags.literal),
     Matcher.verbatim('.', tag: Tags.accessor),
     Matcher.verbatim(',', tag: Tags.separator),
@@ -114,7 +113,7 @@ final class MojomGrammar extends MatcherGrammar {
     Matcher.regex(r'k[\d_]*[A-Z]\w*', tag: SchemaTokens.constant),
     // Without this, `url` in `url.mojom.Url target`
     // would look like a parameter.
-    Matcher.regex(r'[a-z_]\w*(?=\.)|(?<=\.)[a-z_]\w*', tag: Tags.identifier),
+    SchemaTokens.qualifiedNamePart,
     // A type can be in all caps like an enum value,
     // such as `UUID` in `UUID id` or `map<UUID, URL>`.
     Matcher.regex(

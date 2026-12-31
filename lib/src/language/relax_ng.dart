@@ -15,7 +15,7 @@ import 'schema_shared.dart';
 final class RelaxNgGrammar extends MatcherGrammar {
   const RelaxNgGrammar();
 
-  /// A character that can come after the first one in a [_name].
+  /// The pattern for a character that can follow the first one in a [_name].
   static const String _namePart = r'[\p{ID_Continue}.\u200C\u200D-]';
 
   /// The pattern for a single name, such as `lang` in `xml:lang`.
@@ -27,10 +27,14 @@ final class RelaxNgGrammar extends MatcherGrammar {
   /// which lets a keyword serve as an ordinary name, such as `\list`.
   static const String _identifier = r'\\?' + _name;
 
-  /// Tag for namespace and datatype prefixes, such as `xsd` in `xsd:date`.
+  /// The pattern for a name before an assignment,
+  /// such as `card` in `card |= address`.
+  static const String _definition = '$_identifier(?=\\s*[|&]?=)';
+
+  /// The tag for namespace and datatype prefixes, such as `xsd` in `xsd:date`.
   static const Tag _namespace = Tag('namespace', parent: Tags.identifier);
 
-  /// Tag for element names, such as `card` in `element card { text }`.
+  /// The tag for element names, such as `card` in `element card { text }`.
   static const Tag _element = Tag('name', parent: Tags.tag);
 
   @override
@@ -47,7 +51,7 @@ final class RelaxNgGrammar extends MatcherGrammar {
     // Name classes and annotations match their own names,
     // so any other name with a prefix is a datatype.
     _datatype(Matcher.regex('(?<=:)$_name', tag: Tags.type)),
-    Matcher.regex('$_identifier(?=\\s*[|&]?=)', tag: Tags.function),
+    Matcher.regex(_definition, tag: Tags.function),
     Matcher.regex(_identifier, tag: Tags.variable),
   ];
 
@@ -87,8 +91,8 @@ final class RelaxNgGrammar extends MatcherGrammar {
   /// The names in it are tagged with [tag].
   static Matcher _nameClass(String keyword, Tag tag) => Matcher.wrapped(
     begin: Matcher.keywords([keyword]),
-    // If the `{` is missing, end before the next separator or `}`.
-    end: Matcher.regex(r'\{|(?=[},=])', tag: Tags.punctuation),
+    // If the `{` is missing, leave the next definition to the outer rules.
+    end: Matcher.regex('\\{|(?=[},=]|$_definition)', tag: Tags.punctuation),
     content: _names(tag),
     literal: false,
   );
@@ -133,7 +137,7 @@ final class RelaxNgGrammar extends MatcherGrammar {
     literal: false,
   );
 
-  /// The rules for a context that gives its names one role,
+  /// The rules for a context where names have a single role,
   /// such as [_parameters].
   ///
   /// The names are tagged with [tag],
@@ -150,7 +154,7 @@ final class RelaxNgGrammar extends MatcherGrammar {
     Matcher.regex(r'#.*', tag: Tags.lineComment),
   ]);
 
-  /// The rules that apply both at the top level and inside of [_names].
+  /// The rules that apply both at the top level and inside [_names].
   static final Matcher _common = Matcher.options([
     _comments,
     // Annotations use these rules too, so include them lazily.

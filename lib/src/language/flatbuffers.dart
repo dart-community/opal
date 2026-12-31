@@ -86,9 +86,10 @@ final class FlatBuffersGrammar extends MatcherGrammar {
     Matcher.regex(_identifier, tag: Tags.type),
   ]);
 
-  /// A declaration that starts with [keyword] and has [members] in braces.
+  /// A declaration that starts with [keyword] and lists its members in braces.
   ///
   /// Both the declaration and its members can have [_attributes].
+  /// The [members] matchers handle everything else after the declared name.
   static Matcher _members(String keyword, List<Matcher> members) =>
       Matcher.wrapped(
         begin: SchemaTokens.declaration(keyword, Tags.type),
@@ -108,10 +109,10 @@ final class FlatBuffersGrammar extends MatcherGrammar {
     begin: Matcher.verbatim('(', tag: Tags.punctuation),
     // A missing `)` shouldn't turn the next field into an attribute,
     // but a list can continue on the next line after `(` or `,`.
-    // Even then, a line that starts like `pages:int` is a field,
-    // since the value of an attribute is a number or a string.
+    // A field such as `pages:int` or a declaration such as `table Book`
+    // starts outside the list even after a comma.
     end: Matcher.regex(
-      r'\)|(?=[;{}])|(?<![(,]\s*)$|(?=^\s*\w+\s*:\s*[a-zA-Z_[])',
+      r'\)|(?=[;{}])|(?<![(,]\s*)$|(?=^\s*\w+(?:\s+\w|\s*:\s*[a-zA-Z_[]))',
       tag: Tags.punctuation,
     ),
     content: Matcher.options([
@@ -135,8 +136,7 @@ final class FlatBuffersGrammar extends MatcherGrammar {
     SchemaTokens.numbers,
     Matcher.regex(r'[=+-]', tag: Tags.operator),
     Matcher.verbatim('.', tag: Tags.accessor),
-    Matcher.regex(r'true\b', tag: Tags.trueLiteral),
-    Matcher.regex(r'false\b', tag: Tags.falseLiteral),
+    SchemaTokens.booleans,
     Matcher.regex(r'null\b', tag: Tags.nullLiteral),
     SchemaTokens.strings,
     Matcher.regex(r'///.*', tag: Tags.docComment),

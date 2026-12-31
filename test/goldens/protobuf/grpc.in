@@ -9,6 +9,7 @@ service JobService {
     option deprecated = true;
     option (retry.policy) = {
       max_attempts: 3
+      strategy: BACKOFF jitter: true
       codes: [UNAVAILABLE, ABORTED]
       backoff { initial: "0.5s", multiplier: 1.5 }
     };
@@ -21,7 +22,7 @@ service JobService {
 }
 
 message JobRequest {
-  string id = 1;
+  UUID uuid = 1;
 }
 
 message Job {

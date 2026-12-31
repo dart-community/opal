@@ -17,7 +17,7 @@ testEnvelope Envelope ::= { label "TEST", data 'CA FE'H }
 
 path UTF8String ::= "C:\Data\Sensor ""A"" -- primary"
 note UTF8String ::= "Declare a count first:
-  count INTEGER ::= 5 /* still text */
+count INTEGER ::= 5 /* still text */
 END"
 mask BIT STRING ::= '0101 1100'B
 packet OCTET STRING ::= '30 05

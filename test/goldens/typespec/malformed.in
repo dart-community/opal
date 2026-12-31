@@ -13,5 +13,5 @@ model Draft {
 op save(id: int32, draft: Draft;
 op load(id: int32): Draft;
 
-@doc("Still drafting this.
+@doc("""Still drafting this.
 op publish(draft: Draft): void;

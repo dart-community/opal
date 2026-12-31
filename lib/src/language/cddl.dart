@@ -136,8 +136,8 @@ final class CddlGrammar extends MatcherGrammar {
 
   /// A string delimited by [quote] and tagged as a whole with [tag].
   ///
-  /// The [begin] and [end] patterns can replace either delimiter,
-  /// such as to include a prefix or recover from a missing quote.
+  /// Pass [begin] or [end] to replace the pattern for that delimiter,
+  /// such as to include a prefix or to recover from a missing quote.
   static Matcher _string(
     String quote, {
     String? begin,

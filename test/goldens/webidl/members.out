@@ -51,7 +51,7 @@ source-code-webidl-whitespace
                                         source-code-webidl-punctuation
                                          ^
                                          source-code-webidl-punctuation
-  getter Field (DOMString name);
+  getter X-Ref (DOMString name);
 ^^
 source-code-webidl-whitespace
   ^^^^^^
@@ -151,6 +151,27 @@ source-code-webidl-whitespace
                               source-code-webidl-punctuation
                                ^
                                source-code-webidl-punctuation
+  undefined long-poll(long long-timeout);
+^^
+source-code-webidl-whitespace
+  ^^^^^^^^^
+  source-code-webidl-identifier-type-built-in
+           ^
+           source-code-webidl-whitespace
+            ^^^^^^^^^
+            source-code-webidl-identifier-function
+                     ^
+                     source-code-webidl-punctuation
+                      ^^^^
+                      source-code-webidl-identifier-type-built-in
+                          ^
+                          source-code-webidl-whitespace
+                           ^^^^^^^^^^^^
+                           source-code-webidl-identifier-variable-parameter
+                                       ^
+                                       source-code-webidl-punctuation
+                                        ^
+                                        source-code-webidl-punctuation
   iterable<Field>;
 ^^
 source-code-webidl-whitespace
@@ -241,7 +262,7 @@ source-code-webidl-whitespace
                                                     source-code-webidl-identifier-property
                                                          ^
                                                          source-code-webidl-punctuation
-  stringifier attribute DOMString value;
+  stringifier attribute DOMString X-Key;
 ^^
 source-code-webidl-whitespace
   ^^^^^^^^^^^

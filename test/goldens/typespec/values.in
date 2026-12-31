@@ -23,3 +23,8 @@ alias Help<Name extends string> = """
   Wait ${retries} attempts before reporting "failed".
   Use \${name} for a placeholder.\tCost: $5
   """;
+const example = """
+model Pet {
+  name: string;
+}
+""";

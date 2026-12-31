@@ -1,7 +1,7 @@
 include "common/types.fbs\
 namespace drafts;
 
-enum State:byte { Open, Closed
+enum State:byte { Open, Closed (deprecated,
 table Draft {
   title:string (label: "Title
   state:State = Open;
